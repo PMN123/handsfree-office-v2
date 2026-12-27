@@ -17,15 +17,16 @@ Design notes:
 - D2: `start_presentation()` uses Google Slides as the cross-platform path.
 """
 import os
-import sys
-import shlex
+import re
 import subprocess
+import sys
+import time
 from abc import ABC, abstractmethod
 from urllib.parse import urlencode
 
 # --- shared constants --------------------------------------------------------
 
-# Tokens matched (case-insensitively, substring) against the frontmost app name
+# Match individual words, so e.g. an editor called Research is not Arc,
 # to decide whether the focused app is a browser (PRD §8.1, D1).
 BROWSER_TOKENS = frozenset({
     "safari", "chrome", "chromium", "edge", "msedge", "brave",
@@ -109,6 +110,14 @@ class SystemExecutor(ABC):
         ...
 
     # -- shared concrete behaviour --
+    cancelled = None
+
+    def _interrupted(self, delay):
+        if self.cancelled is not None:
+            return self.cancelled.wait(delay)
+        time.sleep(delay)
+        return False
+
     def open_default_browser(self) -> str:
         """D1: open the default browser to a fresh tab/window."""
         return self.open_url(NEW_TAB_URL)
@@ -116,38 +125,28 @@ class SystemExecutor(ABC):
     def frontmost_is_browser(self) -> bool:
         """D1: True when the focused app is a known browser."""
         name = (self.get_frontmost_app() or "").lower().strip()
-        if name.endswith(".exe"):
-            name = name[:-4]
-        return any(tok in name for tok in BROWSER_TOKENS)
+        return not BROWSER_TOKENS.isdisjoint(re.findall(r"[a-z0-9]+", name))
 
     def start_presentation(self) -> str:
         """D2: open Google Slides and enter present mode (Ctrl/Cmd+F5)."""
-        self.open_url(GOOGLE_SLIDES_PRESENT_URL)
-        try:
-            import time
-            time.sleep(1.2)
-            import pyautogui
-            pyautogui.hotkey(self.PRESENT_MODIFIER, "f5")
-        except Exception as e:
-            print("start_presentation hotkey error:", e)
+        if self.open_url(GOOGLE_SLIDES_PRESENT_URL) == "open_url_failed":
+            return "open_url_failed"
+        if self._interrupted(1.2):
+            return "interrupted"
+        import pyautogui
+        pyautogui.hotkey(self.PRESENT_MODIFIER, "f5")
         return "presentation_started"
 
     def compose_email(self, to: str = "", subject: str = "",
                       body: str = "", send: bool = False) -> str:
         """Open a Gmail web compose window; optionally send (Ctrl/Cmd+Enter)."""
-        self.open_url(gmail_compose_url(to, subject, body))
-        try:
-            import time
-            time.sleep(0.8)
-        except Exception:
-            pass
+        if self.open_url(gmail_compose_url(to, subject, body)) == "open_url_failed":
+            return "open_url_failed"
         if send:
-            try:
-                import pyautogui
-                pyautogui.hotkey(self.SEND_MODIFIER, "enter")
-            except Exception as e:
-                print("compose_email send error:", e)
-                return "gmail_send_failed"
+            if self._interrupted(.8):
+                return "interrupted"
+            import pyautogui
+            pyautogui.hotkey(self.SEND_MODIFIER, "enter")
         return "gmail_compose_opened"
 
 
@@ -163,63 +162,32 @@ class MacExecutor(SystemExecutor):
         try:
             proc = subprocess.run(
                 ["osascript", "-e", script],
-                check=False, stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE, text=True,
+                check=False, capture_output=True, text=True, timeout=3,
             )
             if proc.returncode != 0:
                 print("AppleScript error:", proc.stderr.strip())
             return (proc.stdout or "").strip()
-        except Exception as e:
-            print("AppleScript exception:", e)
+        except (OSError, subprocess.SubprocessError):
             return None
 
     def open_app(self, app_name: str) -> int:
         app = (app_name or "").strip()
         if not app:
             return 1
-        if "." in app:  # looks like a bundle id, e.g. "zoom.us"
-            script = f'''
-            try
-                tell application id "{app}"
-                    if it is not running then launch
-                    activate
-                end tell
-                return 0
-            on error errText number errNum
-                return errNum
-            end try
-            '''
-        else:
-            script = f'''
-            try
-                tell application "{app}"
-                    if it is not running then launch
-                    activate
-                end tell
-                return 0
-            on error errText number errNum
-                return errNum
-            end try
-            '''
-        rc = self._run_applescript(script)
-        if str(rc).strip() == "0":
-            return 0
-        # Fallback: open -a "App"
+        # Keep app names out of scripting languages, even for configured aliases.
         try:
-            subprocess.check_call(f"open -a {shlex.quote(app)}", shell=True)
+            subprocess.run(["open", "-a", app], check=True, timeout=4)
             return 0
-        except Exception as e:
-            print("open_app error:", e)
+        except (OSError, subprocess.SubprocessError):
             return 1
 
     def open_url(self, url: str) -> str:
         # D1: open in the default browser (drops the old AppleScript
         # active/preferred-browser tab API — frontmost rule supersedes it).
         try:
-            subprocess.check_call(["open", url])
+            subprocess.run(["open", url], check=True, timeout=4, stderr=subprocess.DEVNULL)
             return "opened_url_default"
-        except Exception as e:
-            print("open_url error:", e)
+        except (OSError, subprocess.SubprocessError):
             return "open_url_failed"
 
     def get_frontmost_app(self) -> str:
@@ -229,17 +197,13 @@ class MacExecutor(SystemExecutor):
         end tell
         return frontApp
         '''
-        try:
-            return str(self._run_applescript(script) or "").strip()
-        except Exception as e:
-            print("frontmost app error:", e)
-            return ""
+        return str(self._run_applescript(script) or "").strip()
 
 
 # --- Windows -----------------------------------------------------------------
 
 class WinExecutor(SystemExecutor):
-    """Windows: os.startfile / PowerShell Start-Process / Win32 ctypes."""
+    """Windows: os.startfile / Win32 ctypes."""
 
     def open_app(self, app_name: str) -> int:
         app = (app_name or "").strip()
@@ -249,26 +213,13 @@ class WinExecutor(SystemExecutor):
             os.startfile(app)  # type: ignore[attr-defined]
             return 0
         except OSError:
-            pass
-        except Exception:
-            pass
-        # Fallback: PowerShell Start-Process (resolves PATH + App Paths + UWP).
-        try:
-            subprocess.Popen(
-                ["powershell", "-NoProfile", "-Command", f'Start-Process "{app}"'],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
-            return 0
-        except Exception as e:
-            print("open_app (win) error:", e)
             return 1
 
     def open_url(self, url: str) -> str:
         try:
             os.startfile(url)  # type: ignore[attr-defined]
             return "opened_url_default"
-        except Exception as e:
-            print("open_url (win) error:", e)
+        except OSError:
             return "open_url_failed"
 
     def get_frontmost_app(self) -> str:
@@ -279,7 +230,15 @@ class WinExecutor(SystemExecutor):
 
             user32 = ctypes.windll.user32       # type: ignore[attr-defined]
             kernel32 = ctypes.windll.kernel32   # type: ignore[attr-defined]
-            psapi = ctypes.windll.psapi         # type: ignore[attr-defined]
+            # ctypes assumes a 32-bit integer return type without these. HWND
+            # and HANDLE are pointer-sized, including on 64-bit Windows.
+            user32.GetForegroundWindow.restype = wintypes.HWND
+            user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+            kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+            query = kernel32.QueryFullProcessImageNameW
+            query.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)]
 
             hwnd = user32.GetForegroundWindow()
             pid = wintypes.DWORD()
@@ -291,13 +250,14 @@ class WinExecutor(SystemExecutor):
             if not handle:
                 return ""
             try:
-                buf = (ctypes.c_wchar * 260)()
-                if psapi.GetModuleFileNameExW(handle, None, buf, 260):
-                    return os.path.basename(buf.value)  # e.g. "chrome.exe"
+                buf = ctypes.create_unicode_buffer(32768)
+                capacity = wintypes.DWORD(len(buf))
+                if query(handle, 0, buf, ctypes.byref(capacity)):
+                    return os.path.basename(buf.value)
                 return ""
             finally:
                 kernel32.CloseHandle(handle)
-        except Exception:
+        except (AttributeError, OSError):
             return ""
 
 
@@ -317,41 +277,37 @@ class LinuxExecutor(SystemExecutor):
                 subprocess.Popen([cmd], stdout=subprocess.DEVNULL,
                                  stderr=subprocess.DEVNULL)
                 return 0
-            except FileNotFoundError:
-                continue
-            except Exception:
+            except OSError:
                 continue
         # Fallback: gtk-launch against a .desktop id.
         try:
-            subprocess.check_call(["gtk-launch", slug])
+            subprocess.check_call(["gtk-launch", slug], timeout=4)
             return 0
-        except Exception as e:
-            print("open_app (linux) error:", e)
+        except (OSError, subprocess.SubprocessError):
             return 1
 
     def open_url(self, url: str) -> str:
         try:
-            subprocess.check_call(["xdg-open", url])
+            subprocess.run(["xdg-open", url], check=True, timeout=4, stderr=subprocess.DEVNULL)
             return "opened_url_default"
-        except Exception as e:
-            print("open_url (linux) error:", e)
+        except (OSError, subprocess.SubprocessError):
             return "open_url_failed"
 
     def get_frontmost_app(self) -> str:
         try:
             wid = subprocess.run(
                 ["xdotool", "getactivewindow", "getwindowpid"],
-                capture_output=True, text=True, timeout=2,
+                capture_output=True, text=True, timeout=2, check=True,
             )
             pid = (wid.stdout or "").strip()
             if not pid:
                 return ""
             ps = subprocess.run(
                 ["ps", "-p", pid, "-o", "comm="],
-                capture_output=True, text=True, timeout=2,
+                capture_output=True, text=True, timeout=2, check=True,
             )
             return (ps.stdout or "").strip()
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             return ""
 
 

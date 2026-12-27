@@ -31,3 +31,9 @@ build/
 *.so
 *.dylib
 *.a
+
+# Local build and verification
+.handsfree/
+.pytest_cache/
+.ruff_cache/
+server/models/*.task

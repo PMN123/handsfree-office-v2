@@ -1,23 +1,29 @@
 # server/nlu.py
-import string
-import os, re, json, httpx
+import json
+import os
+import re
 from pathlib import Path
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-from typing import Optional
 
 import executor
+import httpx
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    stop_after_attempt,
+    wait_exponential,
+)
 
 BASE = Path(__file__).parent.parent
 CONFIG = BASE / "config"
 
-def load_json(path): return json.load(open(path, "r", encoding="utf-8"))
+def load_json(path): return json.loads(path.read_text(encoding="utf-8"))
 
 INTENTS = load_json(CONFIG/"intents.json")
 KEYMAP  = load_json(CONFIG/"keymap.json")
 SLOTS   = load_json(CONFIG/"slots.json")
-SYSTEM_PROMPT_TMPL = open(CONFIG/"system_prompt.txt", "r", encoding="utf-8").read()
+SYSTEM_PROMPT_TMPL = (CONFIG/"system_prompt.txt").read_text(encoding="utf-8")
 
 # Allow actions defined in keymap plus a few server-handled meta actions
 ALLOWED_ACTIONS = set(KEYMAP.keys()) | {"set_browser", "compose_email"}
@@ -42,7 +48,7 @@ def slot_site(token: str) -> str:
         return "https://" + t
     return t
 
-def slot_browser(text: str) -> Optional[str]:
+def slot_browser(text: str) -> str | None:
     t = (text or "").strip().lower()
     if t in {"safari", "apple safari"}:
         return "Safari"
@@ -84,13 +90,25 @@ class OllamaUnavailable(Exception):
     (PRD §8.6)."""
 
 
+def _local_ollama():
+    try:
+        url = httpx.URL(OLLAMA_URL)
+    except httpx.InvalidURL:
+        return False
+    return (url.scheme in ("http", "https")
+            and url.host in ("127.0.0.1", "localhost", "::1")
+            and not url.userinfo and url.path == "/api/generate")
+
+
 def probe_ollama(timeout: float = 1.0) -> bool:
     """Quick reachability check, used for the one-time startup warning."""
+    if not _local_ollama():
+        return False
     base = OLLAMA_URL.rsplit("/api/", 1)[0]
     try:
-        with httpx.Client(timeout=timeout) as c:
+        with httpx.Client(timeout=timeout, trust_env=False) as c:
             return c.get(base + "/api/tags").status_code == 200
-    except Exception:
+    except httpx.HTTPError:
         return False
 
 
@@ -101,7 +119,9 @@ def probe_ollama(timeout: float = 1.0) -> bool:
        retry=retry_if_exception_type(httpx.TimeoutException),
        reraise=True)
 def _ollama_generate(prompt: str) -> dict:
-    with httpx.Client(timeout=20) as client:
+    if not _local_ollama():
+        raise OllamaUnavailable("local_endpoint_required")
+    with httpx.Client(timeout=4, trust_env=False) as client:
         r = client.post(OLLAMA_URL, json={
             "model": OLLAMA_MODEL,
             "prompt": prompt,
@@ -131,7 +151,9 @@ def ollama_route(text: str):
 
 def validate_and_normalize_plan(plan: dict):
     if not isinstance(plan, dict): return None, "bad_plan"
-    action = (plan.get("action") or "").strip()
+    if any(not isinstance(value, str) for value in plan.values()):
+        return None, "bad_plan"
+    action = plan.get("action", "").strip()
 
     # Special actions handled directly by the server and not necessarily present in keymap
     if action == "set_browser":
@@ -209,23 +231,47 @@ class LocalRouter:
 
 LOCAL = LocalRouter(INTENTS)
 
+# Require explicit wording for text entry and actions that can discard work.
+EXPLICIT_ONLY = {
+    "send_email", "type_text", "compose_email", "open_url", "open_app",
+    "close_tab", "close_window", "cut", "delete_forward", "backspace",
+    "enter_key", "repeat_last", "paste", "mailto_compose",
+}
+_EXAMPLES = {
+    example.casefold(): name
+    for name, spec in INTENTS.items() if name != "meta"
+    for example in spec.get("examples", ())
+}
+_NEGATION = re.compile(r"\b(?:don't|don’t|dont|do not|never|not|no|stop|cancel|avoid|without|instead)\b", re.IGNORECASE)
+
+
 def local_route(text: str):
-    raw = (text or "").strip().lower()
-    # 1) regex first
+    # Slots contain the user's original capitalization and punctuation.
+    raw = text.strip()
+    normalized = raw.casefold().rstrip(" .!?")
+    # Plain commands such as "go to top" outrank the generic URL pattern.
+    # Do keep parsing patterns for slot-bearing intents to preserve the text.
+    example = _EXAMPLES.get(normalized)
+    if example and not INTENTS[example].get("patterns"):
+        return example, {}, "keyword"
     for intent, spec in INTENTS.items():
-        if intent == "meta": continue
-        for pat in spec.get("patterns", []):
-            m = re.match(pat, raw)
-            if m:
-                slots = {k:v for k,v in m.groupdict().items() if v}
+        if intent == "meta":
+            continue
+        for pattern in spec.get("patterns", ()):
+            match = re.fullmatch(pattern, raw) or re.fullmatch(pattern, raw.rstrip(" .!?"))
+            if match:
+                slots = {k: v for k, v in match.groupdict().items() if v}
                 return intent, slots, "regex"
-    # 2) keyword contains
-    for intent, spec in INTENTS.items():
-        if intent == "meta": continue
-        for ex in spec.get("examples", []):
-            if ex in raw:
-                return intent, {}, "keyword"
-    # 3) tf-idf
-    intent, score = LOCAL.infer(raw)
-    if intent: return intent, {}, f"tfidf:{score:.2f}"
+    # Match whole phrases first. "next slide" must outrank "next", and
+    # "shift tab" must outrank "tab", regardless of config order.
+    if normalized in _EXAMPLES:
+        return _EXAMPLES[normalized], {}, "keyword"
+    if _NEGATION.search(normalized):
+        return None, {}, "cancelled"
+    phrase = normalized.removeprefix("please ").removesuffix(" please").strip()
+    if phrase in _EXAMPLES and _EXAMPLES[phrase] not in EXPLICIT_ONLY:
+        return _EXAMPLES[phrase], {}, "keyword"
+    intent, score = LOCAL.infer(phrase)
+    if intent and intent not in EXPLICIT_ONLY:
+        return intent, {}, f"tfidf:{score:.2f}"
     return None, {}, "none"

@@ -1,0 +1,327 @@
+file,split,batch,duplicate,expected,start,end,last_s,offline_frames,offline_tracked,offline_verdict,offline_events,camera_frames,camera_tracked,camera_verdict,camera_events
+c01-u01-t1.mp4,dev,extra,False,history_back,36,69,3.967,120,56,pass,history_back@1.500,120,56,pass,history_back@1.500
+c01-u01-t2.mp4,dev,extra,False,history_back,35,64,3.967,120,51,pass,history_back@1.400,120,51,pass,history_back@1.400
+c01-u01-t3.mp4,dev,first,False,history_back,35,65,3.967,120,56,pass,history_back@1.367,120,56,pass,history_back@1.367
+c01-u02-t1.mp4,dev,first,False,history_back,70,113,3.967,120,119,pass,history_back@2.967,120,119,pass,history_back@2.967
+c01-u02-t2.mp4,dev,extra,False,history_back,20,44,3.967,120,66,pass,history_back@1.100,120,66,pass,history_back@1.100
+c01-u02-t3.mp4,dev,extra,False,history_back,24,41,3.967,120,60,pass,history_back@1.033,120,60,pass,history_back@1.033
+c01-u03-t1.mp4,dev,extra,False,history_back,54,81,3.967,120,95,miss,,120,95,miss,
+c01-u03-t2.mp4,dev,first,False,history_back,29,55,3.967,120,73,pass,history_back@1.167,120,73,pass,history_back@1.167
+c01-u03-t3.mp4,dev,extra,False,history_back,43,85,3.967,120,100,pass,history_back@2.300,120,100,pass,history_back@2.300
+c01-u04-t1.mp4,dev,extra,False,history_back,22,36,3.967,120,38,pass,history_back@0.900,120,38,pass,history_back@0.900
+c01-u04-t2.mp4,dev,extra,False,history_back,20,40,3.967,120,60,pass,history_back@0.900,120,60,pass,history_back@0.900
+c01-u04-t3.mp4,dev,first,False,history_back,38,82,3.967,120,101,pass,history_back@1.900,120,101,pass,history_back@1.900
+c01-u05-t1.mp4,dev,first,False,history_back,33,52,3.967,120,97,pass,history_back@1.467,120,97,pass,history_back@1.467
+c01-u05-t2.mp4,dev,extra,False,history_back,33,49,3.967,120,61,pass,history_back@1.233,120,61,pass,history_back@1.233
+c01-u05-t3.mp4,dev,extra,False,history_back,31,51,3.967,120,77,pass,history_back@1.400,120,77,pass,history_back@1.400
+c01-u06-t1.mp4,dev,extra,False,history_back,25,44,3.967,120,47,pass,history_back@1.100,120,47,pass,history_back@1.100
+c01-u06-t2.mp4,dev,first,False,history_back,30,55,3.967,120,59,pass,history_back@1.333,120,59,pass,history_back@1.333
+c01-u06-t3.mp4,dev,extra,True,history_back,22,43,3.967,120,47,pass,history_back@1.100,120,47,pass,history_back@1.100
+c01-u07-t1.mp4,dev,extra,False,history_back,35,57,3.967,120,77,pass,history_back@1.433,120,77,pass,history_back@1.433
+c01-u07-t2.mp4,dev,extra,False,history_back,35,62,3.967,120,66,pass,history_back@1.467,120,66,pass,history_back@1.467
+c01-u07-t3.mp4,dev,first,False,history_back,26,53,3.967,120,66,pass,history_back@1.200,120,66,pass,history_back@1.200
+c01-u08-t1.mp4,dev,first,False,history_back,28,50,3.967,120,80,pass,history_back@1.167,120,80,pass,history_back@1.167
+c01-u08-t2.mp4,dev,extra,False,history_back,23,52,3.967,120,104,pass,history_back@1.133,120,104,pass,history_back@1.133
+c01-u08-t3.mp4,dev,extra,False,history_back,18,45,3.967,120,62,pass,history_back@0.900,120,62,pass,history_back@0.900
+c01-u09-t1.mp4,dev,extra,False,history_back,9,34,3.967,120,120,pass,history_back@0.633,120,120,pass,history_back@0.633
+c01-u09-t2.mp4,dev,first,False,history_back,27,48,3.967,120,65,pass,history_back@1.200,120,65,pass,history_back@1.200
+c01-u09-t3.mp4,dev,extra,False,history_back,31,47,3.967,120,57,pass,history_back@1.267,120,57,pass,history_back@1.267
+c01-u10-t1.mp4,holdout,extra,False,history_back,30,55,3.967,120,84,miss,,120,84,miss,
+c01-u10-t2.mp4,holdout,extra,False,history_back,30,62,3.967,120,67,pass,history_back@1.367,120,67,pass,history_back@1.367
+c01-u10-t3.mp4,holdout,first,False,history_back,30,48,3.967,120,73,miss,,120,73,miss,
+c01-u11-t1.mp4,holdout,first,False,history_back,1,29,3.967,120,40,miss,,120,40,miss,
+c01-u11-t2.mp4,holdout,extra,False,history_back,12,29,3.967,120,71,pass,history_back@0.700,120,71,pass,history_back@0.700
+c01-u11-t3.mp4,holdout,extra,False,history_back,10,32,3.967,120,63,pass,history_back@0.633,120,63,pass,history_back@0.633
+c01-u12-t1.mp4,holdout,extra,False,history_back,22,40,3.967,120,54,pass,history_back@0.967,120,54,pass,history_back@0.967
+c01-u12-t2.mp4,holdout,first,False,history_back,19,37,3.967,120,47,pass,history_back@0.933,120,47,pass,history_back@0.933
+c01-u12-t3.mp4,holdout,extra,False,history_back,20,38,3.967,120,49,pass,history_back@1.000,120,49,pass,history_back@1.000
+c01-u13-t1.mp4,holdout,extra,False,history_back,26,52,3.967,120,58,wrong,history_forward@1.733,120,58,wrong,history_forward@1.733
+c01-u13-t2.mp4,holdout,extra,False,history_back,25,40,3.967,120,37,pass,history_back@1.100,120,37,pass,history_back@1.100
+c01-u13-t3.mp4,holdout,first,False,history_back,20,44,3.967,120,50,pass,history_back@1.000,120,50,pass,history_back@1.000
+c01-u14-t1.mp4,holdout,first,False,history_back,60,83,3.967,120,80,pass,history_back@2.367,120,80,pass,history_back@2.367
+c01-u14-t2.mp4,holdout,extra,False,history_back,35,54,3.967,120,98,pass,history_back@1.467,120,98,pass,history_back@1.467
+c01-u14-t3.mp4,holdout,extra,False,history_back,34,54,3.967,120,97,pass,history_back@1.433,120,97,pass,history_back@1.433
+c01-u15-t1.mp4,holdout,extra,False,history_back,62,85,3.967,120,100,pass,history_back@2.400,120,100,pass,history_back@2.400
+c01-u15-t2.mp4,holdout,first,False,history_back,34,54,3.967,120,43,pass,history_back@1.500,120,43,pass,history_back@1.500
+c01-u15-t3.mp4,holdout,extra,False,history_back,35,59,3.967,120,68,pass,history_back@1.500,120,68,pass,history_back@1.500
+c01-u16-t1.mp4,holdout,extra,False,history_back,35,79,3.967,120,120,pass,history_back@1.700,120,120,pass,history_back@1.700
+c01-u16-t2.mp4,holdout,extra,False,history_back,30,54,3.967,120,103,pass,history_back@1.400,120,103,pass,history_back@1.400
+c01-u16-t3.mp4,holdout,first,False,history_back,48,80,3.967,120,97,pass,history_back@2.033,120,97,pass,history_back@2.033
+c01-u17-t1.mp4,holdout,first,False,history_back,36,58,3.967,120,63,pass,history_back@1.600,120,63,pass,history_back@1.600
+c01-u17-t2.mp4,holdout,extra,False,history_back,32,54,3.967,120,73,pass,history_back@1.433,120,73,pass,history_back@1.433
+c01-u17-t3.mp4,holdout,extra,False,history_back,34,60,3.967,120,77,pass,history_back@1.500,120,77,pass,history_back@1.500
+c01-u18-t1.mp4,holdout,extra,False,history_back,37,54,3.967,120,103,pass,history_back@1.667,120,103,pass,history_back@1.667
+c01-u18-t2.mp4,holdout,first,False,history_back,33,48,3.967,120,105,pass,history_back@1.400,120,105,pass,history_back@1.400
+c01-u18-t3.mp4,holdout,extra,False,history_back,38,56,3.967,120,96,pass,history_back@1.633,120,96,pass,history_back@1.633
+c01-u19-t1.mp4,holdout,extra,False,history_back,49,68,3.967,120,88,multiple,history_back@2.167 history_forward@3.133,120,88,multiple,history_back@2.167 history_forward@3.133
+c01-u19-t2.mp4,holdout,extra,False,history_back,39,58,3.967,120,98,pass,history_back@1.600,120,98,pass,history_back@1.600
+c01-u19-t3.mp4,holdout,first,False,history_back,35,55,3.967,120,98,pass,history_back@1.533,120,98,pass,history_back@1.533
+c01-u20-t1.mp4,holdout,first,False,history_back,47,61,3.967,120,67,pass,history_back@1.700,120,67,pass,history_back@1.700
+c01-u20-t2.mp4,holdout,extra,False,history_back,39,57,3.967,120,60,pass,history_back@1.533,120,60,pass,history_back@1.533
+c01-u20-t3.mp4,holdout,extra,False,history_back,37,54,3.967,120,66,pass,history_back@1.367,120,66,pass,history_back@1.367
+c01-u21-t1.mp4,holdout,extra,False,history_back,87,105,3.967,120,119,pass,history_back@3.100,120,119,pass,history_back@3.100
+c01-u21-t2.mp4,holdout,first,False,history_back,14,32,3.967,120,119,pass,history_back@0.667,120,119,pass,history_back@0.667
+c01-u21-t3.mp4,holdout,extra,False,history_back,17,33,3.967,120,119,pass,history_back@0.967,120,119,pass,history_back@0.967
+c02-u01-t1.mp4,dev,extra,False,history_forward,31,57,3.967,120,50,pass,history_forward@1.567,120,50,pass,history_forward@1.567
+c02-u01-t2.mp4,dev,extra,False,history_forward,34,67,3.967,120,52,pass,history_forward@1.500,120,52,pass,history_forward@1.500
+c02-u01-t3.mp4,dev,first,False,history_forward,35,60,3.967,120,45,pass,history_forward@1.467,120,45,pass,history_forward@1.467
+c02-u02-t1.mp4,dev,first,False,history_forward,10,30,3.967,120,119,pass,history_forward@0.567,120,119,pass,history_forward@0.567
+c02-u02-t2.mp4,dev,extra,False,history_forward,22,41,3.967,120,57,pass,history_forward@1.033,120,57,pass,history_forward@1.033
+c02-u02-t3.mp4,dev,extra,False,history_forward,21,38,3.967,120,54,pass,history_forward@0.967,120,54,pass,history_forward@0.967
+c02-u03-t1.mp4,dev,extra,False,history_forward,45,64,3.967,120,96,pass,history_forward@1.733,120,96,pass,history_forward@1.733
+c02-u03-t2.mp4,dev,first,False,history_forward,30,50,3.967,120,93,pass,history_forward@1.200,120,93,pass,history_forward@1.200
+c02-u03-t3.mp4,dev,extra,False,history_forward,43,60,3.967,120,106,pass,history_forward@1.667,120,106,pass,history_forward@1.667
+c02-u04-t1.mp4,dev,extra,False,history_forward,23,37,3.967,120,57,pass,history_forward@0.933,120,57,pass,history_forward@0.933
+c02-u04-t2.mp4,dev,extra,False,history_forward,47,64,3.967,120,60,pass,history_forward@1.733,120,60,pass,history_forward@1.733
+c02-u04-t3.mp4,dev,first,False,history_forward,48,63,3.967,120,75,pass,history_forward@1.800,120,75,pass,history_forward@1.800
+c02-u05-t1.mp4,dev,first,False,history_forward,40,51,3.967,120,97,pass,history_forward@1.533,120,97,pass,history_forward@1.533
+c02-u05-t2.mp4,dev,extra,False,history_forward,30,45,3.967,120,65,pass,history_forward@1.200,120,65,pass,history_forward@1.200
+c02-u05-t3.mp4,dev,extra,False,history_forward,38,51,3.967,120,72,pass,history_forward@1.433,120,72,pass,history_forward@1.433
+c02-u06-t1.mp4,dev,extra,False,history_forward,27,44,3.967,120,53,pass,history_forward@1.067,120,53,pass,history_forward@1.067
+c02-u06-t2.mp4,dev,first,False,history_forward,26,42,3.967,120,53,pass,history_forward@1.033,120,53,pass,history_forward@1.033
+c02-u06-t3.mp4,dev,extra,False,history_forward,33,50,3.967,120,56,pass,history_forward@1.233,120,56,pass,history_forward@1.233
+c02-u07-t1.mp4,dev,extra,False,history_forward,38,56,3.967,120,66,pass,history_forward@1.533,120,66,pass,history_forward@1.533
+c02-u07-t2.mp4,dev,extra,False,history_forward,37,58,3.967,120,72,pass,history_forward@1.433,120,72,pass,history_forward@1.433
+c02-u07-t3.mp4,dev,first,False,history_forward,24,43,3.967,120,60,pass,history_forward@1.000,120,60,pass,history_forward@1.000
+c02-u08-t1.mp4,dev,first,False,history_forward,30,45,3.967,120,74,pass,history_forward@1.167,120,74,pass,history_forward@1.167
+c02-u08-t2.mp4,dev,extra,False,history_forward,26,40,3.967,120,89,pass,history_forward@1.067,120,89,pass,history_forward@1.067
+c02-u08-t3.mp4,dev,extra,False,history_forward,27,43,3.967,120,86,pass,history_forward@1.100,120,86,pass,history_forward@1.100
+c02-u09-t1.mp4,dev,extra,False,history_forward,14,33,3.967,120,68,pass,history_forward@0.700,120,68,pass,history_forward@0.700
+c02-u09-t2.mp4,dev,first,False,history_forward,48,66,3.967,120,70,pass,history_forward@1.833,120,70,pass,history_forward@1.833
+c02-u09-t3.mp4,dev,extra,False,history_forward,24,42,3.967,120,52,pass,history_forward@1.000,120,52,pass,history_forward@1.000
+c02-u10-t1.mp4,holdout,extra,False,history_forward,32,49,3.967,120,99,pass,history_forward@1.233,120,99,pass,history_forward@1.233
+c02-u10-t2.mp4,holdout,extra,False,history_forward,26,49,3.967,120,62,pass,history_forward@1.067,120,62,pass,history_forward@1.067
+c02-u10-t3.mp4,holdout,first,False,history_forward,24,43,3.967,120,75,pass,history_forward@1.000,120,75,pass,history_forward@1.000
+c02-u11-t1.mp4,holdout,first,False,history_forward,12,30,3.967,120,120,pass,history_forward@0.600,120,120,pass,history_forward@0.600
+c02-u11-t2.mp4,holdout,extra,False,history_forward,10,28,3.967,120,47,pass,history_forward@0.467,120,47,pass,history_forward@0.467
+c02-u11-t3.mp4,holdout,extra,False,history_forward,13,32,3.967,120,66,pass,history_forward@0.600,120,66,pass,history_forward@0.600
+c02-u12-t1.mp4,holdout,extra,False,history_forward,29,46,3.967,120,58,pass,history_forward@1.100,120,58,pass,history_forward@1.100
+c02-u12-t2.mp4,holdout,first,False,history_forward,26,41,3.967,120,57,pass,history_forward@1.033,120,57,pass,history_forward@1.033
+c02-u12-t3.mp4,holdout,extra,False,history_forward,28,44,3.967,120,59,pass,history_forward@1.133,120,59,pass,history_forward@1.133
+c02-u13-t1.mp4,holdout,extra,False,history_forward,21,39,3.967,120,58,wrong,history_back@1.467,120,58,wrong,history_back@1.467
+c02-u13-t2.mp4,holdout,extra,False,history_forward,28,45,3.967,120,51,pass,history_forward@1.167,120,51,pass,history_forward@1.167
+c02-u13-t3.mp4,holdout,first,False,history_forward,21,39,3.967,120,40,pass,history_forward@0.933,120,40,pass,history_forward@0.933
+c02-u14-t1.mp4,holdout,first,False,history_forward,40,67,3.967,120,98,pass,history_forward@1.667,120,98,pass,history_forward@1.667
+c02-u14-t2.mp4,holdout,extra,False,history_forward,35,65,3.967,120,96,pass,history_forward@1.500,120,96,pass,history_forward@1.500
+c02-u14-t3.mp4,holdout,extra,False,history_forward,39,60,3.967,120,97,pass,history_forward@1.500,120,97,pass,history_forward@1.500
+c02-u15-t1.mp4,holdout,extra,False,history_forward,41,59,3.967,120,103,pass,history_forward@1.567,120,103,pass,history_forward@1.567
+c02-u15-t2.mp4,holdout,first,False,history_forward,27,43,3.967,120,38,miss,,120,38,miss,
+c02-u15-t3.mp4,holdout,extra,False,history_forward,31,52,3.967,120,63,pass,history_forward@1.267,120,63,pass,history_forward@1.267
+c02-u16-t1.mp4,holdout,extra,False,history_forward,54,100,3.967,120,103,pass,history_forward@2.167,120,103,pass,history_forward@2.167
+c02-u16-t2.mp4,holdout,extra,False,history_forward,37,63,3.967,120,101,pass,history_forward@1.467,120,101,pass,history_forward@1.467
+c02-u16-t3.mp4,holdout,first,False,history_forward,37,67,3.967,120,102,pass,history_forward@1.533,120,102,pass,history_forward@1.533
+c02-u17-t1.mp4,holdout,first,False,history_forward,33,57,3.967,120,76,pass,history_forward@1.367,120,76,pass,history_forward@1.367
+c02-u17-t2.mp4,holdout,extra,False,history_forward,30,55,3.967,120,78,pass,history_forward@1.333,120,78,pass,history_forward@1.333
+c02-u17-t3.mp4,holdout,extra,False,history_forward,34,57,3.967,120,66,pass,history_forward@1.433,120,66,pass,history_forward@1.433
+c02-u18-t1.mp4,holdout,extra,False,history_forward,33,54,3.967,120,100,pass,history_forward@1.400,120,100,pass,history_forward@1.400
+c02-u18-t2.mp4,holdout,first,False,history_forward,35,54,3.967,120,107,pass,history_forward@1.433,120,107,pass,history_forward@1.433
+c02-u18-t3.mp4,holdout,extra,False,history_forward,37,60,3.967,120,98,pass,history_forward@1.567,120,98,pass,history_forward@1.567
+c02-u19-t1.mp4,holdout,extra,False,history_forward,34,56,3.967,120,102,pass,history_forward@1.333,120,102,pass,history_forward@1.333
+c02-u19-t2.mp4,holdout,extra,False,history_forward,35,52,3.967,120,103,pass,history_forward@1.400,120,103,pass,history_forward@1.400
+c02-u19-t3.mp4,holdout,first,False,history_forward,38,54,3.967,120,102,pass,history_forward@1.467,120,102,pass,history_forward@1.467
+c02-u20-t1.mp4,holdout,first,False,history_forward,38,57,3.967,120,66,pass,history_forward@1.433,120,66,pass,history_forward@1.433
+c02-u20-t2.mp4,holdout,extra,False,history_forward,37,59,3.967,120,64,pass,history_forward@1.533,120,64,pass,history_forward@1.533
+c02-u20-t3.mp4,holdout,extra,False,history_forward,42,60,3.967,120,62,pass,history_forward@1.600,120,62,pass,history_forward@1.600
+c02-u21-t1.mp4,holdout,extra,False,history_forward,19,40,3.967,120,74,pass,history_forward@0.867,120,74,pass,history_forward@0.867
+c02-u21-t2.mp4,holdout,first,False,history_forward,13,36,3.967,120,78,pass,history_forward@0.600,120,78,pass,history_forward@0.600
+c02-u21-t3.mp4,holdout,extra,False,history_forward,14,49,3.967,120,86,pass,history_forward@0.767,120,86,pass,history_forward@0.767
+c05-u01-t1.mp4,dev,extra,False,prev_tab,35,58,3.967,120,61,pass,prev_tab@1.733,120,61,pass,prev_tab@1.733
+c05-u01-t2.mp4,dev,extra,False,prev_tab,32,50,3.967,120,36,pass,prev_tab@1.567,120,36,pass,prev_tab@1.567
+c05-u01-t3.mp4,dev,first,False,prev_tab,33,57,3.967,120,66,pass,prev_tab@1.733,120,66,pass,prev_tab@1.733
+c05-u02-t1.mp4,dev,first,False,prev_tab,20,43,3.967,120,32,miss,,120,32,miss,
+c05-u02-t2.mp4,dev,extra,False,prev_tab,28,46,3.967,120,41,pass,prev_tab@1.433,120,41,pass,prev_tab@1.433
+c05-u02-t3.mp4,dev,extra,False,prev_tab,15,39,3.967,120,43,pass,prev_tab@1.100,120,43,pass,prev_tab@1.100
+c05-u03-t1.mp4,dev,extra,False,prev_tab,19,49,3.967,120,110,pass,prev_tab@1.200,120,110,pass,prev_tab@1.200
+c05-u03-t2.mp4,dev,first,False,prev_tab,29,48,3.967,120,57,pass,prev_tab@1.233,120,57,pass,prev_tab@1.233
+c05-u03-t3.mp4,dev,extra,False,prev_tab,32,51,3.967,120,52,pass,prev_tab@1.433,120,52,pass,prev_tab@1.433
+c05-u04-t1.mp4,dev,extra,False,prev_tab,27,46,3.967,120,70,pass,prev_tab@1.400,120,70,pass,prev_tab@1.400
+c05-u04-t2.mp4,dev,extra,False,prev_tab,36,47,3.967,120,58,pass,prev_tab@1.367,120,58,pass,prev_tab@1.367
+c05-u04-t3.mp4,dev,first,False,prev_tab,26,43,3.967,120,45,pass,prev_tab@1.167,120,45,pass,prev_tab@1.167
+c05-u05-t1.mp4,dev,first,False,prev_tab,31,61,3.967,120,50,pass,prev_tab@1.667,120,50,pass,prev_tab@1.667
+c05-u05-t2.mp4,dev,extra,False,prev_tab,31,51,3.967,120,53,pass,prev_tab@1.533,120,53,pass,prev_tab@1.533
+c05-u05-t3.mp4,dev,extra,False,prev_tab,30,51,3.967,120,58,pass,prev_tab@1.633,120,58,pass,prev_tab@1.633
+c05-u06-t1.mp4,dev,extra,False,prev_tab,30,78,3.967,120,90,pass,prev_tab@2.100,120,90,pass,prev_tab@2.100
+c05-u06-t2.mp4,dev,first,False,prev_tab,21,42,3.967,120,63,pass,prev_tab@1.300,120,63,pass,prev_tab@1.300
+c05-u06-t3.mp4,dev,extra,False,prev_tab,26,51,3.967,120,41,pass,prev_tab@1.500,120,41,pass,prev_tab@1.500
+c05-u07-t1.mp4,dev,extra,False,prev_tab,30,55,3.967,120,59,pass,prev_tab@1.733,120,59,pass,prev_tab@1.733
+c05-u07-t2.mp4,dev,extra,False,prev_tab,35,69,3.967,120,72,pass,prev_tab@2.000,120,72,pass,prev_tab@2.000
+c05-u07-t3.mp4,dev,first,False,prev_tab,18,39,3.967,120,60,pass,prev_tab@1.067,120,60,pass,prev_tab@1.067
+c05-u08-t1.mp4,dev,first,False,prev_tab,29,57,3.967,120,77,pass,prev_tab@1.600,120,77,pass,prev_tab@1.600
+c05-u08-t2.mp4,dev,extra,False,prev_tab,23,46,3.967,120,55,pass,prev_tab@1.367,120,55,pass,prev_tab@1.367
+c05-u08-t3.mp4,dev,extra,False,prev_tab,17,33,3.967,120,33,pass,prev_tab@1.067,120,33,pass,prev_tab@1.067
+c05-u09-t1.mp4,dev,extra,False,prev_tab,23,44,3.967,120,39,miss,,120,39,miss,
+c05-u09-t2.mp4,dev,first,False,prev_tab,24,38,3.967,120,29,pass,prev_tab@1.233,120,29,pass,prev_tab@1.233
+c05-u09-t3.mp4,dev,extra,False,prev_tab,27,43,3.967,120,39,pass,prev_tab@1.300,120,39,pass,prev_tab@1.300
+c05-u10-t1.mp4,holdout,extra,False,prev_tab,25,37,3.967,120,35,pass,prev_tab@1.100,120,35,pass,prev_tab@1.100
+c05-u10-t2.mp4,holdout,extra,False,prev_tab,21,35,3.967,120,47,pass,prev_tab@1.033,120,47,pass,prev_tab@1.033
+c05-u10-t3.mp4,holdout,first,False,prev_tab,27,52,3.967,120,42,wrong,next_tab@1.067,120,42,wrong,next_tab@1.067
+c05-u11-t1.mp4,holdout,first,False,prev_tab,6,24,3.967,120,46,pass,prev_tab@0.667,120,46,pass,prev_tab@0.667
+c05-u11-t2.mp4,holdout,extra,False,prev_tab,8,24,3.967,120,21,miss,,120,21,miss,
+c05-u11-t3.mp4,holdout,extra,False,prev_tab,26,35,3.967,120,32,miss,,120,32,miss,
+c05-u12-t1.mp4,holdout,extra,False,prev_tab,22,42,3.967,120,48,pass,prev_tab@1.133,120,48,pass,prev_tab@1.133
+c05-u12-t2.mp4,holdout,first,False,prev_tab,23,43,3.967,120,51,pass,prev_tab@1.267,120,51,pass,prev_tab@1.267
+c05-u12-t3.mp4,holdout,extra,False,prev_tab,23,37,3.967,120,38,pass,prev_tab@1.100,120,38,pass,prev_tab@1.100
+c05-u13-t1.mp4,holdout,extra,False,prev_tab,20,36,3.967,120,35,pass,prev_tab@1.033,120,35,pass,prev_tab@1.033
+c05-u13-t2.mp4,holdout,extra,False,prev_tab,30,43,3.967,120,41,pass,prev_tab@1.267,120,41,pass,prev_tab@1.267
+c05-u13-t3.mp4,holdout,first,False,prev_tab,25,40,3.967,120,41,pass,prev_tab@1.200,120,41,pass,prev_tab@1.200
+c05-u14-t1.mp4,holdout,first,False,prev_tab,35,60,3.967,120,97,pass,prev_tab@1.833,120,97,pass,prev_tab@1.833
+c05-u14-t2.mp4,holdout,extra,False,prev_tab,28,52,3.967,120,102,pass,prev_tab@1.600,120,102,pass,prev_tab@1.600
+c05-u14-t3.mp4,holdout,extra,False,prev_tab,31,56,3.967,120,105,pass,prev_tab@1.667,120,105,pass,prev_tab@1.667
+c05-u15-t1.mp4,holdout,extra,False,prev_tab,49,59,3.967,120,74,pass,prev_tab@1.900,120,74,pass,prev_tab@1.900
+c05-u15-t2.mp4,holdout,first,False,prev_tab,34,60,3.967,120,53,pass,prev_tab@1.867,120,53,pass,prev_tab@1.867
+c05-u15-t3.mp4,holdout,extra,False,prev_tab,38,58,3.967,120,47,pass,prev_tab@1.833,120,47,pass,prev_tab@1.833
+c05-u16-t1.mp4,holdout,extra,False,prev_tab,67,87,3.967,120,82,pass,prev_tab@2.767,120,82,pass,prev_tab@2.767
+c05-u16-t2.mp4,holdout,extra,False,prev_tab,38,71,3.967,120,102,pass,prev_tab@2.167,120,102,pass,prev_tab@2.167
+c05-u16-t3.mp4,holdout,first,False,prev_tab,35,67,3.967,120,99,pass,prev_tab@2.067,119,99,pass,prev_tab@2.067
+c05-u17-t1.mp4,holdout,first,False,prev_tab,43,62,3.967,120,82,multiple,prev_tab@1.867 next_tab@3.200,120,82,multiple,prev_tab@1.867 next_tab@3.200
+c05-u17-t2.mp4,holdout,extra,False,prev_tab,50,70,3.967,120,75,multiple,scroll_up@1.700 next_tab@2.533,120,75,multiple,scroll_up@1.700 next_tab@2.533
+c05-u17-t3.mp4,holdout,extra,False,prev_tab,47,64,3.967,120,66,pass,prev_tab@2.100,120,66,pass,prev_tab@2.100
+c05-u18-t1.mp4,holdout,extra,False,prev_tab,50,70,3.967,120,98,wrong,next_tab@1.867,120,98,wrong,next_tab@1.867
+c05-u18-t2.mp4,holdout,first,False,prev_tab,43,64,3.967,120,101,wrong,next_tab@1.667,120,101,wrong,next_tab@1.667
+c05-u18-t3.mp4,holdout,extra,False,prev_tab,23,44,3.967,120,104,pass,prev_tab@1.300,120,104,pass,prev_tab@1.300
+c05-u19-t1.mp4,holdout,extra,False,prev_tab,44,75,3.967,120,82,pass,prev_tab@2.033,120,82,pass,prev_tab@2.033
+c05-u19-t2.mp4,holdout,extra,False,prev_tab,63,94,3.967,120,102,pass,prev_tab@2.833,120,102,pass,prev_tab@2.833
+c05-u19-t3.mp4,holdout,first,False,prev_tab,38,65,3.967,120,97,pass,prev_tab@1.933,120,97,pass,prev_tab@1.933
+c05-u20-t1.mp4,holdout,first,False,prev_tab,26,52,3.967,120,43,wrong,next_tab@1.167,120,43,wrong,next_tab@1.167
+c05-u20-t2.mp4,holdout,extra,False,prev_tab,35,58,3.967,120,49,wrong,next_tab@1.333,120,49,wrong,next_tab@1.333
+c05-u20-t3.mp4,holdout,extra,False,prev_tab,38,66,3.967,120,59,wrong,next_tab@1.700,120,59,wrong,next_tab@1.700
+c05-u21-t1.mp4,holdout,extra,False,prev_tab,10,32,3.967,120,84,pass,prev_tab@0.800,120,84,pass,prev_tab@0.800
+c05-u21-t2.mp4,holdout,first,False,prev_tab,1,30,3.967,120,55,pass,prev_tab@0.667,120,55,pass,prev_tab@0.667
+c05-u21-t3.mp4,holdout,extra,False,prev_tab,13,28,3.967,120,43,pass,prev_tab@0.633,120,43,pass,prev_tab@0.633
+c06-u01-t1.mp4,dev,extra,False,next_tab,27,52,3.967,120,55,pass,next_tab@1.400,120,55,pass,next_tab@1.433
+c06-u01-t2.mp4,dev,extra,False,next_tab,34,52,3.967,120,52,pass,next_tab@1.433,120,52,pass,next_tab@1.467
+c06-u01-t3.mp4,dev,first,False,next_tab,27,51,3.967,120,110,pass,next_tab@1.233,120,110,pass,next_tab@1.233
+c06-u02-t1.mp4,dev,first,False,next_tab,11,39,3.967,120,69,pass,next_tab@0.700,120,69,pass,next_tab@0.700
+c06-u02-t2.mp4,dev,extra,False,next_tab,21,44,3.967,120,56,pass,next_tab@0.967,120,56,pass,next_tab@0.967
+c06-u02-t3.mp4,dev,extra,False,next_tab,21,42,3.967,120,54,pass,next_tab@1.000,120,54,pass,next_tab@1.000
+c06-u03-t1.mp4,dev,extra,False,next_tab,30,53,3.967,120,109,pass,next_tab@1.433,120,109,pass,next_tab@1.433
+c06-u03-t2.mp4,dev,first,False,next_tab,19,38,3.967,120,68,pass,next_tab@1.000,120,68,pass,next_tab@1.000
+c06-u03-t3.mp4,dev,extra,False,next_tab,25,38,3.967,120,62,pass,next_tab@1.100,120,62,pass,next_tab@1.100
+c06-u04-t1.mp4,dev,extra,False,next_tab,19,34,3.967,120,46,pass,next_tab@1.067,120,46,pass,next_tab@1.067
+c06-u04-t2.mp4,dev,extra,False,next_tab,13,30,3.967,120,49,pass,next_tab@0.800,120,49,pass,next_tab@0.800
+c06-u04-t3.mp4,dev,first,False,next_tab,15,32,3.967,120,69,pass,next_tab@0.967,119,69,pass,next_tab@0.967
+c06-u05-t1.mp4,dev,first,False,next_tab,40,62,3.967,120,75,pass,next_tab@1.967,120,75,pass,next_tab@1.967
+c06-u05-t2.mp4,dev,extra,False,next_tab,29,49,3.967,120,64,pass,next_tab@1.567,120,64,pass,next_tab@1.567
+c06-u05-t3.mp4,dev,extra,False,next_tab,22,42,3.967,120,57,pass,next_tab@1.367,120,57,pass,next_tab@1.367
+c06-u06-t1.mp4,dev,extra,False,next_tab,27,46,3.967,120,54,pass,next_tab@1.400,120,54,pass,next_tab@1.400
+c06-u06-t2.mp4,dev,first,False,next_tab,21,38,3.967,120,46,pass,next_tab@1.033,120,46,pass,next_tab@1.033
+c06-u06-t3.mp4,dev,extra,False,next_tab,30,46,3.967,120,45,pass,next_tab@1.300,120,45,pass,next_tab@1.300
+c06-u07-t1.mp4,dev,extra,False,next_tab,33,68,3.967,120,80,pass,next_tab@2.100,120,80,pass,next_tab@2.100
+c06-u07-t2.mp4,dev,extra,False,next_tab,25,47,3.967,120,67,pass,next_tab@1.500,120,67,pass,next_tab@1.500
+c06-u07-t3.mp4,dev,first,False,next_tab,29,46,3.967,120,51,pass,next_tab@1.433,120,51,pass,next_tab@1.433
+c06-u08-t1.mp4,dev,first,False,next_tab,22,38,3.967,120,68,pass,next_tab@0.967,120,68,pass,next_tab@0.967
+c06-u08-t2.mp4,dev,extra,False,next_tab,26,38,3.967,120,86,pass,next_tab@1.067,120,86,pass,next_tab@1.067
+c06-u08-t3.mp4,dev,extra,False,next_tab,24,35,3.967,120,20,miss,,120,20,miss,
+c06-u09-t1.mp4,dev,extra,False,next_tab,19,40,3.967,120,52,pass,next_tab@1.300,120,52,pass,next_tab@1.300
+c06-u09-t2.mp4,dev,first,False,next_tab,23,43,3.967,120,51,pass,next_tab@1.400,120,51,pass,next_tab@1.400
+c06-u09-t3.mp4,dev,extra,False,next_tab,31,47,3.967,120,56,miss,,120,56,miss,
+c06-u10-t1.mp4,holdout,extra,False,next_tab,36,48,3.967,120,51,pass,next_tab@1.500,120,51,pass,next_tab@1.500
+c06-u10-t2.mp4,holdout,extra,False,next_tab,18,34,3.967,120,50,pass,next_tab@0.933,120,50,pass,next_tab@0.933
+c06-u10-t3.mp4,holdout,first,False,next_tab,21,41,3.967,120,45,pass,next_tab@1.133,120,45,pass,next_tab@1.133
+c06-u11-t1.mp4,holdout,first,False,next_tab,1,22,3.967,120,34,pass,next_tab@0.433,120,34,pass,next_tab@0.433
+c06-u11-t2.mp4,holdout,extra,False,next_tab,17,33,3.967,120,43,pass,next_tab@0.867,120,43,pass,next_tab@0.867
+c06-u11-t3.mp4,holdout,extra,False,next_tab,4,22,3.967,120,48,pass,next_tab@0.667,120,48,pass,next_tab@0.667
+c06-u12-t1.mp4,holdout,extra,False,next_tab,19,38,3.967,120,50,pass,next_tab@1.100,120,50,pass,next_tab@1.100
+c06-u12-t2.mp4,holdout,first,False,next_tab,19,34,3.967,120,49,pass,next_tab@0.967,120,49,pass,next_tab@0.967
+c06-u12-t3.mp4,holdout,extra,False,next_tab,17,29,3.967,120,39,pass,next_tab@0.867,120,39,pass,next_tab@0.867
+c06-u13-t1.mp4,holdout,extra,False,next_tab,32,46,3.967,120,48,pass,next_tab@1.300,120,48,pass,next_tab@1.300
+c06-u13-t2.mp4,holdout,extra,False,next_tab,34,50,3.967,120,49,pass,next_tab@1.500,120,49,pass,next_tab@1.500
+c06-u13-t3.mp4,holdout,first,False,next_tab,18,35,3.967,120,40,pass,next_tab@1.000,120,40,pass,next_tab@1.000
+c06-u14-t1.mp4,holdout,first,False,next_tab,34,50,3.967,120,99,pass,next_tab@1.467,120,99,pass,next_tab@1.467
+c06-u14-t2.mp4,holdout,extra,False,next_tab,36,56,3.967,120,97,wrong,prev_tab@1.333,120,97,wrong,prev_tab@1.333
+c06-u14-t3.mp4,holdout,extra,False,next_tab,28,49,3.967,120,107,wrong,prev_tab@1.133,120,107,wrong,prev_tab@1.133
+c06-u15-t1.mp4,holdout,extra,False,next_tab,45,58,3.967,120,66,pass,next_tab@1.833,120,66,pass,next_tab@1.833
+c06-u15-t2.mp4,holdout,first,False,next_tab,35,48,3.967,120,60,pass,next_tab@1.433,120,60,pass,next_tab@1.433
+c06-u15-t3.mp4,holdout,extra,False,next_tab,32,44,3.967,120,45,pass,next_tab@1.300,120,45,pass,next_tab@1.300
+c06-u16-t1.mp4,holdout,extra,False,next_tab,53,75,3.967,120,101,pass,next_tab@2.267,120,101,pass,next_tab@2.267
+c06-u16-t2.mp4,holdout,extra,False,next_tab,30,57,3.967,120,104,pass,next_tab@1.567,120,104,pass,next_tab@1.567
+c06-u16-t3.mp4,holdout,first,False,next_tab,31,59,3.967,120,100,pass,next_tab@1.633,120,100,pass,next_tab@1.633
+c06-u17-t1.mp4,holdout,first,False,next_tab,34,50,3.967,120,59,wrong,prev_tab@2.033,120,59,wrong,prev_tab@2.033
+c06-u17-t2.mp4,holdout,extra,False,next_tab,36,58,3.967,120,78,pass,next_tab@1.667,120,78,pass,next_tab@1.667
+c06-u17-t3.mp4,holdout,extra,False,next_tab,37,52,3.967,120,66,miss,,120,66,miss,
+c06-u18-t1.mp4,holdout,extra,False,next_tab,32,45,3.967,120,106,multiple,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,120,106,multiple,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900
+c06-u18-t2.mp4,holdout,first,False,next_tab,31,45,3.967,120,105,pass,next_tab@1.300,120,105,pass,next_tab@1.300
+c06-u18-t3.mp4,holdout,extra,False,next_tab,30,47,3.967,120,100,pass,next_tab@1.333,120,100,pass,next_tab@1.333
+c06-u19-t1.mp4,holdout,extra,False,next_tab,37,50,3.967,120,104,pass,next_tab@1.433,120,104,pass,next_tab@1.433
+c06-u19-t2.mp4,holdout,extra,False,next_tab,31,41,3.967,120,104,pass,next_tab@1.167,120,104,pass,next_tab@1.167
+c06-u19-t3.mp4,holdout,first,False,next_tab,29,42,3.967,120,103,pass,next_tab@1.200,120,103,pass,next_tab@1.200
+c06-u20-t1.mp4,holdout,first,False,next_tab,24,42,3.967,120,36,pass,next_tab@1.167,120,36,pass,next_tab@1.167
+c06-u20-t2.mp4,holdout,extra,False,next_tab,16,35,3.967,120,50,pass,next_tab@1.067,120,50,pass,next_tab@1.067
+c06-u20-t3.mp4,holdout,extra,False,next_tab,34,47,3.967,120,50,pass,next_tab@1.533,120,50,pass,next_tab@1.533
+c06-u21-t1.mp4,holdout,extra,False,next_tab,15,30,3.967,120,64,pass,next_tab@0.700,120,64,pass,next_tab@0.700
+c06-u21-t2.mp4,holdout,first,False,next_tab,35,56,3.967,120,62,pass,next_tab@1.467,120,62,pass,next_tab@1.467
+c06-u21-t3.mp4,holdout,extra,False,next_tab,28,45,3.967,120,70,pass,next_tab@1.267,120,70,pass,next_tab@1.267
+c1.gif,mixed,IPN Hand,False,,,,1.8,31,14,observed,,31,14,observed,
+c2.gif,mixed,IPN Hand,False,,,,1.8,31,31,observed,prev_tab@1.200,31,31,observed,prev_tab@1.200
+c3.gif,mixed,IPN Hand,False,,,,0.9,16,15,observed,,16,15,observed,
+c4.gif,mixed,IPN Hand,False,,,,0.78,14,14,observed,,14,14,observed,
+c5.gif,mixed,IPN Hand,False,,,,1.74,30,30,observed,,30,30,observed,
+c6.gif,mixed,IPN Hand,False,,,,1.8,31,29,observed,,31,29,observed,
+c7.gif,mixed,IPN Hand,False,,,,1.68,29,25,observed,,29,25,observed,
+c8.gif,mixed,IPN Hand,False,,,,1.92,33,31,observed,,33,31,observed,
+c9.gif,mixed,IPN Hand,False,,,,1.8,31,31,observed,,31,31,observed,
+c10.gif,mixed,IPN Hand,False,,,,1.14,20,20,observed,,20,20,observed,
+c11.gif,mixed,IPN Hand,False,,,,1.44,25,25,observed,,25,25,observed,
+c12.gif,mixed,IPN Hand,False,,,,0.9,16,16,observed,,16,16,observed,
+c13.gif,mixed,IPN Hand,False,,,,0.9,16,16,observed,,16,16,observed,
+ud1-fist.mp4,mixed,UD,False,,,,4.189,125,69,observed,,125,69,observed,
+ud1-four.mp4,mixed,UD,False,,,,4.898,146,75,observed,,146,75,observed,
+ud1-me.mp4,mixed,UD,False,,,,4.189,125,68,observed,,125,68,observed,
+ud1-one.mp4,mixed,UD,False,,,,4.155,124,58,observed,scroll_up@1.790 scroll_up@1.959,124,58,observed,scroll_up@1.790 scroll_up@1.959
+ud1-small.mp4,mixed,UD,False,,,,5.438,162,99,observed,,162,99,observed,
+ud2-fist.mp4,mixed,UD,False,,,,10.766,324,92,observed,,324,92,observed,
+Woman_counting_on_fingers.webm,mixed,Wikimedia,False,,,,12.75,377,355,observed,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926,377,355,observed,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926
+Finger-counting_in_Dutch.webm,mixed,Wikimedia,False,,,,13.2,397,397,observed,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200,397,397,observed,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200
+Gesture_Pinch.ogv,mixed,Wikimedia,False,,,,4.338,131,0,observed,,131,0,observed,
+HandWaveExample.webm,mixed,Wikimedia,False,,,,5.167,156,144,observed,,156,144,observed,
+NGT_handalfabet.webm,mixed,Wikimedia,False,,,,40.007,1200,1060,observed,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370,1200,1060,observed,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370
+Alphabets_-_Ghanaian_Sign_Language.webm,mixed,Wikimedia,False,,,,51.033,1532,1413,observed,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500,1532,1413,observed,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500
+A_1.mp4,mixed,ASL,False,,,,32.267,969,969,observed,,969,969,observed,
+B_1.mp4,mixed,ASL,False,,,,32.567,978,978,observed,app_switcher_start@2.000 app_switcher_cancel@10.000,978,978,observed,app_switcher_start@2.000 app_switcher_cancel@10.000
+W_1.mp4,mixed,ASL,False,,,,35.367,1062,1060,observed,,1062,1060,observed,
+W_2.mp4,mixed,ASL,False,,,,33.4,1003,996,observed,,1003,996,observed,
+aidin-swipes.mp4,mixed,Demo,False,,,,13.9,140,31,observed,,140,31,observed,
+faizy-pinch-scroll.mp4,mixed,Demo,False,,,,9.917,120,120,observed,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@2.583 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167,120,120,observed,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@2.583 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167
+c03-u01-t2.avi,mixed,Vertical,False,,,,3.967,120,58,observed,,120,58,observed,
+c04-u07-t1.avi,mixed,Vertical,False,,,,3.967,120,80,observed,,120,80,observed,
+c07-u05-t1.avi,mixed,Vertical,False,,,,3.967,120,81,observed,,120,81,observed,
+c08-u01-t2.avi,mixed,Vertical,False,,,,3.967,120,52,observed,,120,52,observed,
+Typing_example.ogv,everyday,Everyday,False,,,,34.833,1046,405,quiet,,1046,405,quiet,
+Speed_typing_with_dvorak.webm,everyday,Everyday,False,,,,76.878,2307,770,quiet,,2307,770,quiet,
+Solving_Rubiks_Cube.webm,everyday,Everyday,False,,,,116.733,3400,1781,unwanted,history_back@35.367,3400,1782,unwanted,history_back@35.367
+Clean_hands_short.webm,everyday,Everyday,False,,,,22.956,689,438,quiet,,689,438,quiet,
+pointing-2.mp4,everyday,Pointing,False,,,,3.8,58,2,quiet,,58,2,quiet,
+pointing-3.mp4,everyday,Pointing,False,,,,11.2,169,1,quiet,,169,1,quiet,
+pointing-5.mp4,everyday,Pointing,False,,,,8.0,121,36,quiet,,121,36,quiet,
+pointing-6.mp4,everyday,Pointing,False,,,,6.8,103,10,quiet,,103,10,quiet,
+pointing-7.mp4,everyday,Pointing,False,,,,4.8,73,43,quiet,,73,43,quiet,
+pointing-8.mp4,everyday,Pointing,False,,,,4.4,67,30,quiet,,67,30,quiet,
+pointing-9.mp4,everyday,Pointing,False,,,,10.4,157,67,quiet,,157,67,quiet,
+typing-103.mp4,everyday,Typing,False,,,,4.067,123,1,quiet,,123,1,quiet,
+typing-179.mp4,everyday,Typing,False,,,,8.133,245,4,quiet,,245,4,quiet,
+typing-245.mp4,everyday,Typing,False,,,,9.333,281,11,quiet,,281,11,quiet,
+typing-323.mp4,everyday,Typing,False,,,,11.3,340,0,quiet,,340,0,quiet,
+Fast_Typing_Example.webm,everyday,Typing,False,,,,27.827,834,834,quiet,,834,834,quiet,
+Hunt_and_peck_typing_Monkeytype_benchmark.webm,everyday,Typing,False,,,,18.952,1137,1136,unwanted,history_forward@1.969 history_forward@8.509,1102,1101,unwanted,history_forward@1.969 history_forward@8.509
+Touch_Typing_example._Monkeytype_160WPM_.webm,everyday,Typing,False,,,,126.272,1856,1569,quiet,,1856,1569,quiet,
+Olivetti_Lettera_22_-_typing_a_document_using_tab_stops.webm,everyday,Typing,False,,,,55.36,1385,128,quiet,,1385,128,quiet,
+Snapping_fingers.ogv,everyday,Snapping,False,,,,2.067,63,63,quiet,,63,63,quiet,
+Alt_Finger_Snap.ogv,everyday,Snapping,False,,,,3.937,119,103,quiet,,119,103,quiet,
+Finger_snap.ogv,everyday,Snapping,False,,,,2.033,62,58,quiet,,62,58,quiet,
+Gesture_Flick.ogv,everyday,Touchscreen,False,,,,4.505,136,5,quiet,,136,5,quiet,
+Gesture_Long_Press.ogv,everyday,Touchscreen,False,,,,4.671,141,0,quiet,,141,0,quiet,
+Gesture_Scroll.ogv,everyday,Touchscreen,False,,,,4.004,121,0,quiet,,121,0,quiet,
+Gesture_Tap.ogv,everyday,Touchscreen,False,,,,2.002,61,0,quiet,,61,0,quiet,
+Gesture_Two_Finger_Scroll.ogv,everyday,Touchscreen,False,,,,4.505,136,0,quiet,,136,0,quiet,
+Gesture_Unpinch.ogv,everyday,Touchscreen,False,,,,4.004,121,7,quiet,,121,7,quiet,
+Dell_laptop_keyboard_mouse_02.webm,everyday,Keyboard,False,,,,5.587,169,0,quiet,,169,0,quiet,
+Dell_laptop_keyboard_mouse_001.webm,everyday,Keyboard,False,,,,5.486,165,0,quiet,,165,0,quiet,
+c09-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,77,observed,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400,120,77,observed,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400
+c11-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,67,observed,,120,67,observed,
+c12-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,103,observed,,120,103,observed,
+c13-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,83,observed,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133,120,83,observed,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133
+c14-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,73,observed,,120,73,observed,
+c15-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,90,observed,,120,90,observed,
+c23-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,63,observed,,120,63,observed,
+c24-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,99,observed,,120,99,observed,
+c25-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,100,observed,click@1.267,120,100,observed,click@1.267

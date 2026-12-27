@@ -2,7 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>]</key>
-	<string></string>
+    <key>CFBundleDisplayName</key>
+    <string>HandsFree</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Connect to the computer you choose to send hands-free controls over your Wi-Fi network.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Hear one voice command when you tap Listen.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Turn your speech into a command for your computer. Apple may process speech when on-device recognition is unavailable.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>Use phone tilt to move the cursor and a light knock to click.</string>
 </dict>
 </plist>

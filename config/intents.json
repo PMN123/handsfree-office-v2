@@ -1,5 +1,5 @@
 {
-  "meta": { "notes": "Patterns first, then keyword contains, then TF-IDF, then LLM." },
+  "meta": { "notes": "Patterns, whole phrases, then TF-IDF. Optional local fallback for non-sensitive commands." },
 
   "type_text": {
     "patterns": ["(?i)^(type|write|dictate)\\s+(?P<text>.+)$"],
@@ -101,7 +101,7 @@
   "scroll_top": { "examples": ["scroll to top", "go to top"] },
   "scroll_bottom": { "examples": ["scroll to bottom", "go to bottom"] },
 
-  "tab_key": { "examples": ["tab", "next field"] },
+  "tab_key": { "examples": ["tab"] },
   "shift_tab_key": { "examples": ["shift tab", "previous field"] },
   "enter_key": { "examples": ["press enter", "hit return"] },
   "escape_key": { "examples": ["press escape", "cancel"] },

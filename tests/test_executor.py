@@ -2,8 +2,8 @@
 
 Runnable with pytest OR directly:  python tests/test_executor.py
 """
-import sys
 import contextlib
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,8 +11,13 @@ sys.path.insert(0, str(ROOT / "server"))
 
 import executor
 from executor import (
-    MacExecutor, WinExecutor, LinuxExecutor, create_executor,
-    gmail_compose_url, GOOGLE_SLIDES_PRESENT_URL, NEW_TAB_URL,
+    GOOGLE_SLIDES_PRESENT_URL,
+    NEW_TAB_URL,
+    LinuxExecutor,
+    MacExecutor,
+    WinExecutor,
+    create_executor,
+    gmail_compose_url,
 )
 
 
@@ -31,15 +36,13 @@ def stub_io():
     """Stub time.sleep and pyautogui.hotkey so executor methods don't block or
     actually press keys. Returns a dict that records the hotkey call."""
     import time
-    import pyautogui
+    from types import SimpleNamespace
+    from unittest.mock import patch
     rec = {}
-    o_sleep, o_hotkey = time.sleep, pyautogui.hotkey
-    time.sleep = lambda *a, **k: None
-    pyautogui.hotkey = lambda *keys: rec.__setitem__("hotkey", list(keys))
-    try:
+    gui = SimpleNamespace(hotkey=lambda *keys: rec.__setitem__("hotkey", list(keys)))
+    # Importing the real library already requires a display on Linux.
+    with patch.dict(sys.modules, pyautogui=gui), patch.object(time, "sleep"):
         yield rec
-    finally:
-        time.sleep, pyautogui.hotkey = o_sleep, o_hotkey
 
 
 def test_factory_returns_correct_class():
@@ -133,7 +136,7 @@ if __name__ == "__main__":
         try:
             fn()
             print(f"PASS  {fn.__name__}")
-        except Exception:
+        except Exception:  # noqa: BLE001 - standalone runner reports every failing test
             failed += 1
             print(f"FAIL  {fn.__name__}")
             traceback.print_exc()

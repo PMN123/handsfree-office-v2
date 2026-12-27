@@ -1,0 +1,81 @@
+file,split,batch,duplicate,expected,start,end,last_s,offline_frames,offline_tracked,offline_verdict,offline_events,offline_match_frames,offline_longest_run,camera_frames,camera_tracked,camera_verdict,camera_events,camera_match_frames,camera_longest_run
+c13-u02-t1.mp4,postures,index,False,index,19,103,3.967,120,102,pass,scroll_up@1.067 scroll_up@1.233 scroll_up@1.400 scroll_up@1.567 scroll_up@1.733 scroll_up@1.900 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567,80,80,120,102,pass,scroll_up@1.067 scroll_up@1.233 scroll_up@1.400 scroll_up@1.567 scroll_up@1.733 scroll_up@1.900 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567,80,80
+c13-u03-t2.mp4,postures,index,False,index,14,119,3.967,120,106,pass,scroll_up@0.900 scroll_up@1.067,19,18,120,106,pass,scroll_up@0.900 scroll_up@1.067,19,18
+c13-u04-t3.mp4,postures,index,False,index,9,119,3.967,120,114,pass,scroll_up@0.667 scroll_up@0.833 scroll_up@1.000 scroll_up@1.167 scroll_up@1.333 scroll_up@1.733 scroll_up@1.900 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,108,108,120,114,pass,scroll_up@0.667 scroll_up@0.833 scroll_up@1.000 scroll_up@1.167 scroll_up@1.333 scroll_up@1.733 scroll_up@1.900 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,108,108
+c13-u05-t1.mp4,postures,index,False,index,26,119,3.967,120,100,pass,scroll_up@1.100 scroll_up@1.433 scroll_up@1.600 scroll_up@1.767 scroll_up@1.933 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433 scroll_up@2.600 scroll_up@2.767 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.433 scroll_up@3.600 scroll_up@3.767 scroll_up@3.933,94,94,120,100,pass,scroll_up@1.100 scroll_up@1.433 scroll_up@1.600 scroll_up@1.767 scroll_up@1.933 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433 scroll_up@2.600 scroll_up@2.767 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.433 scroll_up@3.600 scroll_up@3.767 scroll_up@3.933,94,94
+c13-u06-t2.mp4,postures,index,False,index,22,119,3.967,120,102,pass,scroll_up@1.433 scroll_up@1.600 scroll_up@1.767 scroll_up@1.933 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433 scroll_up@2.600 scroll_up@2.767 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.433 scroll_up@3.600 scroll_up@3.767 scroll_up@3.933,98,98,120,102,pass,scroll_up@1.433 scroll_up@1.600 scroll_up@1.767 scroll_up@1.933 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433 scroll_up@2.600 scroll_up@2.767 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.433 scroll_up@3.600 scroll_up@3.767 scroll_up@3.933,98,98
+c13-u07-t3.mp4,postures,index,False,index,19,58,3.967,120,52,pass,scroll_up@0.900 scroll_up@1.067 scroll_up@1.233 scroll_up@1.400 scroll_up@1.567 scroll_up@1.733 scroll_up@1.900,40,40,120,52,pass,scroll_up@0.900 scroll_up@1.067 scroll_up@1.233 scroll_up@1.400 scroll_up@1.567 scroll_up@1.733 scroll_up@1.900,40,40
+c13-u08-t1.mp4,postures,index,False,index,23,119,3.967,120,102,pass,scroll_up@1.367 scroll_up@1.533 scroll_up@1.700 scroll_up@1.867 scroll_up@2.033 scroll_up@2.200 scroll_up@2.367 scroll_up@2.533 scroll_up@2.700 scroll_up@2.867 scroll_up@3.033 scroll_up@3.200 scroll_up@3.367 scroll_up@3.533 scroll_up@3.700 scroll_up@3.867,95,95,120,102,pass,scroll_up@1.367 scroll_up@1.533 scroll_up@1.700 scroll_up@1.867 scroll_up@2.033 scroll_up@2.200 scroll_up@2.367 scroll_up@2.533 scroll_up@2.700 scroll_up@2.867 scroll_up@3.033 scroll_up@3.200 scroll_up@3.367 scroll_up@3.533 scroll_up@3.700 scroll_up@3.867,95,95
+c13-u09-t2.mp4,postures,index,False,index,31,119,3.967,120,93,pass,scroll_up@1.367 scroll_up@1.533 scroll_up@1.700 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,89,89,120,93,pass,scroll_up@1.367 scroll_up@1.533 scroll_up@1.700 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,89,89
+c13-u10-t3.mp4,postures,index,False,index,21,72,3.967,120,58,pass,scroll_up@1.267 scroll_up@1.433 scroll_up@1.600 scroll_up@1.767 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433,52,52,120,58,pass,scroll_up@1.267 scroll_up@1.433 scroll_up@1.600 scroll_up@1.767 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433,52,52
+c13-u11-t1.mp4,postures,index,False,index,9,31,3.967,120,35,pass,scroll_up@0.667 scroll_up@0.833,21,21,120,35,pass,scroll_up@0.667 scroll_up@0.833,21,21
+c13-u12-t2.mp4,postures,index,False,index,14,119,3.967,120,115,pass,,18,6,120,115,pass,,18,6
+c13-u13-t3.mp4,postures,index,False,index,13,36,3.967,120,29,pass,scroll_up@0.767 scroll_up@0.933 scroll_up@1.100,24,24,120,29,pass,scroll_up@0.767 scroll_up@0.933 scroll_up@1.100,24,24
+c13-u14-t1.mp4,postures,index,False,index,23,119,3.967,120,102,pass,scroll_up@1.233 scroll_up@2.033 scroll_up@2.200 scroll_up@2.367 scroll_up@2.533 scroll_up@2.700 scroll_up@2.867 scroll_up@3.033 scroll_up@3.200 scroll_up@3.367 scroll_up@3.533 scroll_up@3.700 scroll_up@3.867,96,96,120,102,pass,scroll_up@1.233 scroll_up@2.033 scroll_up@2.200 scroll_up@2.367 scroll_up@2.533 scroll_up@2.700 scroll_up@2.867 scroll_up@3.033 scroll_up@3.200 scroll_up@3.367 scroll_up@3.533 scroll_up@3.700 scroll_up@3.867,96,96
+c13-u15-t2.mp4,postures,index,False,index,28,117,3.967,120,96,pass,scroll_up@1.667 scroll_up@1.833 scroll_up@2.000 scroll_up@2.167 scroll_up@2.333 scroll_up@2.500 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.433 scroll_up@3.600 scroll_up@3.767,90,90,120,96,pass,scroll_up@1.667 scroll_up@1.833 scroll_up@2.000 scroll_up@2.167 scroll_up@2.333 scroll_up@2.500 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.433 scroll_up@3.600 scroll_up@3.767,90,90
+c13-u16-t3.mp4,postures,index,False,index,30,119,3.967,120,95,pass,scroll_up@1.533 scroll_up@1.700 scroll_up@1.867 scroll_up@2.033 scroll_up@2.200 scroll_up@2.367 scroll_up@2.533 scroll_up@2.700 scroll_up@2.867 scroll_up@3.033 scroll_up@3.200 scroll_up@3.367 scroll_up@3.533 scroll_up@3.700 scroll_up@3.867,89,89,120,95,pass,scroll_up@1.533 scroll_up@1.700 scroll_up@1.867 scroll_up@2.033 scroll_up@2.200 scroll_up@2.367 scroll_up@2.533 scroll_up@2.700 scroll_up@2.867 scroll_up@3.033 scroll_up@3.200 scroll_up@3.367 scroll_up@3.533 scroll_up@3.700 scroll_up@3.867,89,89
+c13-u17-t1.mp4,postures,index,False,index,24,119,3.967,120,99,pass,scroll_up@1.300 scroll_up@1.467 scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133 scroll_up@3.300 scroll_up@3.467 scroll_up@3.633 scroll_up@3.800 scroll_up@3.967,96,96,120,99,pass,scroll_up@1.300 scroll_up@1.467 scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133 scroll_up@3.300 scroll_up@3.467 scroll_up@3.633 scroll_up@3.800 scroll_up@3.967,96,96
+c13-u18-t2.mp4,postures,index,False,index,15,119,3.967,120,106,pass,scroll_up@1.000 scroll_up@1.167 scroll_up@1.333 scroll_up@1.500 scroll_up@1.667 scroll_up@1.833 scroll_up@2.000 scroll_up@2.167 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,105,105,120,106,pass,scroll_up@1.000 scroll_up@1.167 scroll_up@1.333 scroll_up@1.500 scroll_up@1.667 scroll_up@1.833 scroll_up@2.000 scroll_up@2.167 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,105,105
+c13-u19-t3.mp4,postures,index,False,index,27,119,3.967,120,94,pass,scroll_up@1.400 scroll_up@1.567 scroll_up@1.733 scroll_up@1.900 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,92,92,120,94,pass,scroll_up@1.400 scroll_up@1.567 scroll_up@1.733 scroll_up@1.900 scroll_up@2.067 scroll_up@2.233 scroll_up@2.400 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,92,92
+c13-u20-t1.mp4,postures,index,False,index,25,119,3.967,120,102,pass,scroll_up@1.600 scroll_up@1.767 scroll_up@1.933 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433 scroll_up@2.600 scroll_up@2.767 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.667 scroll_up@3.833,91,88,120,102,pass,scroll_up@1.600 scroll_up@1.767 scroll_up@1.933 scroll_up@2.100 scroll_up@2.267 scroll_up@2.433 scroll_up@2.600 scroll_up@2.767 scroll_up@2.933 scroll_up@3.100 scroll_up@3.267 scroll_up@3.667 scroll_up@3.833,91,88
+c13-u21-t2.mp4,postures,index,False,index,1,119,3.967,120,119,pass,scroll_up@0.300 scroll_up@0.467 scroll_up@0.633 scroll_up@0.800 scroll_up@0.967 scroll_up@1.133 scroll_up@1.300 scroll_up@1.467 scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133 scroll_up@3.300 scroll_up@3.467 scroll_up@3.633 scroll_up@3.800 scroll_up@3.967,119,119,120,119,pass,scroll_up@0.300 scroll_up@0.467 scroll_up@0.633 scroll_up@0.800 scroll_up@0.967 scroll_up@1.133 scroll_up@1.300 scroll_up@1.467 scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133 scroll_up@3.300 scroll_up@3.467 scroll_up@3.633 scroll_up@3.800 scroll_up@3.967,119,119
+c14-u02-t1.mp4,postures,tabs,False,tabs,32,119,3.967,120,100,pass,,88,88,120,100,pass,,88,88
+c14-u03-t2.mp4,postures,tabs,False,tabs,13,119,3.967,120,110,pass,,107,107,120,110,pass,,107,107
+c14-u04-t3.mp4,postures,tabs,False,tabs,14,119,3.967,120,106,pass,,105,105,120,106,pass,,105,105
+c14-u05-t1.mp4,postures,tabs,False,tabs,20,119,3.967,120,102,pass,,100,100,120,102,pass,,100,100
+c14-u06-t2.mp4,postures,tabs,False,tabs,17,119,3.967,120,105,pass,,103,103,120,105,pass,,103,103
+c14-u07-t3.mp4,postures,tabs,False,tabs,20,71,3.967,120,57,pass,,52,52,120,57,pass,,52,52
+c14-u08-t1.mp4,postures,tabs,False,tabs,23,119,3.967,120,108,pass,,97,97,120,108,pass,,97,97
+c14-u09-t2.mp4,postures,tabs,False,tabs,23,119,3.967,120,102,pass,,97,97,120,102,pass,,97,97
+c14-u10-t3.mp4,postures,tabs,False,tabs,25,117,3.967,120,101,pass,,93,93,120,101,pass,,93,93
+c14-u11-t1.mp4,postures,tabs,False,tabs,14,63,3.967,120,62,pass,,43,43,120,62,pass,,43,43
+c14-u12-t2.mp4,postures,tabs,False,tabs,10,112,3.967,120,117,pass,,101,74,120,117,pass,,101,74
+c14-u13-t3.mp4,postures,tabs,False,tabs,16,42,3.967,120,32,pass,,27,27,120,32,pass,,27,27
+c14-u14-t1.mp4,postures,tabs,False,tabs,21,119,3.967,120,103,pass,,99,99,120,103,pass,,99,99
+c14-u15-t2.mp4,postures,tabs,False,tabs,22,76,3.967,120,60,pass,,55,55,120,60,pass,,55,55
+c14-u16-t3.mp4,postures,tabs,False,tabs,23,116,3.967,120,102,pass,,94,94,120,102,pass,,94,94
+c14-u17-t1.mp4,postures,tabs,False,tabs,21,119,3.967,120,103,pass,,99,99,120,103,pass,,99,99
+c14-u18-t2.mp4,postures,tabs,False,tabs,22,119,3.967,120,102,pass,,98,98,120,102,pass,,98,98
+c14-u19-t3.mp4,postures,tabs,False,tabs,30,119,3.967,120,93,pass,,88,88,120,93,pass,,88,88
+c14-u20-t1.mp4,postures,tabs,False,tabs,33,119,3.967,120,103,pass,,87,87,120,103,pass,,87,87
+c14-u21-t2.mp4,postures,tabs,False,tabs,1,119,3.967,120,120,pass,,119,119,120,120,pass,,119,119
+c15-u02-t1.mp4,postures,zoom,False,zoom,30,119,3.967,120,105,pass,,90,90,108,93,pass,,78,50
+c15-u03-t2.mp4,postures,zoom,False,zoom,17,119,3.967,120,111,pass,,103,103,120,111,pass,,103,103
+c15-u04-t3.mp4,postures,zoom,False,zoom,14,119,3.967,120,110,pass,,106,106,120,110,pass,,106,106
+c15-u05-t1.mp4,postures,zoom,False,zoom,27,119,3.967,120,88,pass,,85,84,120,88,pass,,85,84
+c15-u06-t2.mp4,postures,zoom,False,zoom,22,119,3.967,120,100,pass,,98,98,120,100,pass,,98,98
+c15-u07-t3.mp4,postures,zoom,False,zoom,13,81,3.967,120,76,pass,,68,68,120,76,pass,,68,68
+c15-u08-t1.mp4,postures,zoom,False,zoom,18,106,3.967,120,95,pass,,89,89,120,95,pass,,89,89
+c15-u09-t2.mp4,postures,zoom,False,zoom,25,119,3.967,120,102,pass,,95,95,120,102,pass,,95,95
+c15-u10-t3.mp4,postures,zoom,False,zoom,30,94,3.967,120,75,pass,,65,65,120,75,pass,,65,65
+c15-u11-t1.mp4,postures,zoom,False,zoom,19,55,3.967,120,54,pass,,28,27,120,54,pass,,28,27
+c15-u12-t2.mp4,postures,zoom,False,zoom,20,119,3.967,120,107,pass,,100,100,120,107,pass,,100,100
+c15-u13-t3.mp4,postures,zoom,False,zoom,18,38,3.967,120,30,pass,,21,21,120,30,pass,,21,21
+c15-u14-t1.mp4,postures,zoom,False,zoom,26,119,3.967,120,94,pass,,93,93,120,94,pass,,93,93
+c15-u15-t2.mp4,postures,zoom,False,zoom,23,82,3.967,120,64,pass,,60,60,120,64,pass,,60,60
+c15-u16-t3.mp4,postures,zoom,False,zoom,23,108,3.967,120,92,pass,,86,86,120,92,pass,,86,86
+c15-u17-t1.mp4,postures,zoom,False,zoom,26,119,3.967,120,98,pass,,94,94,120,98,pass,,94,94
+c15-u18-t2.mp4,postures,zoom,False,zoom,10,119,3.967,120,112,pass,,110,110,120,112,pass,,110,110
+c15-u19-t3.mp4,postures,zoom,False,zoom,32,119,3.967,120,91,pass,,88,88,120,91,pass,,88,88
+c15-u20-t1.mp4,postures,zoom,False,zoom,26,119,3.967,120,104,pass,,94,94,120,104,pass,,94,94
+c15-u21-t2.mp4,postures,zoom,False,zoom,1,108,3.967,120,112,pass,,108,108,120,112,pass,,108,108
+c25-u02-t1.mp4,postures,pinch,False,pinch,16,119,3.967,120,104,pass,click@1.067,102,102,120,104,pass,click@1.067,102,102
+c25-u03-t2.mp4,postures,pinch,False,pinch,14,119,3.967,120,106,pass,click@1.167,104,104,120,106,pass,click@1.167,104,104
+c25-u04-t3.mp4,postures,pinch,False,pinch,5,119,3.967,120,119,pass,click@0.867,102,102,120,119,pass,click@0.867,102,102
+c25-u05-t1.mp4,postures,pinch,False,pinch,30,119,3.967,120,92,pass,click@1.433,89,89,120,92,pass,click@1.433,89,89
+c25-u06-t2.mp4,postures,pinch,False,pinch,20,119,3.967,120,102,pass,click@1.133,98,98,120,102,pass,click@1.133,98,98
+c25-u07-t3.mp4,postures,pinch,False,pinch,17,79,3.967,120,66,pass,click@1.133,62,62,120,66,pass,click@1.133,62,62
+c25-u08-t1.mp4,postures,pinch,False,pinch,17,119,3.967,120,105,pass,click@0.967,99,99,120,105,pass,click@0.967,99,99
+c25-u09-t2.mp4,postures,pinch,False,pinch,18,119,3.967,120,102,pass,click@1.033,101,101,120,102,pass,click@1.033,101,101
+c25-u10-t3.mp4,postures,pinch,False,pinch,20,90,3.967,120,76,pass,click@1.600,50,50,120,76,pass,click@1.600,50,50
+c25-u11-t1.mp4,postures,pinch,False,pinch,12,74,3.967,120,76,pass,click@0.900,56,56,120,76,pass,click@0.900,56,56
+c25-u12-t2.mp4,postures,pinch,False,pinch,9,119,3.967,120,113,pass,click@0.833,109,109,120,113,pass,click@0.833,109,109
+c25-u13-t3.mp4,postures,pinch,False,pinch,15,50,3.967,120,39,miss,,0,0,120,39,miss,,0,0
+c25-u14-t1.mp4,postures,pinch,False,pinch,23,119,3.967,120,96,pass,click@1.233,91,91,120,96,pass,click@1.233,91,91
+c25-u15-t2.mp4,postures,pinch,False,pinch,22,91,3.967,120,85,pass,click@1.133,70,70,120,85,pass,click@1.133,70,70
+c25-u16-t3.mp4,postures,pinch,False,pinch,30,119,3.967,120,95,miss,,0,0,120,95,miss,,0,0
+c25-u17-t1.mp4,postures,pinch,False,pinch,22,119,3.967,120,100,pass,click@1.600,88,88,120,100,pass,click@1.600,88,88
+c25-u18-t2.mp4,postures,pinch,False,pinch,15,119,3.967,120,107,pass,click@1.033,105,105,120,107,pass,click@1.033,105,105
+c25-u19-t3.mp4,postures,pinch,False,pinch,30,119,3.967,120,93,pass,click@1.733,87,87,120,93,pass,click@1.733,87,87
+c25-u20-t1.mp4,postures,pinch,False,pinch,19,116,3.967,120,93,pass,click@1.400,84,83,120,93,pass,click@1.400,84,83
+c25-u21-t2.mp4,postures,pinch,False,pinch,1,119,3.967,120,119,pass,click@0.333,118,118,120,119,pass,click@0.333,118,118

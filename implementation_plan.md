@@ -1,5 +1,7 @@
 # HandsFree Cross-Platform Migration — Merged Architecture Plan
 
+> **Historical plan.** HandsFree now uses two native phone clients. Start with the [setup guide](README.md) and [tested compatibility](docs/COMPATIBILITY.md).
+
 ## Step 1: Codebase Audit (Verified — unchanged from initial audit)
 
 ### 1.1 Complete macOS Dependency Inventory

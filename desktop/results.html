@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HandsFree · Video tests</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="results.css">
+  <script src="results-data.js" defer></script>
+  <script src="results.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="mark.svg" alt="" width="44" height="44">HandsFree</div>
+    <a href="replay.html">Watch the replays <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Video tests</h1><p>Recorded camera input, processed locally. No desktop actions sent.</p></div>
+    <nav aria-label="Processing mode">
+      <button id="camera" aria-pressed="true">Real time</button>
+      <button id="offline" aria-pressed="false">Every frame</button>
+    </nav>
+  </div>
+  <div class="panel">
+    <div class="sample">
+      <label for="set">Recordings</label>
+      <select id="set">
+        <optgroup label="Cagliari · annotated swipes">
+          <option value="holdout">Test group · all takes</option>
+          <option value="extra">Two additional takes</option>
+          <option value="first">First take sampled</option>
+          <option value="dev">Development swipes</option>
+        </optgroup>
+        <optgroup label="Cagliari · held poses">
+          <option value="postures">Four poses · 20 people</option>
+        </optgroup>
+        <optgroup label="Unrelated activities">
+          <option value="everyday">Everyday activities</option>
+          <option value="guarded">Same clips with fist lock</option>
+          <option value="mixed">Other gesture examples</option>
+        </optgroup>
+        <optgroup label="Gesture Recognition · sequences">
+          <option value="sequence-final">Final test · 299 sequences</option>
+          <option value="sequence-slow">Validation · 15 fps</option>
+          <option value="sequence-fast">Validation · 30 fps</option>
+          <option value="sequence-check">Earlier test · 120 sequences</option>
+          <option value="sequence-training">Development · first 64</option>
+          <option value="sequence-extra">Development · next 180</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="metrics" aria-live="polite" aria-atomic="true">
+      <div><strong id="total"></strong><span id="criterion"></span></div>
+      <div><strong id="failures"></strong><span id="fail-label"></span></div>
+      <div><strong id="frames"></strong><span id="frame-label"></span></div>
+    </div>
+    <div id="breakdown"></div>
+    <p id="note"></p>
+  </div>
+  <section aria-labelledby="clips-title">
+    <div class="filter">
+      <h2 id="clips-title">Clip details</h2>
+      <label id="repeat-label" hidden><input type="checkbox" id="repeat"> Include duplicate label</label>
+      <label><span id="target-label">Action</span><select id="expected" aria-label="Filter by action"></select></label>
+      <label><span>Outcome</span><select id="verdict" aria-label="Filter by outcome"></select></label>
+    </div>
+    <div class="panel list">
+      <div class="head" aria-hidden="true"><span>Recording</span><span>Expected</span><span id="detected-label">Detected</span><span>Outcome</span></div>
+      <div id="rows"></div>
+      <div class="paging">
+        <button class="round" id="prev" aria-label="Previous page">←</button>
+        <span id="page" role="status"></span>
+        <button class="round" id="next" aria-label="Next page">→</button>
+      </div>
+    </div>
+    <p class="help">Choose any row for its timing and both processing modes. Real time uses the threaded mock camera and may drop late frames. Every frame processes the video without pacing.</p>
+  </section>
+  <footer>
+    <p>Swipe labels adapted from the <a href="https://zenodo.org/records/16040322" rel="noreferrer">University of Cagliari gesture dataset</a> by Simone Porcu, Alessandro Floris and Luigi Atzori (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>).</p>
+    <p>Frame sequences from the <a href="https://github.com/imsparsh/Gesture-Recognition-Dataset" rel="noreferrer">Gesture Recognition dataset</a> by imsparsh. We assigned playback rates for testing. Source timing was unavailable.</p>
+    <p>See <a href="replay.html">Gesture replay</a> for examples and docs/VIDEO_TESTS.md in the project for sources, limitations and reproducible commands.</p>
+  </footer>
+</main>
+<dialog id="detail" aria-labelledby="clip">
+  <div class="row"><h2 id="clip"></h2><button class="round" id="close" aria-label="Close details">×</button></div>
+  <p id="interval"></p>
+  <div id="compare"></div>
+  <p class="help">Times are seconds from the first video frame. Tracked frames include neutral poses.</p>
+</dialog>
+<noscript>Enable JavaScript, or open docs/video/results.csv from the project.</noscript>
+</body>
+</html>

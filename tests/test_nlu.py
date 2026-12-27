@@ -3,16 +3,16 @@
 
 Runnable with pytest OR directly:  python tests/test_nlu.py
 """
+import contextlib
 import sys
 import time
-import contextlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "server"))
 
-import httpx
 import executor
+import httpx
 import nlu
 
 
@@ -56,7 +56,7 @@ def test_named_browser_open_resolves_locally():
     # never falling through to the LLM.
     for phrase in ("open edge", "open brave", "launch brave", "start arc",
                    "open vivaldi", "open chrome", "open safari"):
-        intent, slots, how = nlu.local_route(phrase)
+        intent, _slots, how = nlu.local_route(phrase)
         assert intent in ("open_url", "open_app"), f"{phrase} -> {intent}"
         assert how != "none"
 
@@ -108,8 +108,6 @@ def test_ollama_unavailable_fails_fast_without_throwing_or_stalling():
             nlu.ollama_route("some never-before-seen phrase")
         except nlu.OllamaUnavailable as e:
             raised = e
-        except Exception as e:  # pragma: no cover - would be a failure
-            raised = e
         dt = time.monotonic() - t0
     finally:
         httpx.Client = orig
@@ -133,7 +131,7 @@ if __name__ == "__main__":
         try:
             fn()
             print(f"PASS  {fn.__name__}")
-        except Exception:
+        except Exception:  # noqa: BLE001 - standalone runner reports every failing test
             failed += 1
             print(f"FAIL  {fn.__name__}")
             traceback.print_exc()

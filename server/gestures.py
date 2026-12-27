@@ -1,273 +1,260 @@
+"""Optional webcam adapter for the headless gesture recognizer."""
+import logging
+import queue
 import sys
-import time
-import math
 import threading
-from collections import deque
+import time
+from contextlib import ExitStack
+from pathlib import Path
 
-try:
+if __package__:
+    from .recognizer import GESTURE_OPTIONS, GestureRecognizer
+else:
+    from recognizer import GESTURE_OPTIONS, GestureRecognizer
+
+log = logging.getLogger(__name__)
+HAND_MODEL = Path(__file__).resolve().parent / "models" / "hand_landmarker.task"
+_camera_lock = threading.Lock()
+_open_cameras = set()
+
+
+class HandTracker:
+    """Run one local MediaPipe tracker on consecutive RGB frames."""
+
+    def __init__(self):
+        import mediapipe as mp
+
+        self._mp = mp
+        self._last_ms = -1
+        self._video = HAND_MODEL.is_file() and hasattr(mp, "tasks")
+        if self._video:
+            vision = mp.tasks.vision
+            options = vision.HandLandmarkerOptions(
+                base_options=mp.tasks.BaseOptions(model_asset_path=str(HAND_MODEL)),
+                running_mode=vision.RunningMode.VIDEO,
+                num_hands=1,
+                min_hand_detection_confidence=.6,
+                min_tracking_confidence=.6,
+            )
+            self._tracker = vision.HandLandmarker.create_from_options(options)
+        elif hasattr(mp, "solutions"):
+            # Older installations bundled their own graph and model weights.
+            self._tracker = mp.solutions.hands.Hands(
+                model_complexity=0, max_num_hands=1,
+                min_detection_confidence=.6, min_tracking_confidence=.6)
+        else:
+            raise FileNotFoundError(f"Missing hand tracking model: {HAND_MODEL}")
+
+    def process(self, rgb, *, timestamp=None):
+        """Return 21 normalized (x, y) pairs or None if no hand was found."""
+        if self._video:
+            image = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=rgb)
+            # Even consecutive in-memory test frames must have distinct times.
+            clock_ms = time.monotonic_ns() // 1_000_000 if timestamp is None else round(timestamp * 1000)
+            self._last_ms = max(self._last_ms + 1, clock_ms)
+            found = self._tracker.detect_for_video(image, self._last_ms).hand_landmarks
+            points = found[0] if found else None
+        else:
+            found = self._tracker.process(rgb).multi_hand_landmarks
+            points = found[0].landmark if found else None
+        return tuple((p.x, p.y) for p in points) if points else None
+
+    def close(self):
+        self._tracker.close()
+
+
+def track_frame(cv2, tracker, bgr, *, mirror=True, timestamp=None):
+    """Same image preparation for webcam, file camera and offline scores."""
+    height, width = bgr.shape[:2]
+    rgb = cv2.cvtColor(cv2.flip(bgr, 1) if mirror else bgr, cv2.COLOR_BGR2RGB)
+    points = tracker.process(rgb) if timestamp is None else tracker.process(rgb, timestamp=timestamp)
+    return points, width / height
+
+
+def _load_backend():
+    # The server, voice and tilt controls can all run without camera packages.
     import cv2
-    import mediapipe as mp
-except Exception as e:
-    cv2 = None
-    mp = None
+    return cv2, HandTracker
 
-def _v(ax, ay, bx, by):
-    return (ax - bx, ay - by)
 
-def _angle_deg(ax, ay, bx, by, cx, cy):
-    # angle ABC in degrees
-    v1x, v1y = _v(ax, ay, bx, by)   # BA
-    v2x, v2y = _v(cx, cy, bx, by)   # BC
-    dot = v1x*v2x + v1y*v2y
-    n1 = (v1x*v1x + v1y*v1y) ** 0.5
-    n2 = (v2x*v2x + v2y*v2y) ** 0.5
-    if n1 == 0 or n2 == 0:
-        return 0.0
-    c = max(-1.0, min(1.0, dot/(n1*n2)))
-    return math.degrees(math.acos(c))
+class _Session:
+    """Per-start state. Never clear a stop event a blocked driver may still use."""
 
-def _is_extended(lm, tip, pip, mcp, thresh_deg=160.0):
-    # Finger extended if the PIP angle is "open" (near straight line)
-    t, p, m = lm[tip], lm[pip], lm[mcp]
-    ang = _angle_deg(t.x, t.y, p.x, p.y, m.x, m.y)
-    return ang >= thresh_deg
+    def __init__(self):
+        self.stop = threading.Event()
+        self.ready = threading.Event()
+        self.active = False
+        self.finished = False
+        self.frames = queue.Queue(maxsize=1)
+        self.threads = []
+
+    def publish(self, sample):
+        while not self.stop.is_set():
+            try:
+                self.frames.put(sample, timeout=.05)
+                return
+            except queue.Full:
+                continue
+
 
 class CameraGestureEngine:
-    """
-    Simple, thread-based gesture recognizer using MediaPipe Hands.
-    Emits high-level actions via a callback: on_action(str).
+    """Own a camera only while enabled. All callbacks run on a worker thread.
 
-    Actions emitted:
-      - "zoom_in", "zoom_out"
-      - "history_back", "history_forward"
-      - "next_tab", "prev_tab"
-      - "scroll_up", "scroll_down"   (continuous pulses while moving)
-      - "app_switcher_start", "app_switcher_next", "app_switcher_prev", "app_switcher_commit"
+    start() waits for the first processed frame, not a detected hand. Optional
+    on_frame receives (normalized_pairs_or_None, aspect_ratio, pose), never an
+    image. The observer can cancel a held switcher even if a driver blocks.
     """
-    def __init__(self, on_action, camera_index=0):
+
+    START_TIMEOUT = 8.0
+    STOP_TIMEOUT = .6
+    STALL_TIMEOUT = 1.25
+
+    def __init__(self, on_action, camera_index=0, on_error=None, on_frame=None,
+                 *, point_scroll=False, enabled=GESTURE_OPTIONS, require_fist=False):
         self.on_action = on_action
         self.camera_index = camera_index
-        self._thr = None
-        self._stop = threading.Event()
-        self._started = False
+        self.on_error = on_error
+        self.on_frame = on_frame
+        self.point_scroll = point_scroll
+        self.enabled = enabled
+        self.require_fist = require_fist
+        self.guard = "locked" if require_fist else "off"
+        self._lock = threading.Lock()
+        self._session = None
+        self._aborted = False
+        self._observation_time = None
 
-        # runtime state
-        self._last_pinch_d = None
-        self._last_emit = {}
-        self._mode_appswitch = False
-
-        # velocity smoothing
-        self._centroid_hist = deque(maxlen=5)
-        self._last_t = None
-        self._open_hand_start_t = None      # for app-switcher 3s hold
-        self._state_hist = deque(maxlen=6)  # temporal smoothing (last 6 frames)
+    def interrupt(self):
+        """Retire this engine immediately, even if start is still queued."""
+        with self._lock:
+            self._aborted = True
+            if self._session:
+                self._session.stop.set()
+                self._session.ready.set()
 
     def start(self):
-        if self._started:
-            return
-        self._stop.clear()
-        self._thr = threading.Thread(target=self._run, daemon=True)
-        self._thr.start()
-        self._started = True
+        with self._lock:
+            if self._aborted:
+                return False
+            run = self._session
+            if run is None or not any(t.is_alive() for t in run.threads):
+                self._session = run = _Session()
+                for task in (self._observe, self._capture):
+                    thread = threading.Thread(target=task, args=(run,), daemon=True,
+                                              name=f"HandsFree{task.__name__}")
+                    run.threads.append(thread)
+                    thread.start()
+            elif run.stop.is_set():
+                return False  # old driver hasn't released the camera yet
+        if not run.ready.wait(self.START_TIMEOUT):
+            run.stop.set()
+            return False
+        # A single-frame recording may have ended before this waiter woke.
+        return run.active and (run.finished or not run.stop.is_set())
 
     def stop(self):
-        self._stop.set()
-        self._started = False
+        with self._lock:
+            run = self._session
+            if run is None:
+                return
+            run.stop.set()
+            run.ready.set()
+        deadline = time.monotonic() + self.STOP_TIMEOUT
+        for thread in run.threads:
+            if thread is not threading.current_thread():
+                thread.join(timeout=max(0, deadline - time.monotonic()))
 
-    def _emit(self, action, cooldown=0.25):
-        now = time.monotonic()
-        last = self._last_emit.get(action, 0.0)
-        if now - last >= cooldown:
-            self._last_emit[action] = now
-            try:
-                self.on_action(action)
-            except Exception:
-                pass
-
-    def _finger_extended(self, lm, tip, pip, mcp):
-        # heuristic: finger extended if tip is farther from wrist than pip/mcp along y-axis in image space
-        return lm[tip].y < lm[pip].y < lm[mcp].y
-
-    def _classify(self, lm):
-        # basic centroid
-        cx = sum([p.x for p in lm]) / len(lm)
-        cy = sum([p.y for p in lm]) / len(lm)
-
-        # robust finger extension (ignore thumb for 4-finger gestures)
-        ext_idx  = _is_extended(lm, tip=8,  pip=6,  mcp=5)
-        ext_mid  = _is_extended(lm, tip=12, pip=10, mcp=9)
-        ext_ring = _is_extended(lm, tip=16, pip=14, mcp=13)
-        ext_pky  = _is_extended(lm, tip=20, pip=18, mcp=17)
-        ext_thumb = _is_extended(lm, tip=4, pip=3, mcp=2, thresh_deg=160.0)
-
-        four_ext = int(ext_idx) + int(ext_mid) + int(ext_ring) + int(ext_pky) + int(ext_thumb)
-
-        # Fist: all four non-thumb fingers curled
-        is_fist = (four_ext == 0)
-
-        # Pinch distance still available if you need it for other gestures
-        def dist(a, b):
-            dx = lm[a].x - lm[b].x
-            dy = lm[a].y - lm[b].y
-            return math.hypot(dx, dy)
-        pinch_d = dist(4, 8)
-
-        return {
-            "cx": cx, "cy": cy,
-            "ext_idx": ext_idx, "ext_mid": ext_mid, "ext_ring": ext_ring, "ext_pky": ext_pky,
-            "four_ext": four_ext,
-            "is_fist": is_fist,
-            "pinch": pinch_d
-        }
-
-    def _run(self):
-        if cv2 is None or mp is None:
-            # cannot run - missing deps
-            return
-        # On Windows the default MSMF backend has high init latency; DirectShow
-        # (CAP_DSHOW) starts a single webcam faster (PRD §8.4).
-        if sys.platform == "win32":
-            cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
-        else:
-            cap = cv2.VideoCapture(0)
-        cap.set(cv2.CAP_PROP_FPS, 60)
-        hands = mp.solutions.hands.Hands(model_complexity=0, max_num_hands=1, min_detection_confidence=0.5, min_tracking_confidence=0.5)
+    def _capture(self, run):
+        # The server creates a new engine on every toggle. A previous native
+        # read may still be unwinding after stop() returned.
+        index = self.camera_index
+        with _camera_lock:
+            if index in _open_cameras:
+                run.publish(None)
+                return
+            _open_cameras.add(index)
         try:
-            while not self._stop.is_set():
-                ok, frame = cap.read()
-                if not ok:
-                    time.sleep(0.02)
-                    continue
-                frame = cv2.flip(frame, 1)
-                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                res = hands.process(rgb)
-                t = time.monotonic()
-
-                if res.multi_hand_landmarks:
-                    lm = res.multi_hand_landmarks[0].landmark
-                    feats = self._classify(lm)
-                    four_ext = feats["four_ext"]   # number of extended non-thumb fingers (0–5)
-                    is_fist  = feats["is_fist"]    # True if all 5 fingers curled
-
-                    # velocity from centroid
-                    if self._last_t is None:
-                        self._last_t = t
-                        self._centroid_hist.clear()
-                        self._centroid_hist.append((feats["cx"], feats["cy"], t))
+            cv2, tracker = _load_backend()
+            if run.stop.is_set():
+                return
+            with ExitStack() as cleanup:
+                hands = tracker()
+                cleanup.callback(hands.close)
+                if run.stop.is_set():
+                    return
+                # On Windows use DirectShow for faster single-camera startup.
+                backend = (cv2.CAP_DSHOW,) if sys.platform == "win32" else ()
+                cap = cv2.VideoCapture(index, *backend)
+                cleanup.callback(cap.release)
+                if not cap.isOpened():
+                    return
+                cap.set(cv2.CAP_PROP_FPS, 30)
+                failures = 0
+                while not run.stop.is_set():
+                    ok, frame = cap.read()
+                    if run.stop.is_set():
+                        return
+                    if not ok or frame is None:
+                        failures += 1
+                        if failures >= 15:
+                            return
+                        run.stop.wait(.03)
                         continue
-                    self._centroid_hist.append((feats["cx"], feats["cy"], t))
-                    vx, vy = 0.0, 0.0
-                    if len(self._centroid_hist) >= 2:
-                        x0, y0, t0 = self._centroid_hist[0]
-                        x1, y1, t1 = self._centroid_hist[-1]
-                        dt = max(1e-3, t1 - t0)
-                        vx = (x1 - x0) / dt
-                        vy = (y1 - y0) / dt
-
-                    # gestures
-                    pinch = feats["pinch"]
-
-                    # Record state for smoothing
-                    self._state_hist.append({
-                        "four_ext": feats["four_ext"],
-                        "is_fist": feats["is_fist"],
-                        "cy": feats["cy"],
-                        "vx": vx,
-                        "vy": vy,
-                    })
-
-                    # Majority vote over last K frames
-                    def _maj(field, pred):
-                        return sum(1 for s in self._state_hist if pred(s[field])) > len(self._state_hist)//2
-
-                    four_open_now = _maj("four_ext", lambda n: n == 4)    # four fingers clearly extended
-                    fist_now      = _maj("is_fist", lambda b: b is True)
-
-                    # Smooth velocities (last two samples) for direction
-                    vy_sm = 0.0
-                    if len(self._state_hist) >= 2:
-                        vy_sm = sum(s["vy"] for s in list(self._state_hist)[-2:]) / 2.0
-
-                    # ======= SCROLL: single-finger pose =======
-                    # index-only => scroll up; pinky-only => scroll down
-                    idx_only  = feats.get("ext_idx")  and not feats.get("ext_mid") and not feats.get("ext_ring") and not feats.get("ext_pky") and not feats.get("ext_thumb", False)
-                    pky_only  = feats.get("ext_pky")  and not feats.get("ext_idx") and not feats.get("ext_mid")  and not feats.get("ext_ring") and not feats.get("ext_thumb", False)
-
-                    # Add a tiny motion/deadzone guard so random jitter doesn't scroll
-                    # Use smoothed vertical velocity if you already compute it (vy_sm), else fallback to vy
-                    vy_used = vy_sm if 'vy_sm' in locals() else vy
-
-                    if idx_only:
-                        # pointer up -> scroll up (gentle, frequent ticks)
-                        self._emit("scroll_up", cooldown=0.01)
-                    elif pky_only:
-                        # pinky up -> scroll down
-                        self._emit("scroll_down", cooldown=0.01)
-
-                    # ======= ZOOM: 3-4-fingers up/down by motion =======
-                    # Require clear 3-4-finger pose AND vertical motion to avoid accidental triggers.
-                    if (four_ext >= 3 and four_ext <= 4) and abs(vy_sm) > 0.9 and abs(vy_sm) > abs(vx)*1.2:
-                        if vy_sm < 0:
-                            self._emit("zoom_in", cooldown=0.5)   # 4-fingers move up
-                        else:
-                            self._emit("zoom_out", cooldown=0.5)  # 4-fingers move down
-
-                    # history by horizontal swipes with open hand (>=3 fingers)
-                    if four_ext == 5 and abs(vx) > 1.2 and abs(vx) > abs(vy)*1.3:
-                        if vx > 0:
-                            self._emit("history_forward")
-                        else:
-                            self._emit("history_back")
-
-                    # tab switching with two fingers extended
-                    if four_ext == 2 and abs(vx) > 1.0 and abs(vx) > abs(vy)*1.2:
-                        if vx > 0:
-                            self._emit("next_tab")
-                        else:
-                            self._emit("prev_tab")
-
-                    # app switcher: require a steady open hand (≥3 fingers) for 3s to start
-                    if not self._mode_appswitch:
-                        if four_ext >= 5 and (abs(vx) + abs(vy) < 0.3):
-                            if self._open_hand_start_t is None:
-                                # start timing the hold
-                                self._open_hand_start_t = t
-                            elif t - self._open_hand_start_t >= 2.0:
-                                # held steady for 3s → enter app switcher
-                                self._emit("app_switcher_start")
-                                self._mode_appswitch = True
-                                self._mode_started_t = t
-                                self._open_hand_start_t = None  # reset timer
-                        else:
-                            # not a steady open hand → reset timer
-                            self._open_hand_start_t = None  
-
-                    elif self._mode_appswitch:
-                        # navigate by horizontal motion         
-                        if abs(vx) > 1.0 and abs(vx) > abs(vy):
-                            if vx > 0:
-                                self._emit("app_switcher_next")
-                            else:
-                                self._emit("app_switcher_prev")
-
-                        # commit when fist (0 fingers)
-                        if is_fist:
-                            self._emit("app_switcher_commit")
-                            self._mode_appswitch = False
-                            self._open_hand_start_t = None  # safety reset
-                else:
-                    self._last_t = None
-                    self._centroid_hist.clear()
-                    self._last_pinch_d = None
-
-                # run ~30 fps without UI
-                time.sleep(0.001)
+                    failures = 0
+                    captured = time.monotonic()
+                    points, aspect = track_frame(cv2, hands, frame)
+                    run.publish((captured, points, aspect))
+        except Exception as exc:  # noqa: BLE001 - a native driver must always release its device
+            log.warning("Camera pipeline unavailable (%s)", type(exc).__name__)
         finally:
+            with _camera_lock:
+                _open_cameras.discard(index)
+            run.publish(None)
+
+    def _observe(self, run):
+        recognizer = GestureRecognizer(point_scroll=self.point_scroll, enabled=self.enabled,
+                                       require_fist=self.require_fist)
+        last_frame = None
+        try:
+            while not run.stop.is_set():
+                try:
+                    frame = run.frames.get(timeout=.05)
+                except queue.Empty:
+                    frame = ()
+                if frame is None or run.stop.is_set():
+                    break
+                now = time.monotonic()
+                if not frame or now - frame[0] > .25:
+                    # Empty reads and stale inference both count as a stall.
+                    # Never synthesize webcam samples for display resets.
+                    if last_frame is not None:
+                        if now - last_frame > .25 and recognizer.pose != "none":
+                            for action in recognizer.update(None, now):
+                                self.on_action(action)
+                        if now - last_frame > self.STALL_TIMEOUT:
+                            log.warning("Tracking stopped after %.2f s without a fresh frame", now - last_frame)
+                            break
+                    continue
+                captured, points, aspect = frame
+                last_frame = self._observation_time = captured
+                actions = recognizer.update(points, last_frame, aspect_ratio=aspect)
+                self.guard = recognizer.guard
+                if not run.active:
+                    run.active = True
+                    run.ready.set()
+                for action in actions:
+                    self.on_action(action)
+                if self.on_frame is not None:
+                    self.on_frame(points, aspect, recognizer.pose)
+        except Exception as exc:  # noqa: BLE001 - callback failures must release the switcher
+            log.warning("Camera observer unavailable (%s)", type(exc).__name__)
+        finally:
+            failed = run.active and not run.stop.is_set()
+            run.stop.set()
+            run.ready.set()
             try:
-                cap.release()
-            except Exception:
-                pass
-            try:
-                hands.close()
-            except Exception:
-                pass
+                for action in recognizer.reset():
+                    self.on_action(action)
+            finally:
+                if failed and self.on_error is not None:
+                    self.on_error("playback_finished" if run.finished else "camera_unavailable")

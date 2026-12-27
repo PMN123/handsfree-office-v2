@@ -2,9 +2,9 @@
 
 Runnable with pytest OR directly:  python tests/test_platform_keys.py
 """
-import sys
-import json
 import contextlib
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "server"))
 import executor
 import platform_keys as pk
 
-KEYMAP = json.load(open(ROOT / "config" / "keymap.json"))
+KEYMAP = json.loads((ROOT / "config" / "keymap.json").read_text(encoding="utf-8"))
 
 
 @contextlib.contextmanager
@@ -126,7 +126,7 @@ if __name__ == "__main__":
         try:
             fn()
             print(f"PASS  {fn.__name__}")
-        except Exception:
+        except Exception:  # noqa: BLE001 - standalone runner reports every failing test
             failed += 1
             print(f"FAIL  {fn.__name__}")
             traceback.print_exc()

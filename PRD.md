@@ -1,5 +1,7 @@
 # HandsFree Office — Product Requirements Document
 
+> **Planning record.** The [setup guide](README.md), [tested compatibility](docs/COMPATIBILITY.md) and [v2 protocol](PROTOCOL.md) describe the current implementation. The checkmarks below express design goals. Actual coverage varies by host and device.
+
 **Status:** Decisions integrated (D1–D6, §11) — ready for build
 **Last updated:** 2026-06-14
 **Supersedes:** the client portion of `implementation_plan.md` (Flutter approach). The server-side OS-abstraction strategy from that plan is carried forward here with corrections.
