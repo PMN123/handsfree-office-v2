@@ -27,7 +27,7 @@ const lessons = [
   ['pinky','Scroll down','Lift only your little finger. Hold to keep scrolling and lower it to stop.', ['scroll_down']],
   ['pinch','Click','Touch your thumb and index fingertips, keeping the other three fingers up. Hold briefly for one click, then separate.', ['click']],
   ['zoom','Zoom','Raise your index, middle and ring fingers. Pause, then move your hand up to zoom in or down to zoom out.', ['zoom_in','zoom_out']],
-  ['open','Browser history','Pause with your palm open. Move left to go back or right to go forward. For a wider sweep, finish in the outer third of the view. Relax between swipes.', ['history_back','history_forward']],
+  ['open','Browser history','Raise an open hand, fingertips above your wrist. Pause, then swipe left to go back or right to go forward. Finish a wide sweep in the outer third.', ['history_back','history_forward']],
   ['switch','Switch apps','Hold an open palm still for two seconds. Move sideways to select an app. Close your fist, including your thumb, to choose it. Move out of frame to cancel.', ['app_switcher_commit']],
 ];
 const readable = {

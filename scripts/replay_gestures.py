@@ -13,6 +13,7 @@ from time import perf_counter
 
 SERVER = Path(__file__).resolve().parents[1] / "server"
 sys.path.insert(0, str(SERVER))
+from optical_flow import MotionTracker
 from playback import MockCamera, frames
 from recognizer import GESTURE_OPTIONS, GestureRecognizer, gesture_selection
 
@@ -24,9 +25,11 @@ def evaluate(filename, *, mirror=True, point_scroll=False, trace=False, enabled=
     events, samples, timeline = [], [], []
     started = perf_counter()
     duration = 0
-    for seconds, points, aspect in frames(filename, mirror=mirror):
+    motion = MotionTracker() if "open" in enabled else None
+    for seconds, points, aspect in frames(filename, mirror=mirror, motion=motion):
         duration = round(seconds, 3)
-        for action in detector.update(points, seconds, aspect_ratio=aspect):
+        measurement = motion.sample if motion else None
+        for action in detector.update(points, seconds, aspect_ratio=aspect, motion=measurement):
             events.append([duration, action])
         poses[detector.pose] += 1
         if pose_log:
@@ -105,7 +108,8 @@ def checksum(path):
 def environment():
     # Do not mix measurements across detector, model or runtime changes.
     sources = [Path(__file__), SERVER / "gestures.py", SERVER / "playback.py",
-               SERVER / "recognizer.py", SERVER / "models/hand_landmarker.task"]
+               SERVER / "optical_flow.py", SERVER / "sweeps.py", SERVER / "recognizer.py",
+               SERVER / "models/hand_landmarker.task"]
     return {
         "files": {path.name: checksum(path) for path in sources},
         "platform": platform.platform(), "python": platform.python_version(),

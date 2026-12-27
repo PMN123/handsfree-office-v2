@@ -8,8 +8,10 @@ from contextlib import ExitStack
 from pathlib import Path
 
 if __package__:
+    from .optical_flow import MotionTracker
     from .recognizer import GESTURE_OPTIONS, GestureRecognizer
 else:
+    from optical_flow import MotionTracker
     from recognizer import GESTURE_OPTIONS, GestureRecognizer
 
 log = logging.getLogger(__name__)
@@ -63,11 +65,13 @@ class HandTracker:
         self._tracker.close()
 
 
-def track_frame(cv2, tracker, bgr, *, mirror=True, timestamp=None):
+def track_frame(cv2, tracker, bgr, *, mirror=True, timestamp=None, motion=None):
     """Same image preparation for webcam, file camera and offline scores."""
     height, width = bgr.shape[:2]
     rgb = cv2.cvtColor(cv2.flip(bgr, 1) if mirror else bgr, cv2.COLOR_BGR2RGB)
     points = tracker.process(rgb) if timestamp is None else tracker.process(rgb, timestamp=timestamp)
+    if motion is not None:
+        motion.update(cv2, bgr, mirror)
     return points, width / height
 
 
@@ -189,6 +193,7 @@ class CameraGestureEngine:
                 if not cap.isOpened():
                     return
                 cap.set(cv2.CAP_PROP_FPS, 30)
+                motion = MotionTracker() if "open" in self.enabled else None
                 failures = 0
                 while not run.stop.is_set():
                     ok, frame = cap.read()
@@ -202,8 +207,8 @@ class CameraGestureEngine:
                         continue
                     failures = 0
                     captured = time.monotonic()
-                    points, aspect = track_frame(cv2, hands, frame)
-                    run.publish((captured, points, aspect))
+                    points, aspect = track_frame(cv2, hands, frame, motion=motion)
+                    run.publish((captured, points, aspect, motion.sample if motion else None))
         except Exception as exc:  # noqa: BLE001 - a native driver must always release its device
             log.warning("Camera pipeline unavailable (%s)", type(exc).__name__)
         finally:
@@ -235,9 +240,9 @@ class CameraGestureEngine:
                             log.warning("Tracking stopped after %.2f s without a fresh frame", now - last_frame)
                             break
                     continue
-                captured, points, aspect = frame
+                captured, points, aspect, motion = frame
                 last_frame = self._observation_time = captured
-                actions = recognizer.update(points, last_frame, aspect_ratio=aspect)
+                actions = recognizer.update(points, last_frame, aspect_ratio=aspect, motion=motion)
                 self.guard = recognizer.guard
                 if not run.active:
                     run.active = True

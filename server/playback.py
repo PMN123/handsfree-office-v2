@@ -5,12 +5,12 @@ from math import isfinite
 from pathlib import Path
 from time import monotonic
 
-from gestures import CameraGestureEngine, HandTracker, track_frame
+from gestures import CameraGestureEngine, HandTracker, MotionTracker, track_frame
 
 log = logging.getLogger(__name__)
 
 
-def frames(filename, *, mirror=True, stop=None):
+def frames(filename, *, mirror=True, stop=None, motion=None):
     """Decode once, without audio. A stop event also enables real-time pacing.
 
     Use presentation times, not inference speed, for holds and velocity. Fall
@@ -56,7 +56,8 @@ def frames(filename, *, mirror=True, stop=None):
                         continue
                     if stop.wait(max(0., delay)):
                         break
-                points, aspect = track_frame(cv2, tracker, bgr, mirror=mirror, timestamp=seconds)
+                points, aspect = track_frame(cv2, tracker, bgr, mirror=mirror,
+                                             timestamp=seconds, motion=motion)
                 yield seconds, points, aspect
     finally:
         camera.release()
@@ -80,12 +81,13 @@ class MockCamera(CameraGestureEngine):
     def _capture(self, run):
         try:
             start = None
-            for seconds, points, aspect in frames(self.filename, stop=run.stop):
+            motion = MotionTracker() if "open" in self.enabled else None
+            for seconds, points, aspect in frames(self.filename, stop=run.stop, motion=motion):
                 if run.stop.is_set():
                     return
                 if start is None:
                     start = self._clip_start = monotonic() - seconds
-                run.publish((start + seconds, points, aspect))
+                run.publish((start + seconds, points, aspect, motion.sample if motion else None))
             run.finished = True
         except Exception as exc:  # noqa: BLE001 - retire the worker even on native decoder errors
             log.warning("Video input unavailable (%s)", type(exc).__name__)

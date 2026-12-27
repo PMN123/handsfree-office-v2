@@ -631,6 +631,7 @@ class CameraTests(unittest.TestCase):
 
     def setUp(self):
         self.cv, self.detector = Mock(), Mock()
+        del self.cv.DISOpticalFlow_create  # exercise the landmark-only camera fallback
         self.cap = self.cv.VideoCapture.return_value
         self.hands = self.detector.return_value
         self.inputs, self.outputs = queue.Queue(), queue.Queue()

@@ -3,6 +3,11 @@ from collections import deque
 from dataclasses import dataclass
 from math import dist, exp, hypot, isfinite
 
+if __package__:
+    from .sweeps import PalmTrail, finger_extended
+else:
+    from sweeps import PalmTrail, finger_extended
+
 GESTURE_OPTIONS = frozenset(("tabs", "index", "pinky", "pinch", "zoom", "open", "switch"))
 
 def gesture_selection(names):
@@ -82,37 +87,27 @@ class _PointScroll:
         return self.direction
 
 
-def _extended(points, mcp):
-    """Three-way vote: straight, folded, or uncertain. No global 'up' axis."""
-    base, joint, _, tip = points[mcp:mcp + 4]
-    a = (joint[0] - base[0], joint[1] - base[1])
-    b = (tip[0] - joint[0], tip[1] - joint[1])
-    first, second = hypot(*a), hypot(*b)
-    if min(first, second) < .05:
-        return None
-    alignment = (a[0] * b[0] + a[1] * b[1]) / (first * second)
-    reach = dist(points[0], tip) - dist(points[0], joint)
-    if alignment >= .82 and reach > .10:
-        return True
-    if alignment < .25 or reach < .02:
-        return False
-    return None
-
-
-def _observe(landmarks, aspect_ratio, previous, dt):
+def _coordinates(landmarks, aspect_ratio):
+    """Read either MediaPipe points or xy pairs once, including clipped tips."""
     if landmarks is None or not isfinite(aspect_ratio) or aspect_ratio <= 0:
         return None
     try:
         if len(landmarks) != 21:
             return None
         xy = [(p.x, p.y) if hasattr(p, "x") else (p[0], p[1]) for p in landmarks]
-        if any(not (-.03 <= x <= 1.03 and -.03 <= y <= 1.03) for x, y in xy):
-            return None
-        # MediaPipe normalizes x and y independently. Restore square units so
-        # aspect ratio doesn't change angles or make horizontal swipes harder.
-        points = [(x * aspect_ratio, y) for x, y in xy]
+        if all(-.18 <= x <= 1.18 and -.18 <= y <= 1.18 for x, y in xy):
+            return xy
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        pass
+    return None
+
+
+def _observe(xy, aspect_ratio, previous, dt):
+    if xy is None or any(not (-.03 <= x <= 1.03 and -.03 <= y <= 1.03) for x, y in xy):
         return None
+    # MediaPipe normalizes x and y independently. Restore square units so
+    # aspect ratio doesn't change angles or make horizontal swipes harder.
+    points = [(x * aspect_ratio, y) for x, y in xy]
 
     length, width = dist(points[0], points[9]), dist(points[5], points[17])
     size = max(length, width)
@@ -131,7 +126,7 @@ def _observe(landmarks, aspect_ratio, previous, dt):
             if hypot(x - px, y - py) < .30 else (x, y)
             for (x, y), (px, py) in zip(shape, previous.shape)
         )
-    fingers = tuple(_extended(shape, i) for i in (5, 9, 13, 17))
+    fingers = tuple(finger_extended(shape, i) for i in (5, 9, 13, 17))
     pinch = dist(points[4], points[8]) / size
     pose = _POSES.get(fingers, "neutral")
     if edge:
@@ -181,6 +176,7 @@ class GestureRecognizer:
         self._path = deque(maxlen=64)
         self._flick = deque(maxlen=48)
         self._sweep = deque(maxlen=90)
+        self._trail = PalmTrail()
         self.reset()
 
     @property
@@ -188,6 +184,10 @@ class GestureRecognizer:
         return self._switch_started is not None
 
     def reset(self):
+        self._trail.clear()
+        return self._reset_pose()
+
+    def _reset_pose(self):
         actions = ["app_switcher_cancel"] if self.switching else []
         self._switch_started = None
         self._switch_armed = True
@@ -218,7 +218,9 @@ class GestureRecognizer:
         if (self.pose == "open" and self._path and self._last and swipe is None
                 and abs(self._path[0][1] - self._last.palm[0]) > .45 * self._last.size):
             swipe = self._last_time
-        actions = self.reset()
+        # The separate palm trail validates partial observations and clears
+        # its landmark history immediately on a genuinely missing frame.
+        actions = self._reset_pose()
         self._last_swipe = swipe
         self._clicked = clicked
         return actions
@@ -245,11 +247,22 @@ class GestureRecognizer:
         self.pose = pose  # Keep the actual pose on the action frame for the guide.
         self._release_fist = pose == "fist"
 
-    def update(self, landmarks, now, *, aspect_ratio=1.0):
+    def update(self, landmarks, now, *, aspect_ratio=1.0, motion=None):
         """Accept 21 normalized (x, y) pairs or MediaPipe points, or None."""
         if self._unlock_until is not None and now >= self._unlock_until and not self.switching:
             self._lock()
-        actions = self._recognize(landmarks, now, aspect_ratio)
+        xy = _coordinates(landmarks, aspect_ratio)
+        eligible = self._can_sweep()
+        actions = self._recognize(xy, now, aspect_ratio)
+        # A pose decision has priority. Never carry a trail across a lock,
+        # modal switch, scroll, cooldown, or other accepted action.
+        if actions or not eligible or not self._can_sweep():
+            self._trail.clear()
+        else:
+            travel = self._trail.update(xy, now, aspect_ratio, self.pose, motion)
+            if travel:
+                actions = self._commit_swipe("open", travel, self._last, now)
+
         if self._unlock_until is None or self.switching:
             return actions
         # A scroll hold is one action. Changing pose or direction consumes
@@ -264,11 +277,16 @@ class GestureRecognizer:
                 self._lock()
         return actions
 
-    def _recognize(self, landmarks, now, aspect_ratio):
+    def _can_sweep(self):
+        return ("open" in self.enabled and self._last_swipe is None and not self.switching
+                and not self._wait_for_release and not self._scrolling
+                and (not self.require_fist or self._unlock_until is not None))
+
+    def _recognize(self, xy, now, aspect_ratio):
         dt = 0 if self._last_time is None else now - self._last_time
         if not isfinite(now) or (self._last_time is not None and not 0 < dt <= .25):
             return self._lost()
-        hand = _observe(landmarks, aspect_ratio, self._last, dt)
+        hand = _observe(xy, aspect_ratio, self._last, dt)
         if hand is None or (hand.pose == "edge" and (self.switching or "open" not in self.enabled)):
             return self._lost()
         if self._last is not None:
@@ -547,10 +565,16 @@ class GestureRecognizer:
         self._path.clear()
         self._flick.clear()
         self._sweep.clear()
+        self._trail.clear()
         self._last_swipe = self._still_since = now
-        self._anchor = hand.palm
+        if hand is not None:
+            self._anchor = hand.palm
         if mode == "open":
             # A palm parked at the end of a history swipe is not a request
             # to hold a keyboard modifier. Wait for a deliberate release.
             self._switch_armed = False
+            # A downward-pointing hand on a keyboard also makes long, level
+            # sweeps. Suppress it, including its return stroke and end hold.
+            if hand is not None and hand.shape[12][1] >= hand.shape[0][1]:
+                return []
         return [_SWIPES[mode][1 if travel > 0 else 0]]
