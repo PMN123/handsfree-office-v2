@@ -116,10 +116,12 @@ def transcode(raw, target):
     with TemporaryDirectory(dir=target.parent) as folder:
         tmp = Path(folder) / "clip.mp4"
         subprocess.run([
-            "ffmpeg", "-nostdin", "-v", "error", "-n", "-threads", "2",
+            "ffmpeg", "-nostdin", "-v", "error", "-n", "-threads", "1",
             "-f", "avi", "-i", "pipe:0", "-map", "0:v:0", "-an", "-map_metadata", "-1",
             "-vf", "scale=1280:720:flags=lanczos", "-fps_mode", "passthrough",
-            "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "16",
+            # Multiple x264 workers with rate control can change decoded pixels
+            # between two runs even with the same AVI bytes and encoder version.
+            "-c:v", "libx264", "-threads", "1", "-preset", "veryfast", "-crf", "16",
             "-maxrate", "7M", "-bufsize", "7M", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(tmp),
         ], check=True, input=raw)
@@ -140,9 +142,20 @@ def saved_digests(index, rows):
 def prepare(out, rows, verify):
     archive = None
     local = []
+    # Keep per-clip receipts until the entire batch has a final index. An
+    # interrupted download can then resume without assuming that a local
+    # encode will reproduce the reference file's hash across machines.
+    pending = out / ".receipts"
+    if not verify:
+        if pending.is_symlink():
+            raise ValueError("Unexpected symlink for video receipts")
+        pending.mkdir(exist_ok=True)
     known = saved_digests(out / "INDEX.tsv", rows) if verify else {}
     for row in rows:
         path = out / row["file"]
+        receipt = pending / (path.name + ".tsv")
+        if not verify:
+            known.update(saved_digests(receipt, [row]))
         if path.exists():
             if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= 12_000_000:
                 raise ValueError(f"Unexpected existing file {path}")
@@ -157,9 +170,21 @@ def prepare(out, rows, verify):
             transcode(archive.source(row), path)
         digest = sha256(path.read_bytes()).hexdigest()
         local.append(dict(row, sha256=digest))
+        if not verify and path.name not in known:
+            with TemporaryDirectory(dir=pending) as folder:
+                tmp = Path(folder) / "clip.tsv"
+                write_index(tmp, local[-1:])
+                tmp.replace(receipt)
         print(path.name, "verified" if digest == row["sha256"] else "local encoder hash",
               flush=True)
     return local
+
+
+def write_index(index, rows):
+    with index.open("x", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=rows[0], delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main():
@@ -184,10 +209,10 @@ def main():
                 parser.error("Use a fresh directory for each sample or --verify to check existing clips")
         results = prepare(out, rows, args.verify)
         if not args.verify:
-            with index.open("x", encoding="utf-8", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=results[0], delimiter="\t", lineterminator="\n")
-                writer.writeheader()
-                writer.writerows(results)
+            with TemporaryDirectory(dir=out) as folder:
+                tmp = Path(folder) / "index.tsv"
+                write_index(tmp, results)
+                tmp.replace(index)
     except (ValueError, OSError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     print(len(results), "recordings checked")

@@ -1,327 +1,327 @@
-file,split,batch,duplicate,expected,start,end,last_s,offline_frames,offline_tracked,offline_verdict,offline_events,camera_frames,camera_tracked,camera_verdict,camera_events
-c01-u01-t1.mp4,dev,extra,False,history_back,36,69,3.967,120,56,pass,history_back@1.500,120,56,pass,history_back@1.500
-c01-u01-t2.mp4,dev,extra,False,history_back,35,64,3.967,120,51,pass,history_back@1.400,120,51,pass,history_back@1.400
-c01-u01-t3.mp4,dev,first,False,history_back,35,65,3.967,120,56,pass,history_back@1.367,120,56,pass,history_back@1.367
-c01-u02-t1.mp4,dev,first,False,history_back,70,113,3.967,120,119,pass,history_back@2.967,120,119,pass,history_back@2.967
-c01-u02-t2.mp4,dev,extra,False,history_back,20,44,3.967,120,66,pass,history_back@1.100,120,66,pass,history_back@1.100
-c01-u02-t3.mp4,dev,extra,False,history_back,24,41,3.967,120,60,pass,history_back@1.033,120,60,pass,history_back@1.033
-c01-u03-t1.mp4,dev,extra,False,history_back,54,81,3.967,120,95,miss,,120,95,miss,
-c01-u03-t2.mp4,dev,first,False,history_back,29,55,3.967,120,73,pass,history_back@1.167,120,73,pass,history_back@1.167
-c01-u03-t3.mp4,dev,extra,False,history_back,43,85,3.967,120,100,pass,history_back@2.300,120,100,pass,history_back@2.300
-c01-u04-t1.mp4,dev,extra,False,history_back,22,36,3.967,120,38,pass,history_back@0.900,120,38,pass,history_back@0.900
-c01-u04-t2.mp4,dev,extra,False,history_back,20,40,3.967,120,60,pass,history_back@0.900,120,60,pass,history_back@0.900
-c01-u04-t3.mp4,dev,first,False,history_back,38,82,3.967,120,101,pass,history_back@1.900,120,101,pass,history_back@1.900
-c01-u05-t1.mp4,dev,first,False,history_back,33,52,3.967,120,97,pass,history_back@1.467,120,97,pass,history_back@1.467
-c01-u05-t2.mp4,dev,extra,False,history_back,33,49,3.967,120,61,pass,history_back@1.233,120,61,pass,history_back@1.233
-c01-u05-t3.mp4,dev,extra,False,history_back,31,51,3.967,120,77,pass,history_back@1.400,120,77,pass,history_back@1.400
-c01-u06-t1.mp4,dev,extra,False,history_back,25,44,3.967,120,47,pass,history_back@1.100,120,47,pass,history_back@1.100
-c01-u06-t2.mp4,dev,first,False,history_back,30,55,3.967,120,59,pass,history_back@1.333,120,59,pass,history_back@1.333
-c01-u06-t3.mp4,dev,extra,True,history_back,22,43,3.967,120,47,pass,history_back@1.100,120,47,pass,history_back@1.100
-c01-u07-t1.mp4,dev,extra,False,history_back,35,57,3.967,120,77,pass,history_back@1.433,120,77,pass,history_back@1.433
-c01-u07-t2.mp4,dev,extra,False,history_back,35,62,3.967,120,66,pass,history_back@1.467,120,66,pass,history_back@1.467
-c01-u07-t3.mp4,dev,first,False,history_back,26,53,3.967,120,66,pass,history_back@1.200,120,66,pass,history_back@1.200
-c01-u08-t1.mp4,dev,first,False,history_back,28,50,3.967,120,80,pass,history_back@1.167,120,80,pass,history_back@1.167
-c01-u08-t2.mp4,dev,extra,False,history_back,23,52,3.967,120,104,pass,history_back@1.133,120,104,pass,history_back@1.133
-c01-u08-t3.mp4,dev,extra,False,history_back,18,45,3.967,120,62,pass,history_back@0.900,120,62,pass,history_back@0.900
-c01-u09-t1.mp4,dev,extra,False,history_back,9,34,3.967,120,120,pass,history_back@0.633,120,120,pass,history_back@0.633
-c01-u09-t2.mp4,dev,first,False,history_back,27,48,3.967,120,65,pass,history_back@1.200,120,65,pass,history_back@1.200
-c01-u09-t3.mp4,dev,extra,False,history_back,31,47,3.967,120,57,pass,history_back@1.267,120,57,pass,history_back@1.267
-c01-u10-t1.mp4,holdout,extra,False,history_back,30,55,3.967,120,84,miss,,120,84,miss,
-c01-u10-t2.mp4,holdout,extra,False,history_back,30,62,3.967,120,67,pass,history_back@1.367,120,67,pass,history_back@1.367
-c01-u10-t3.mp4,holdout,first,False,history_back,30,48,3.967,120,73,miss,,120,73,miss,
-c01-u11-t1.mp4,holdout,first,False,history_back,1,29,3.967,120,40,miss,,120,40,miss,
-c01-u11-t2.mp4,holdout,extra,False,history_back,12,29,3.967,120,71,pass,history_back@0.700,120,71,pass,history_back@0.700
-c01-u11-t3.mp4,holdout,extra,False,history_back,10,32,3.967,120,63,pass,history_back@0.633,120,63,pass,history_back@0.633
-c01-u12-t1.mp4,holdout,extra,False,history_back,22,40,3.967,120,54,pass,history_back@0.967,120,54,pass,history_back@0.967
-c01-u12-t2.mp4,holdout,first,False,history_back,19,37,3.967,120,47,pass,history_back@0.933,120,47,pass,history_back@0.933
-c01-u12-t3.mp4,holdout,extra,False,history_back,20,38,3.967,120,49,pass,history_back@1.000,120,49,pass,history_back@1.000
-c01-u13-t1.mp4,holdout,extra,False,history_back,26,52,3.967,120,58,wrong,history_forward@1.733,120,58,wrong,history_forward@1.733
-c01-u13-t2.mp4,holdout,extra,False,history_back,25,40,3.967,120,37,pass,history_back@1.100,120,37,pass,history_back@1.100
-c01-u13-t3.mp4,holdout,first,False,history_back,20,44,3.967,120,50,pass,history_back@1.000,120,50,pass,history_back@1.000
-c01-u14-t1.mp4,holdout,first,False,history_back,60,83,3.967,120,80,pass,history_back@2.367,120,80,pass,history_back@2.367
-c01-u14-t2.mp4,holdout,extra,False,history_back,35,54,3.967,120,98,pass,history_back@1.467,120,98,pass,history_back@1.467
-c01-u14-t3.mp4,holdout,extra,False,history_back,34,54,3.967,120,97,pass,history_back@1.433,120,97,pass,history_back@1.433
-c01-u15-t1.mp4,holdout,extra,False,history_back,62,85,3.967,120,100,pass,history_back@2.400,120,100,pass,history_back@2.400
-c01-u15-t2.mp4,holdout,first,False,history_back,34,54,3.967,120,43,pass,history_back@1.500,120,43,pass,history_back@1.500
-c01-u15-t3.mp4,holdout,extra,False,history_back,35,59,3.967,120,68,pass,history_back@1.500,120,68,pass,history_back@1.500
-c01-u16-t1.mp4,holdout,extra,False,history_back,35,79,3.967,120,120,pass,history_back@1.700,120,120,pass,history_back@1.700
-c01-u16-t2.mp4,holdout,extra,False,history_back,30,54,3.967,120,103,pass,history_back@1.400,120,103,pass,history_back@1.400
-c01-u16-t3.mp4,holdout,first,False,history_back,48,80,3.967,120,97,pass,history_back@2.033,120,97,pass,history_back@2.033
-c01-u17-t1.mp4,holdout,first,False,history_back,36,58,3.967,120,63,pass,history_back@1.600,120,63,pass,history_back@1.600
-c01-u17-t2.mp4,holdout,extra,False,history_back,32,54,3.967,120,73,pass,history_back@1.433,120,73,pass,history_back@1.433
-c01-u17-t3.mp4,holdout,extra,False,history_back,34,60,3.967,120,77,pass,history_back@1.500,120,77,pass,history_back@1.500
-c01-u18-t1.mp4,holdout,extra,False,history_back,37,54,3.967,120,103,pass,history_back@1.667,120,103,pass,history_back@1.667
-c01-u18-t2.mp4,holdout,first,False,history_back,33,48,3.967,120,105,pass,history_back@1.400,120,105,pass,history_back@1.400
-c01-u18-t3.mp4,holdout,extra,False,history_back,38,56,3.967,120,96,pass,history_back@1.633,120,96,pass,history_back@1.633
-c01-u19-t1.mp4,holdout,extra,False,history_back,49,68,3.967,120,88,multiple,history_back@2.167 history_forward@3.133,120,88,multiple,history_back@2.167 history_forward@3.133
-c01-u19-t2.mp4,holdout,extra,False,history_back,39,58,3.967,120,98,pass,history_back@1.600,120,98,pass,history_back@1.600
-c01-u19-t3.mp4,holdout,first,False,history_back,35,55,3.967,120,98,pass,history_back@1.533,120,98,pass,history_back@1.533
-c01-u20-t1.mp4,holdout,first,False,history_back,47,61,3.967,120,67,pass,history_back@1.700,120,67,pass,history_back@1.700
-c01-u20-t2.mp4,holdout,extra,False,history_back,39,57,3.967,120,60,pass,history_back@1.533,120,60,pass,history_back@1.533
-c01-u20-t3.mp4,holdout,extra,False,history_back,37,54,3.967,120,66,pass,history_back@1.367,120,66,pass,history_back@1.367
-c01-u21-t1.mp4,holdout,extra,False,history_back,87,105,3.967,120,119,pass,history_back@3.100,120,119,pass,history_back@3.100
-c01-u21-t2.mp4,holdout,first,False,history_back,14,32,3.967,120,119,pass,history_back@0.667,120,119,pass,history_back@0.667
-c01-u21-t3.mp4,holdout,extra,False,history_back,17,33,3.967,120,119,pass,history_back@0.967,120,119,pass,history_back@0.967
-c02-u01-t1.mp4,dev,extra,False,history_forward,31,57,3.967,120,50,pass,history_forward@1.567,120,50,pass,history_forward@1.567
-c02-u01-t2.mp4,dev,extra,False,history_forward,34,67,3.967,120,52,pass,history_forward@1.500,120,52,pass,history_forward@1.500
-c02-u01-t3.mp4,dev,first,False,history_forward,35,60,3.967,120,45,pass,history_forward@1.467,120,45,pass,history_forward@1.467
-c02-u02-t1.mp4,dev,first,False,history_forward,10,30,3.967,120,119,pass,history_forward@0.567,120,119,pass,history_forward@0.567
-c02-u02-t2.mp4,dev,extra,False,history_forward,22,41,3.967,120,57,pass,history_forward@1.033,120,57,pass,history_forward@1.033
-c02-u02-t3.mp4,dev,extra,False,history_forward,21,38,3.967,120,54,pass,history_forward@0.967,120,54,pass,history_forward@0.967
-c02-u03-t1.mp4,dev,extra,False,history_forward,45,64,3.967,120,96,pass,history_forward@1.733,120,96,pass,history_forward@1.733
-c02-u03-t2.mp4,dev,first,False,history_forward,30,50,3.967,120,93,pass,history_forward@1.200,120,93,pass,history_forward@1.200
-c02-u03-t3.mp4,dev,extra,False,history_forward,43,60,3.967,120,106,pass,history_forward@1.667,120,106,pass,history_forward@1.667
-c02-u04-t1.mp4,dev,extra,False,history_forward,23,37,3.967,120,57,pass,history_forward@0.933,120,57,pass,history_forward@0.933
-c02-u04-t2.mp4,dev,extra,False,history_forward,47,64,3.967,120,60,pass,history_forward@1.733,120,60,pass,history_forward@1.733
-c02-u04-t3.mp4,dev,first,False,history_forward,48,63,3.967,120,75,pass,history_forward@1.800,120,75,pass,history_forward@1.800
-c02-u05-t1.mp4,dev,first,False,history_forward,40,51,3.967,120,97,pass,history_forward@1.533,120,97,pass,history_forward@1.533
-c02-u05-t2.mp4,dev,extra,False,history_forward,30,45,3.967,120,65,pass,history_forward@1.200,120,65,pass,history_forward@1.200
-c02-u05-t3.mp4,dev,extra,False,history_forward,38,51,3.967,120,72,pass,history_forward@1.433,120,72,pass,history_forward@1.433
-c02-u06-t1.mp4,dev,extra,False,history_forward,27,44,3.967,120,53,pass,history_forward@1.067,120,53,pass,history_forward@1.067
-c02-u06-t2.mp4,dev,first,False,history_forward,26,42,3.967,120,53,pass,history_forward@1.033,120,53,pass,history_forward@1.033
-c02-u06-t3.mp4,dev,extra,False,history_forward,33,50,3.967,120,56,pass,history_forward@1.233,120,56,pass,history_forward@1.233
-c02-u07-t1.mp4,dev,extra,False,history_forward,38,56,3.967,120,66,pass,history_forward@1.533,120,66,pass,history_forward@1.533
-c02-u07-t2.mp4,dev,extra,False,history_forward,37,58,3.967,120,72,pass,history_forward@1.433,120,72,pass,history_forward@1.433
-c02-u07-t3.mp4,dev,first,False,history_forward,24,43,3.967,120,60,pass,history_forward@1.000,120,60,pass,history_forward@1.000
-c02-u08-t1.mp4,dev,first,False,history_forward,30,45,3.967,120,74,pass,history_forward@1.167,120,74,pass,history_forward@1.167
-c02-u08-t2.mp4,dev,extra,False,history_forward,26,40,3.967,120,89,pass,history_forward@1.067,120,89,pass,history_forward@1.067
-c02-u08-t3.mp4,dev,extra,False,history_forward,27,43,3.967,120,86,pass,history_forward@1.100,120,86,pass,history_forward@1.100
-c02-u09-t1.mp4,dev,extra,False,history_forward,14,33,3.967,120,68,pass,history_forward@0.700,120,68,pass,history_forward@0.700
-c02-u09-t2.mp4,dev,first,False,history_forward,48,66,3.967,120,70,pass,history_forward@1.833,120,70,pass,history_forward@1.833
-c02-u09-t3.mp4,dev,extra,False,history_forward,24,42,3.967,120,52,pass,history_forward@1.000,120,52,pass,history_forward@1.000
-c02-u10-t1.mp4,holdout,extra,False,history_forward,32,49,3.967,120,99,pass,history_forward@1.233,120,99,pass,history_forward@1.233
-c02-u10-t2.mp4,holdout,extra,False,history_forward,26,49,3.967,120,62,pass,history_forward@1.067,120,62,pass,history_forward@1.067
-c02-u10-t3.mp4,holdout,first,False,history_forward,24,43,3.967,120,75,pass,history_forward@1.000,120,75,pass,history_forward@1.000
-c02-u11-t1.mp4,holdout,first,False,history_forward,12,30,3.967,120,120,pass,history_forward@0.600,120,120,pass,history_forward@0.600
-c02-u11-t2.mp4,holdout,extra,False,history_forward,10,28,3.967,120,47,pass,history_forward@0.467,120,47,pass,history_forward@0.467
-c02-u11-t3.mp4,holdout,extra,False,history_forward,13,32,3.967,120,66,pass,history_forward@0.600,120,66,pass,history_forward@0.600
-c02-u12-t1.mp4,holdout,extra,False,history_forward,29,46,3.967,120,58,pass,history_forward@1.100,120,58,pass,history_forward@1.100
-c02-u12-t2.mp4,holdout,first,False,history_forward,26,41,3.967,120,57,pass,history_forward@1.033,120,57,pass,history_forward@1.033
-c02-u12-t3.mp4,holdout,extra,False,history_forward,28,44,3.967,120,59,pass,history_forward@1.133,120,59,pass,history_forward@1.133
-c02-u13-t1.mp4,holdout,extra,False,history_forward,21,39,3.967,120,58,wrong,history_back@1.467,120,58,wrong,history_back@1.467
-c02-u13-t2.mp4,holdout,extra,False,history_forward,28,45,3.967,120,51,pass,history_forward@1.167,120,51,pass,history_forward@1.167
-c02-u13-t3.mp4,holdout,first,False,history_forward,21,39,3.967,120,40,pass,history_forward@0.933,120,40,pass,history_forward@0.933
-c02-u14-t1.mp4,holdout,first,False,history_forward,40,67,3.967,120,98,pass,history_forward@1.667,120,98,pass,history_forward@1.667
-c02-u14-t2.mp4,holdout,extra,False,history_forward,35,65,3.967,120,96,pass,history_forward@1.500,120,96,pass,history_forward@1.500
-c02-u14-t3.mp4,holdout,extra,False,history_forward,39,60,3.967,120,97,pass,history_forward@1.500,120,97,pass,history_forward@1.500
-c02-u15-t1.mp4,holdout,extra,False,history_forward,41,59,3.967,120,103,pass,history_forward@1.567,120,103,pass,history_forward@1.567
-c02-u15-t2.mp4,holdout,first,False,history_forward,27,43,3.967,120,38,miss,,120,38,miss,
-c02-u15-t3.mp4,holdout,extra,False,history_forward,31,52,3.967,120,63,pass,history_forward@1.267,120,63,pass,history_forward@1.267
-c02-u16-t1.mp4,holdout,extra,False,history_forward,54,100,3.967,120,103,pass,history_forward@2.167,120,103,pass,history_forward@2.167
-c02-u16-t2.mp4,holdout,extra,False,history_forward,37,63,3.967,120,101,pass,history_forward@1.467,120,101,pass,history_forward@1.467
-c02-u16-t3.mp4,holdout,first,False,history_forward,37,67,3.967,120,102,pass,history_forward@1.533,120,102,pass,history_forward@1.533
-c02-u17-t1.mp4,holdout,first,False,history_forward,33,57,3.967,120,76,pass,history_forward@1.367,120,76,pass,history_forward@1.367
-c02-u17-t2.mp4,holdout,extra,False,history_forward,30,55,3.967,120,78,pass,history_forward@1.333,120,78,pass,history_forward@1.333
-c02-u17-t3.mp4,holdout,extra,False,history_forward,34,57,3.967,120,66,pass,history_forward@1.433,120,66,pass,history_forward@1.433
-c02-u18-t1.mp4,holdout,extra,False,history_forward,33,54,3.967,120,100,pass,history_forward@1.400,120,100,pass,history_forward@1.400
-c02-u18-t2.mp4,holdout,first,False,history_forward,35,54,3.967,120,107,pass,history_forward@1.433,120,107,pass,history_forward@1.433
-c02-u18-t3.mp4,holdout,extra,False,history_forward,37,60,3.967,120,98,pass,history_forward@1.567,120,98,pass,history_forward@1.567
-c02-u19-t1.mp4,holdout,extra,False,history_forward,34,56,3.967,120,102,pass,history_forward@1.333,120,102,pass,history_forward@1.333
-c02-u19-t2.mp4,holdout,extra,False,history_forward,35,52,3.967,120,103,pass,history_forward@1.400,120,103,pass,history_forward@1.400
-c02-u19-t3.mp4,holdout,first,False,history_forward,38,54,3.967,120,102,pass,history_forward@1.467,120,102,pass,history_forward@1.467
-c02-u20-t1.mp4,holdout,first,False,history_forward,38,57,3.967,120,66,pass,history_forward@1.433,120,66,pass,history_forward@1.433
-c02-u20-t2.mp4,holdout,extra,False,history_forward,37,59,3.967,120,64,pass,history_forward@1.533,120,64,pass,history_forward@1.533
-c02-u20-t3.mp4,holdout,extra,False,history_forward,42,60,3.967,120,62,pass,history_forward@1.600,120,62,pass,history_forward@1.600
-c02-u21-t1.mp4,holdout,extra,False,history_forward,19,40,3.967,120,74,pass,history_forward@0.867,120,74,pass,history_forward@0.867
-c02-u21-t2.mp4,holdout,first,False,history_forward,13,36,3.967,120,78,pass,history_forward@0.600,120,78,pass,history_forward@0.600
-c02-u21-t3.mp4,holdout,extra,False,history_forward,14,49,3.967,120,86,pass,history_forward@0.767,120,86,pass,history_forward@0.767
-c05-u01-t1.mp4,dev,extra,False,prev_tab,35,58,3.967,120,61,pass,prev_tab@1.733,120,61,pass,prev_tab@1.733
-c05-u01-t2.mp4,dev,extra,False,prev_tab,32,50,3.967,120,36,pass,prev_tab@1.567,120,36,pass,prev_tab@1.567
-c05-u01-t3.mp4,dev,first,False,prev_tab,33,57,3.967,120,66,pass,prev_tab@1.733,120,66,pass,prev_tab@1.733
-c05-u02-t1.mp4,dev,first,False,prev_tab,20,43,3.967,120,32,miss,,120,32,miss,
-c05-u02-t2.mp4,dev,extra,False,prev_tab,28,46,3.967,120,41,pass,prev_tab@1.433,120,41,pass,prev_tab@1.433
-c05-u02-t3.mp4,dev,extra,False,prev_tab,15,39,3.967,120,43,pass,prev_tab@1.100,120,43,pass,prev_tab@1.100
-c05-u03-t1.mp4,dev,extra,False,prev_tab,19,49,3.967,120,110,pass,prev_tab@1.200,120,110,pass,prev_tab@1.200
-c05-u03-t2.mp4,dev,first,False,prev_tab,29,48,3.967,120,57,pass,prev_tab@1.233,120,57,pass,prev_tab@1.233
-c05-u03-t3.mp4,dev,extra,False,prev_tab,32,51,3.967,120,52,pass,prev_tab@1.433,120,52,pass,prev_tab@1.433
-c05-u04-t1.mp4,dev,extra,False,prev_tab,27,46,3.967,120,70,pass,prev_tab@1.400,120,70,pass,prev_tab@1.400
-c05-u04-t2.mp4,dev,extra,False,prev_tab,36,47,3.967,120,58,pass,prev_tab@1.367,120,58,pass,prev_tab@1.367
-c05-u04-t3.mp4,dev,first,False,prev_tab,26,43,3.967,120,45,pass,prev_tab@1.167,120,45,pass,prev_tab@1.167
-c05-u05-t1.mp4,dev,first,False,prev_tab,31,61,3.967,120,50,pass,prev_tab@1.667,120,50,pass,prev_tab@1.667
-c05-u05-t2.mp4,dev,extra,False,prev_tab,31,51,3.967,120,53,pass,prev_tab@1.533,120,53,pass,prev_tab@1.533
-c05-u05-t3.mp4,dev,extra,False,prev_tab,30,51,3.967,120,58,pass,prev_tab@1.633,120,58,pass,prev_tab@1.633
-c05-u06-t1.mp4,dev,extra,False,prev_tab,30,78,3.967,120,90,pass,prev_tab@2.100,120,90,pass,prev_tab@2.100
-c05-u06-t2.mp4,dev,first,False,prev_tab,21,42,3.967,120,63,pass,prev_tab@1.300,120,63,pass,prev_tab@1.300
-c05-u06-t3.mp4,dev,extra,False,prev_tab,26,51,3.967,120,41,pass,prev_tab@1.500,120,41,pass,prev_tab@1.500
-c05-u07-t1.mp4,dev,extra,False,prev_tab,30,55,3.967,120,59,pass,prev_tab@1.733,120,59,pass,prev_tab@1.733
-c05-u07-t2.mp4,dev,extra,False,prev_tab,35,69,3.967,120,72,pass,prev_tab@2.000,120,72,pass,prev_tab@2.000
-c05-u07-t3.mp4,dev,first,False,prev_tab,18,39,3.967,120,60,pass,prev_tab@1.067,120,60,pass,prev_tab@1.067
-c05-u08-t1.mp4,dev,first,False,prev_tab,29,57,3.967,120,77,pass,prev_tab@1.600,120,77,pass,prev_tab@1.600
-c05-u08-t2.mp4,dev,extra,False,prev_tab,23,46,3.967,120,55,pass,prev_tab@1.367,120,55,pass,prev_tab@1.367
-c05-u08-t3.mp4,dev,extra,False,prev_tab,17,33,3.967,120,33,pass,prev_tab@1.067,120,33,pass,prev_tab@1.067
-c05-u09-t1.mp4,dev,extra,False,prev_tab,23,44,3.967,120,39,miss,,120,39,miss,
-c05-u09-t2.mp4,dev,first,False,prev_tab,24,38,3.967,120,29,pass,prev_tab@1.233,120,29,pass,prev_tab@1.233
-c05-u09-t3.mp4,dev,extra,False,prev_tab,27,43,3.967,120,39,pass,prev_tab@1.300,120,39,pass,prev_tab@1.300
-c05-u10-t1.mp4,holdout,extra,False,prev_tab,25,37,3.967,120,35,pass,prev_tab@1.100,120,35,pass,prev_tab@1.100
-c05-u10-t2.mp4,holdout,extra,False,prev_tab,21,35,3.967,120,47,pass,prev_tab@1.033,120,47,pass,prev_tab@1.033
-c05-u10-t3.mp4,holdout,first,False,prev_tab,27,52,3.967,120,42,wrong,next_tab@1.067,120,42,wrong,next_tab@1.067
-c05-u11-t1.mp4,holdout,first,False,prev_tab,6,24,3.967,120,46,pass,prev_tab@0.667,120,46,pass,prev_tab@0.667
-c05-u11-t2.mp4,holdout,extra,False,prev_tab,8,24,3.967,120,21,miss,,120,21,miss,
-c05-u11-t3.mp4,holdout,extra,False,prev_tab,26,35,3.967,120,32,miss,,120,32,miss,
-c05-u12-t1.mp4,holdout,extra,False,prev_tab,22,42,3.967,120,48,pass,prev_tab@1.133,120,48,pass,prev_tab@1.133
-c05-u12-t2.mp4,holdout,first,False,prev_tab,23,43,3.967,120,51,pass,prev_tab@1.267,120,51,pass,prev_tab@1.267
-c05-u12-t3.mp4,holdout,extra,False,prev_tab,23,37,3.967,120,38,pass,prev_tab@1.100,120,38,pass,prev_tab@1.100
-c05-u13-t1.mp4,holdout,extra,False,prev_tab,20,36,3.967,120,35,pass,prev_tab@1.033,120,35,pass,prev_tab@1.033
-c05-u13-t2.mp4,holdout,extra,False,prev_tab,30,43,3.967,120,41,pass,prev_tab@1.267,120,41,pass,prev_tab@1.267
-c05-u13-t3.mp4,holdout,first,False,prev_tab,25,40,3.967,120,41,pass,prev_tab@1.200,120,41,pass,prev_tab@1.200
-c05-u14-t1.mp4,holdout,first,False,prev_tab,35,60,3.967,120,97,pass,prev_tab@1.833,120,97,pass,prev_tab@1.833
-c05-u14-t2.mp4,holdout,extra,False,prev_tab,28,52,3.967,120,102,pass,prev_tab@1.600,120,102,pass,prev_tab@1.600
-c05-u14-t3.mp4,holdout,extra,False,prev_tab,31,56,3.967,120,105,pass,prev_tab@1.667,120,105,pass,prev_tab@1.667
-c05-u15-t1.mp4,holdout,extra,False,prev_tab,49,59,3.967,120,74,pass,prev_tab@1.900,120,74,pass,prev_tab@1.900
-c05-u15-t2.mp4,holdout,first,False,prev_tab,34,60,3.967,120,53,pass,prev_tab@1.867,120,53,pass,prev_tab@1.867
-c05-u15-t3.mp4,holdout,extra,False,prev_tab,38,58,3.967,120,47,pass,prev_tab@1.833,120,47,pass,prev_tab@1.833
-c05-u16-t1.mp4,holdout,extra,False,prev_tab,67,87,3.967,120,82,pass,prev_tab@2.767,120,82,pass,prev_tab@2.767
-c05-u16-t2.mp4,holdout,extra,False,prev_tab,38,71,3.967,120,102,pass,prev_tab@2.167,120,102,pass,prev_tab@2.167
-c05-u16-t3.mp4,holdout,first,False,prev_tab,35,67,3.967,120,99,pass,prev_tab@2.067,119,99,pass,prev_tab@2.067
-c05-u17-t1.mp4,holdout,first,False,prev_tab,43,62,3.967,120,82,multiple,prev_tab@1.867 next_tab@3.200,120,82,multiple,prev_tab@1.867 next_tab@3.200
-c05-u17-t2.mp4,holdout,extra,False,prev_tab,50,70,3.967,120,75,multiple,scroll_up@1.700 next_tab@2.533,120,75,multiple,scroll_up@1.700 next_tab@2.533
-c05-u17-t3.mp4,holdout,extra,False,prev_tab,47,64,3.967,120,66,pass,prev_tab@2.100,120,66,pass,prev_tab@2.100
-c05-u18-t1.mp4,holdout,extra,False,prev_tab,50,70,3.967,120,98,wrong,next_tab@1.867,120,98,wrong,next_tab@1.867
-c05-u18-t2.mp4,holdout,first,False,prev_tab,43,64,3.967,120,101,wrong,next_tab@1.667,120,101,wrong,next_tab@1.667
-c05-u18-t3.mp4,holdout,extra,False,prev_tab,23,44,3.967,120,104,pass,prev_tab@1.300,120,104,pass,prev_tab@1.300
-c05-u19-t1.mp4,holdout,extra,False,prev_tab,44,75,3.967,120,82,pass,prev_tab@2.033,120,82,pass,prev_tab@2.033
-c05-u19-t2.mp4,holdout,extra,False,prev_tab,63,94,3.967,120,102,pass,prev_tab@2.833,120,102,pass,prev_tab@2.833
-c05-u19-t3.mp4,holdout,first,False,prev_tab,38,65,3.967,120,97,pass,prev_tab@1.933,120,97,pass,prev_tab@1.933
-c05-u20-t1.mp4,holdout,first,False,prev_tab,26,52,3.967,120,43,wrong,next_tab@1.167,120,43,wrong,next_tab@1.167
-c05-u20-t2.mp4,holdout,extra,False,prev_tab,35,58,3.967,120,49,wrong,next_tab@1.333,120,49,wrong,next_tab@1.333
-c05-u20-t3.mp4,holdout,extra,False,prev_tab,38,66,3.967,120,59,wrong,next_tab@1.700,120,59,wrong,next_tab@1.700
-c05-u21-t1.mp4,holdout,extra,False,prev_tab,10,32,3.967,120,84,pass,prev_tab@0.800,120,84,pass,prev_tab@0.800
-c05-u21-t2.mp4,holdout,first,False,prev_tab,1,30,3.967,120,55,pass,prev_tab@0.667,120,55,pass,prev_tab@0.667
-c05-u21-t3.mp4,holdout,extra,False,prev_tab,13,28,3.967,120,43,pass,prev_tab@0.633,120,43,pass,prev_tab@0.633
-c06-u01-t1.mp4,dev,extra,False,next_tab,27,52,3.967,120,55,pass,next_tab@1.400,120,55,pass,next_tab@1.433
-c06-u01-t2.mp4,dev,extra,False,next_tab,34,52,3.967,120,52,pass,next_tab@1.433,120,52,pass,next_tab@1.467
-c06-u01-t3.mp4,dev,first,False,next_tab,27,51,3.967,120,110,pass,next_tab@1.233,120,110,pass,next_tab@1.233
-c06-u02-t1.mp4,dev,first,False,next_tab,11,39,3.967,120,69,pass,next_tab@0.700,120,69,pass,next_tab@0.700
-c06-u02-t2.mp4,dev,extra,False,next_tab,21,44,3.967,120,56,pass,next_tab@0.967,120,56,pass,next_tab@0.967
-c06-u02-t3.mp4,dev,extra,False,next_tab,21,42,3.967,120,54,pass,next_tab@1.000,120,54,pass,next_tab@1.000
-c06-u03-t1.mp4,dev,extra,False,next_tab,30,53,3.967,120,109,pass,next_tab@1.433,120,109,pass,next_tab@1.433
-c06-u03-t2.mp4,dev,first,False,next_tab,19,38,3.967,120,68,pass,next_tab@1.000,120,68,pass,next_tab@1.000
-c06-u03-t3.mp4,dev,extra,False,next_tab,25,38,3.967,120,62,pass,next_tab@1.100,120,62,pass,next_tab@1.100
-c06-u04-t1.mp4,dev,extra,False,next_tab,19,34,3.967,120,46,pass,next_tab@1.067,120,46,pass,next_tab@1.067
-c06-u04-t2.mp4,dev,extra,False,next_tab,13,30,3.967,120,49,pass,next_tab@0.800,120,49,pass,next_tab@0.800
-c06-u04-t3.mp4,dev,first,False,next_tab,15,32,3.967,120,69,pass,next_tab@0.967,119,69,pass,next_tab@0.967
-c06-u05-t1.mp4,dev,first,False,next_tab,40,62,3.967,120,75,pass,next_tab@1.967,120,75,pass,next_tab@1.967
-c06-u05-t2.mp4,dev,extra,False,next_tab,29,49,3.967,120,64,pass,next_tab@1.567,120,64,pass,next_tab@1.567
-c06-u05-t3.mp4,dev,extra,False,next_tab,22,42,3.967,120,57,pass,next_tab@1.367,120,57,pass,next_tab@1.367
-c06-u06-t1.mp4,dev,extra,False,next_tab,27,46,3.967,120,54,pass,next_tab@1.400,120,54,pass,next_tab@1.400
-c06-u06-t2.mp4,dev,first,False,next_tab,21,38,3.967,120,46,pass,next_tab@1.033,120,46,pass,next_tab@1.033
-c06-u06-t3.mp4,dev,extra,False,next_tab,30,46,3.967,120,45,pass,next_tab@1.300,120,45,pass,next_tab@1.300
-c06-u07-t1.mp4,dev,extra,False,next_tab,33,68,3.967,120,80,pass,next_tab@2.100,120,80,pass,next_tab@2.100
-c06-u07-t2.mp4,dev,extra,False,next_tab,25,47,3.967,120,67,pass,next_tab@1.500,120,67,pass,next_tab@1.500
-c06-u07-t3.mp4,dev,first,False,next_tab,29,46,3.967,120,51,pass,next_tab@1.433,120,51,pass,next_tab@1.433
-c06-u08-t1.mp4,dev,first,False,next_tab,22,38,3.967,120,68,pass,next_tab@0.967,120,68,pass,next_tab@0.967
-c06-u08-t2.mp4,dev,extra,False,next_tab,26,38,3.967,120,86,pass,next_tab@1.067,120,86,pass,next_tab@1.067
-c06-u08-t3.mp4,dev,extra,False,next_tab,24,35,3.967,120,20,miss,,120,20,miss,
-c06-u09-t1.mp4,dev,extra,False,next_tab,19,40,3.967,120,52,pass,next_tab@1.300,120,52,pass,next_tab@1.300
-c06-u09-t2.mp4,dev,first,False,next_tab,23,43,3.967,120,51,pass,next_tab@1.400,120,51,pass,next_tab@1.400
-c06-u09-t3.mp4,dev,extra,False,next_tab,31,47,3.967,120,56,miss,,120,56,miss,
-c06-u10-t1.mp4,holdout,extra,False,next_tab,36,48,3.967,120,51,pass,next_tab@1.500,120,51,pass,next_tab@1.500
-c06-u10-t2.mp4,holdout,extra,False,next_tab,18,34,3.967,120,50,pass,next_tab@0.933,120,50,pass,next_tab@0.933
-c06-u10-t3.mp4,holdout,first,False,next_tab,21,41,3.967,120,45,pass,next_tab@1.133,120,45,pass,next_tab@1.133
-c06-u11-t1.mp4,holdout,first,False,next_tab,1,22,3.967,120,34,pass,next_tab@0.433,120,34,pass,next_tab@0.433
-c06-u11-t2.mp4,holdout,extra,False,next_tab,17,33,3.967,120,43,pass,next_tab@0.867,120,43,pass,next_tab@0.867
-c06-u11-t3.mp4,holdout,extra,False,next_tab,4,22,3.967,120,48,pass,next_tab@0.667,120,48,pass,next_tab@0.667
-c06-u12-t1.mp4,holdout,extra,False,next_tab,19,38,3.967,120,50,pass,next_tab@1.100,120,50,pass,next_tab@1.100
-c06-u12-t2.mp4,holdout,first,False,next_tab,19,34,3.967,120,49,pass,next_tab@0.967,120,49,pass,next_tab@0.967
-c06-u12-t3.mp4,holdout,extra,False,next_tab,17,29,3.967,120,39,pass,next_tab@0.867,120,39,pass,next_tab@0.867
-c06-u13-t1.mp4,holdout,extra,False,next_tab,32,46,3.967,120,48,pass,next_tab@1.300,120,48,pass,next_tab@1.300
-c06-u13-t2.mp4,holdout,extra,False,next_tab,34,50,3.967,120,49,pass,next_tab@1.500,120,49,pass,next_tab@1.500
-c06-u13-t3.mp4,holdout,first,False,next_tab,18,35,3.967,120,40,pass,next_tab@1.000,120,40,pass,next_tab@1.000
-c06-u14-t1.mp4,holdout,first,False,next_tab,34,50,3.967,120,99,pass,next_tab@1.467,120,99,pass,next_tab@1.467
-c06-u14-t2.mp4,holdout,extra,False,next_tab,36,56,3.967,120,97,wrong,prev_tab@1.333,120,97,wrong,prev_tab@1.333
-c06-u14-t3.mp4,holdout,extra,False,next_tab,28,49,3.967,120,107,wrong,prev_tab@1.133,120,107,wrong,prev_tab@1.133
-c06-u15-t1.mp4,holdout,extra,False,next_tab,45,58,3.967,120,66,pass,next_tab@1.833,120,66,pass,next_tab@1.833
-c06-u15-t2.mp4,holdout,first,False,next_tab,35,48,3.967,120,60,pass,next_tab@1.433,120,60,pass,next_tab@1.433
-c06-u15-t3.mp4,holdout,extra,False,next_tab,32,44,3.967,120,45,pass,next_tab@1.300,120,45,pass,next_tab@1.300
-c06-u16-t1.mp4,holdout,extra,False,next_tab,53,75,3.967,120,101,pass,next_tab@2.267,120,101,pass,next_tab@2.267
-c06-u16-t2.mp4,holdout,extra,False,next_tab,30,57,3.967,120,104,pass,next_tab@1.567,120,104,pass,next_tab@1.567
-c06-u16-t3.mp4,holdout,first,False,next_tab,31,59,3.967,120,100,pass,next_tab@1.633,120,100,pass,next_tab@1.633
-c06-u17-t1.mp4,holdout,first,False,next_tab,34,50,3.967,120,59,wrong,prev_tab@2.033,120,59,wrong,prev_tab@2.033
-c06-u17-t2.mp4,holdout,extra,False,next_tab,36,58,3.967,120,78,pass,next_tab@1.667,120,78,pass,next_tab@1.667
-c06-u17-t3.mp4,holdout,extra,False,next_tab,37,52,3.967,120,66,miss,,120,66,miss,
-c06-u18-t1.mp4,holdout,extra,False,next_tab,32,45,3.967,120,106,multiple,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,120,106,multiple,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900
-c06-u18-t2.mp4,holdout,first,False,next_tab,31,45,3.967,120,105,pass,next_tab@1.300,120,105,pass,next_tab@1.300
-c06-u18-t3.mp4,holdout,extra,False,next_tab,30,47,3.967,120,100,pass,next_tab@1.333,120,100,pass,next_tab@1.333
-c06-u19-t1.mp4,holdout,extra,False,next_tab,37,50,3.967,120,104,pass,next_tab@1.433,120,104,pass,next_tab@1.433
-c06-u19-t2.mp4,holdout,extra,False,next_tab,31,41,3.967,120,104,pass,next_tab@1.167,120,104,pass,next_tab@1.167
-c06-u19-t3.mp4,holdout,first,False,next_tab,29,42,3.967,120,103,pass,next_tab@1.200,120,103,pass,next_tab@1.200
-c06-u20-t1.mp4,holdout,first,False,next_tab,24,42,3.967,120,36,pass,next_tab@1.167,120,36,pass,next_tab@1.167
-c06-u20-t2.mp4,holdout,extra,False,next_tab,16,35,3.967,120,50,pass,next_tab@1.067,120,50,pass,next_tab@1.067
-c06-u20-t3.mp4,holdout,extra,False,next_tab,34,47,3.967,120,50,pass,next_tab@1.533,120,50,pass,next_tab@1.533
-c06-u21-t1.mp4,holdout,extra,False,next_tab,15,30,3.967,120,64,pass,next_tab@0.700,120,64,pass,next_tab@0.700
-c06-u21-t2.mp4,holdout,first,False,next_tab,35,56,3.967,120,62,pass,next_tab@1.467,120,62,pass,next_tab@1.467
-c06-u21-t3.mp4,holdout,extra,False,next_tab,28,45,3.967,120,70,pass,next_tab@1.267,120,70,pass,next_tab@1.267
-c1.gif,mixed,IPN Hand,False,,,,1.8,31,14,observed,,31,14,observed,
-c2.gif,mixed,IPN Hand,False,,,,1.8,31,31,observed,prev_tab@1.200,31,31,observed,prev_tab@1.200
-c3.gif,mixed,IPN Hand,False,,,,0.9,16,15,observed,,16,15,observed,
-c4.gif,mixed,IPN Hand,False,,,,0.78,14,14,observed,,14,14,observed,
-c5.gif,mixed,IPN Hand,False,,,,1.74,30,30,observed,,30,30,observed,
-c6.gif,mixed,IPN Hand,False,,,,1.8,31,29,observed,,31,29,observed,
-c7.gif,mixed,IPN Hand,False,,,,1.68,29,25,observed,,29,25,observed,
-c8.gif,mixed,IPN Hand,False,,,,1.92,33,31,observed,,33,31,observed,
-c9.gif,mixed,IPN Hand,False,,,,1.8,31,31,observed,,31,31,observed,
-c10.gif,mixed,IPN Hand,False,,,,1.14,20,20,observed,,20,20,observed,
-c11.gif,mixed,IPN Hand,False,,,,1.44,25,25,observed,,25,25,observed,
-c12.gif,mixed,IPN Hand,False,,,,0.9,16,16,observed,,16,16,observed,
-c13.gif,mixed,IPN Hand,False,,,,0.9,16,16,observed,,16,16,observed,
-ud1-fist.mp4,mixed,UD,False,,,,4.189,125,69,observed,,125,69,observed,
-ud1-four.mp4,mixed,UD,False,,,,4.898,146,75,observed,,146,75,observed,
-ud1-me.mp4,mixed,UD,False,,,,4.189,125,68,observed,,125,68,observed,
-ud1-one.mp4,mixed,UD,False,,,,4.155,124,58,observed,scroll_up@1.790 scroll_up@1.959,124,58,observed,scroll_up@1.790 scroll_up@1.959
-ud1-small.mp4,mixed,UD,False,,,,5.438,162,99,observed,,162,99,observed,
-ud2-fist.mp4,mixed,UD,False,,,,10.766,324,92,observed,,324,92,observed,
-Woman_counting_on_fingers.webm,mixed,Wikimedia,False,,,,12.75,377,355,observed,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926,377,355,observed,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926
-Finger-counting_in_Dutch.webm,mixed,Wikimedia,False,,,,13.2,397,397,observed,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200,397,397,observed,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200
-Gesture_Pinch.ogv,mixed,Wikimedia,False,,,,4.338,131,0,observed,,131,0,observed,
-HandWaveExample.webm,mixed,Wikimedia,False,,,,5.167,156,144,observed,,156,144,observed,
-NGT_handalfabet.webm,mixed,Wikimedia,False,,,,40.007,1200,1060,observed,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370,1200,1060,observed,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370
-Alphabets_-_Ghanaian_Sign_Language.webm,mixed,Wikimedia,False,,,,51.033,1532,1413,observed,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500,1532,1413,observed,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500
-A_1.mp4,mixed,ASL,False,,,,32.267,969,969,observed,,969,969,observed,
-B_1.mp4,mixed,ASL,False,,,,32.567,978,978,observed,app_switcher_start@2.000 app_switcher_cancel@10.000,978,978,observed,app_switcher_start@2.000 app_switcher_cancel@10.000
-W_1.mp4,mixed,ASL,False,,,,35.367,1062,1060,observed,,1062,1060,observed,
-W_2.mp4,mixed,ASL,False,,,,33.4,1003,996,observed,,1003,996,observed,
-aidin-swipes.mp4,mixed,Demo,False,,,,13.9,140,31,observed,,140,31,observed,
-faizy-pinch-scroll.mp4,mixed,Demo,False,,,,9.917,120,120,observed,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@2.583 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167,120,120,observed,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@2.583 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167
-c03-u01-t2.avi,mixed,Vertical,False,,,,3.967,120,58,observed,,120,58,observed,
-c04-u07-t1.avi,mixed,Vertical,False,,,,3.967,120,80,observed,,120,80,observed,
-c07-u05-t1.avi,mixed,Vertical,False,,,,3.967,120,81,observed,,120,81,observed,
-c08-u01-t2.avi,mixed,Vertical,False,,,,3.967,120,52,observed,,120,52,observed,
-Typing_example.ogv,everyday,Everyday,False,,,,34.833,1046,405,quiet,,1046,405,quiet,
-Speed_typing_with_dvorak.webm,everyday,Everyday,False,,,,76.878,2307,770,quiet,,2307,770,quiet,
-Solving_Rubiks_Cube.webm,everyday,Everyday,False,,,,116.733,3400,1781,unwanted,history_back@35.367,3400,1782,unwanted,history_back@35.367
-Clean_hands_short.webm,everyday,Everyday,False,,,,22.956,689,438,quiet,,689,438,quiet,
-pointing-2.mp4,everyday,Pointing,False,,,,3.8,58,2,quiet,,58,2,quiet,
-pointing-3.mp4,everyday,Pointing,False,,,,11.2,169,1,quiet,,169,1,quiet,
-pointing-5.mp4,everyday,Pointing,False,,,,8.0,121,36,quiet,,121,36,quiet,
-pointing-6.mp4,everyday,Pointing,False,,,,6.8,103,10,quiet,,103,10,quiet,
-pointing-7.mp4,everyday,Pointing,False,,,,4.8,73,43,quiet,,73,43,quiet,
-pointing-8.mp4,everyday,Pointing,False,,,,4.4,67,30,quiet,,67,30,quiet,
-pointing-9.mp4,everyday,Pointing,False,,,,10.4,157,67,quiet,,157,67,quiet,
-typing-103.mp4,everyday,Typing,False,,,,4.067,123,1,quiet,,123,1,quiet,
-typing-179.mp4,everyday,Typing,False,,,,8.133,245,4,quiet,,245,4,quiet,
-typing-245.mp4,everyday,Typing,False,,,,9.333,281,11,quiet,,281,11,quiet,
-typing-323.mp4,everyday,Typing,False,,,,11.3,340,0,quiet,,340,0,quiet,
-Fast_Typing_Example.webm,everyday,Typing,False,,,,27.827,834,834,quiet,,834,834,quiet,
-Hunt_and_peck_typing_Monkeytype_benchmark.webm,everyday,Typing,False,,,,18.952,1137,1136,unwanted,history_forward@1.969 history_forward@8.509,1102,1101,unwanted,history_forward@1.969 history_forward@8.509
-Touch_Typing_example._Monkeytype_160WPM_.webm,everyday,Typing,False,,,,126.272,1856,1569,quiet,,1856,1569,quiet,
-Olivetti_Lettera_22_-_typing_a_document_using_tab_stops.webm,everyday,Typing,False,,,,55.36,1385,128,quiet,,1385,128,quiet,
-Snapping_fingers.ogv,everyday,Snapping,False,,,,2.067,63,63,quiet,,63,63,quiet,
-Alt_Finger_Snap.ogv,everyday,Snapping,False,,,,3.937,119,103,quiet,,119,103,quiet,
-Finger_snap.ogv,everyday,Snapping,False,,,,2.033,62,58,quiet,,62,58,quiet,
-Gesture_Flick.ogv,everyday,Touchscreen,False,,,,4.505,136,5,quiet,,136,5,quiet,
-Gesture_Long_Press.ogv,everyday,Touchscreen,False,,,,4.671,141,0,quiet,,141,0,quiet,
-Gesture_Scroll.ogv,everyday,Touchscreen,False,,,,4.004,121,0,quiet,,121,0,quiet,
-Gesture_Tap.ogv,everyday,Touchscreen,False,,,,2.002,61,0,quiet,,61,0,quiet,
-Gesture_Two_Finger_Scroll.ogv,everyday,Touchscreen,False,,,,4.505,136,0,quiet,,136,0,quiet,
-Gesture_Unpinch.ogv,everyday,Touchscreen,False,,,,4.004,121,7,quiet,,121,7,quiet,
-Dell_laptop_keyboard_mouse_02.webm,everyday,Keyboard,False,,,,5.587,169,0,quiet,,169,0,quiet,
-Dell_laptop_keyboard_mouse_001.webm,everyday,Keyboard,False,,,,5.486,165,0,quiet,,165,0,quiet,
-c09-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,77,observed,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400,120,77,observed,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400
-c11-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,67,observed,,120,67,observed,
-c12-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,103,observed,,120,103,observed,
-c13-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,83,observed,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133,120,83,observed,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133
-c14-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,73,observed,,120,73,observed,
-c15-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,90,observed,,120,90,observed,
-c23-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,63,observed,,120,63,observed,
-c24-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,99,observed,,120,99,observed,
-c25-u01-t1.avi,mixed,Other poses,False,,,,3.967,120,100,observed,click@1.267,120,100,observed,click@1.267
+file,split,batch,duplicate,expected,start,end,last_s,sha256,offline_frames,offline_tracked,offline_verdict,offline_events,offline_previous_verdict,offline_previous_frames,offline_previous_events,camera_frames,camera_tracked,camera_verdict,camera_events,camera_previous_verdict,camera_previous_frames,camera_previous_events
+c01-u01-t1.mp4,dev,extra,False,history_back,36,69,3.967,39a3495b03cb6606e26cf1ab85c277ccb1be994aa425b44c8193838a4a5ab9c9,120,56,pass,history_back@1.500,pass,120,history_back@1.500,120,56,pass,history_back@1.500,pass,120,history_back@1.500
+c01-u01-t2.mp4,dev,extra,False,history_back,35,64,3.967,db4ba254ea5bb97fe1d7a5acf3de38436b946bbcc304c11c3f5f37365f9e91ec,120,51,pass,history_back@1.400,pass,120,history_back@1.400,120,51,pass,history_back@1.400,pass,120,history_back@1.400
+c01-u01-t3.mp4,dev,first,False,history_back,35,65,3.967,0d3a6930b4bd77b4300131aa05b6d4d20d37f9a314e936212830592bf0a705d8,120,56,pass,history_back@1.367,pass,120,history_back@1.367,120,56,pass,history_back@1.367,pass,120,history_back@1.367
+c01-u02-t1.mp4,dev,first,False,history_back,70,113,3.967,43a66daa667a383ba4a1c2b0a1bc4a6d03e1183748fa6797f987b60e6b208f75,120,119,pass,history_back@2.967,pass,120,history_back@2.967,120,119,pass,history_back@2.967,pass,120,history_back@2.967
+c01-u02-t2.mp4,dev,extra,False,history_back,20,44,3.967,22f24e609b2123a3a7567459907c316b3c6af6e8a6ed00ea796cf5c6e7b4fef3,120,66,pass,history_back@1.100,pass,120,history_back@1.100,120,66,pass,history_back@1.100,pass,120,history_back@1.100
+c01-u02-t3.mp4,dev,extra,False,history_back,24,41,3.967,5f86a52f117c29b42e1aa80d8c612c9a86c83e87f6a7780da0e4d286d1f47c5a,120,60,pass,history_back@1.033,pass,120,history_back@1.033,120,60,pass,history_back@1.033,pass,120,history_back@1.033
+c01-u03-t1.mp4,dev,extra,False,history_back,54,81,3.967,c360f268489eb881e326066ad8db68f8c0abb10ca74d33aab019d48f2facda6c,120,95,miss,,miss,120,,120,95,miss,,miss,120,
+c01-u03-t2.mp4,dev,first,False,history_back,29,55,3.967,7c284dcd7405f11501977735404ce1f8e1c1a0e67e497197aac9d45da223856d,120,73,pass,history_back@1.167,pass,120,history_back@1.167,120,73,pass,history_back@1.167,pass,120,history_back@1.167
+c01-u03-t3.mp4,dev,extra,False,history_back,43,85,3.967,0a5ed8bb424a05091b36ccfa3beac50181b28dcadb51a2772c5abe472fada76f,120,100,pass,history_back@2.300,pass,120,history_back@2.300,120,100,pass,history_back@2.300,pass,120,history_back@2.300
+c01-u04-t1.mp4,dev,extra,False,history_back,22,36,3.967,1ebaf3deb852387029df732f444c6f309a22bd0e9efd111b2f185ed86a350fda,120,38,pass,history_back@0.900,pass,120,history_back@0.900,120,38,pass,history_back@0.900,pass,120,history_back@0.900
+c01-u04-t2.mp4,dev,extra,False,history_back,20,40,3.967,9ee62d9208d302ce877a5ef2412551ea0fb276e304603700e641fdf90a888aec,120,60,pass,history_back@0.900,pass,120,history_back@0.900,120,60,pass,history_back@0.900,pass,120,history_back@0.900
+c01-u04-t3.mp4,dev,first,False,history_back,38,82,3.967,4049b2e12bc8e3672f8931e25dfd93f8f0e0572e14aff727c0c0527f3b26ebc8,120,101,pass,history_back@1.900,pass,120,history_back@1.900,120,101,pass,history_back@1.900,pass,120,history_back@1.900
+c01-u05-t1.mp4,dev,first,False,history_back,33,52,3.967,0f1a6c88742f84c64b97197e45337b644535a69a87646d8b311ef28809e812c9,120,97,pass,history_back@1.467,pass,120,history_back@1.467,120,97,pass,history_back@1.467,pass,120,history_back@1.467
+c01-u05-t2.mp4,dev,extra,False,history_back,33,49,3.967,0c714a383bf49b8167f41a897c7ca3bc70fbf14c8f31596627056c403cc87618,120,61,pass,history_back@1.233,pass,120,history_back@1.233,120,61,pass,history_back@1.233,pass,120,history_back@1.233
+c01-u05-t3.mp4,dev,extra,False,history_back,31,51,3.967,ba564c4c0777ce630a1b3c7188070ee16569df597eaeaed92c233795f025e8ee,120,77,pass,history_back@1.400,pass,120,history_back@1.400,120,77,pass,history_back@1.400,pass,120,history_back@1.400
+c01-u06-t1.mp4,dev,extra,False,history_back,25,44,3.967,72f36aeea615518620c6b2994a665d1aece0590d0348613cab0bd077b66d7e43,120,47,pass,history_back@1.100,pass,120,history_back@1.100,120,47,pass,history_back@1.100,pass,120,history_back@1.100
+c01-u06-t2.mp4,dev,first,False,history_back,30,55,3.967,ccc450d3d103456f5e6c6f4258e8654f3ff4b53782855a80be81915f73e2c3af,120,59,pass,history_back@1.333,pass,120,history_back@1.333,120,59,pass,history_back@1.333,pass,120,history_back@1.333
+c01-u06-t3.mp4,dev,extra,True,history_back,22,43,3.967,72f36aeea615518620c6b2994a665d1aece0590d0348613cab0bd077b66d7e43,120,47,pass,history_back@1.100,pass,120,history_back@1.100,120,47,pass,history_back@1.100,pass,120,history_back@1.100
+c01-u07-t1.mp4,dev,extra,False,history_back,35,57,3.967,ac2c22d46f89ba3d18ccfc4ff3a61b99b513a4344b9d38402e5a13b4925fc768,120,77,pass,history_back@1.433,pass,120,history_back@1.433,120,77,pass,history_back@1.433,pass,120,history_back@1.433
+c01-u07-t2.mp4,dev,extra,False,history_back,35,62,3.967,51164c1eabbd5e3ab83e656b20e8115d6eb53feed8606590673731291498d2e6,120,66,pass,history_back@1.467,pass,120,history_back@1.467,120,66,pass,history_back@1.467,pass,120,history_back@1.467
+c01-u07-t3.mp4,dev,first,False,history_back,26,53,3.967,41fc489d1251b665df0c6459e9a3cabec485601051642f0ce41abccc8ff12fd2,120,66,pass,history_back@1.200,pass,120,history_back@1.200,120,66,pass,history_back@1.200,pass,120,history_back@1.200
+c01-u08-t1.mp4,dev,first,False,history_back,28,50,3.967,5e869c05c7b573622a4694cd0dd5e709eb0295bae8494abd3600b404fe4b2a99,120,80,pass,history_back@1.167,pass,120,history_back@1.167,120,80,pass,history_back@1.167,pass,120,history_back@1.167
+c01-u08-t2.mp4,dev,extra,False,history_back,23,52,3.967,de1d0e908ef42e0aca27e520f921d5e6be544581de8568e18605fccf234d25e6,120,104,pass,history_back@1.133,pass,120,history_back@1.133,120,104,pass,history_back@1.133,pass,120,history_back@1.133
+c01-u08-t3.mp4,dev,extra,False,history_back,18,45,3.967,c68bf2805eee197c8d3018ddb2ff35311f6f44ffbb3d0125275d15c5539cc7a8,120,62,pass,history_back@0.900,pass,120,history_back@0.900,120,62,pass,history_back@0.900,pass,120,history_back@0.900
+c01-u09-t1.mp4,dev,extra,False,history_back,9,34,3.967,71f3609af3b70a6923fa877d54d77174f52748a7363d392902c97cce5143d755,120,120,pass,history_back@0.633,pass,120,history_back@0.633,120,120,pass,history_back@0.633,pass,120,history_back@0.633
+c01-u09-t2.mp4,dev,first,False,history_back,27,48,3.967,2f2b12fa1dfda900aa29944b509d99551ac9ddd60980f556c1a48e30a2cfe2c6,120,65,pass,history_back@1.200,pass,120,history_back@1.200,120,65,pass,history_back@1.200,pass,120,history_back@1.200
+c01-u09-t3.mp4,dev,extra,False,history_back,31,47,3.967,ee42ed792c8434d92a754559818b06ab37898491acd8bccd3e229a25daa7ba51,120,57,pass,history_back@1.267,pass,120,history_back@1.267,120,57,pass,history_back@1.267,pass,120,history_back@1.267
+c01-u10-t1.mp4,holdout,extra,False,history_back,30,55,3.967,468b4a72e8bddb870ba24b74e23521e79e38cdb3cb90c3213e9183c80c52b687,120,84,miss,,miss,120,,120,84,miss,,miss,120,
+c01-u10-t2.mp4,holdout,extra,False,history_back,30,62,3.967,b9db28d5fd05e2b367426bb0f802a42cb59b9ee545daf2e8e659f05349b3b54e,120,67,pass,history_back@1.367,pass,120,history_back@1.367,120,67,pass,history_back@1.367,pass,120,history_back@1.367
+c01-u10-t3.mp4,holdout,first,False,history_back,30,48,3.967,4a8861ad8686b0cb71f31fc8d41d17de475f1eec70d4d74484bd3c0973c0e329,120,73,pass,history_back@1.367,miss,120,,120,73,pass,history_back@1.367,miss,120,
+c01-u11-t1.mp4,holdout,first,False,history_back,1,29,3.967,a7610089c5b799bc4cf301e68d40a0eba32cfec6a5d5faa7ac1a623411523ace,120,40,miss,,miss,120,,120,40,miss,,miss,120,
+c01-u11-t2.mp4,holdout,extra,False,history_back,12,29,3.967,981db12fd08e225b18a939772e344a2c5f3a290357a89dfa06976e8ca6197e1c,120,71,pass,history_back@0.700,pass,120,history_back@0.700,120,71,pass,history_back@0.700,pass,120,history_back@0.700
+c01-u11-t3.mp4,holdout,extra,False,history_back,10,32,3.967,85e273f20e071431f35e6161a390a02d68d295e26ff9bdb500b35d3ff979ab5f,120,63,pass,history_back@0.633,pass,120,history_back@0.633,120,63,pass,history_back@0.633,pass,120,history_back@0.633
+c01-u12-t1.mp4,holdout,extra,False,history_back,22,40,3.967,97ad3edcbd99ab44fa4973f6d436eace233f605fd0e076a7ff093d3b60a61dac,120,54,pass,history_back@0.967,pass,120,history_back@0.967,120,54,pass,history_back@0.967,pass,120,history_back@0.967
+c01-u12-t2.mp4,holdout,first,False,history_back,19,37,3.967,ce67ad48b9e1eeece3f4aa978036665dc7243790ec16d3c6a1e778cb767f326e,120,47,pass,history_back@0.933,pass,120,history_back@0.933,120,47,pass,history_back@0.933,pass,120,history_back@0.933
+c01-u12-t3.mp4,holdout,extra,False,history_back,20,38,3.967,eec2bc663ffe7c5bb68fe80cbfeebdb2fe763c0f3c21d324637430e90193952c,120,49,pass,history_back@1.000,pass,120,history_back@1.000,120,49,pass,history_back@1.000,pass,120,history_back@1.000
+c01-u13-t1.mp4,holdout,extra,False,history_back,26,52,3.967,746f08ebbe5b099fa427dd2920ac80424b44567932113227b4451b646f8619c5,120,58,pass,history_back@1.233,wrong,120,history_forward@1.733,120,58,pass,history_back@1.233,wrong,120,history_forward@1.733
+c01-u13-t2.mp4,holdout,extra,False,history_back,25,40,3.967,d0ba053003c4076dcf8a58154918acc83be1198ede760107c8e0d277106e25ea,120,37,pass,history_back@1.100,pass,120,history_back@1.100,120,37,pass,history_back@1.100,pass,120,history_back@1.100
+c01-u13-t3.mp4,holdout,first,False,history_back,20,44,3.967,56428fcda96ef70e4b65744a9a21ff002fcd492d48ff0188cd69f2649ca97fca,120,50,pass,history_back@1.000,pass,120,history_back@1.000,120,50,pass,history_back@1.000,pass,120,history_back@1.000
+c01-u14-t1.mp4,holdout,first,False,history_back,60,83,3.967,f3993ba677e9f0cfd534e17d1e04810f91cc538e78b19d9e85961301bb719a41,120,80,pass,history_back@2.367,pass,120,history_back@2.367,120,80,pass,history_back@2.367,pass,120,history_back@2.367
+c01-u14-t2.mp4,holdout,extra,False,history_back,35,54,3.967,6a8a1bd4241057e015c40229c3d192b094af5dc290e2bec4e8873ef6050a8f3d,120,98,pass,history_back@1.467,pass,120,history_back@1.467,120,98,pass,history_back@1.467,pass,120,history_back@1.467
+c01-u14-t3.mp4,holdout,extra,False,history_back,34,54,3.967,52416589137ed1bbd9d8022845397209e15abff85bb54d30e3ae79b0594ba7f7,120,97,pass,history_back@1.433,pass,120,history_back@1.433,120,97,pass,history_back@1.433,pass,120,history_back@1.433
+c01-u15-t1.mp4,holdout,extra,False,history_back,62,85,3.967,140abc780b5c73fe5cc384963327378ec808f4a3fedafc9788e1f2057b50dfed,120,100,pass,history_back@2.400,pass,120,history_back@2.400,120,100,pass,history_back@2.400,pass,120,history_back@2.400
+c01-u15-t2.mp4,holdout,first,False,history_back,34,54,3.967,f195f99e49153154617f379988e8224952dce50c19e5660ace13d09791347506,120,43,pass,history_back@1.500,pass,120,history_back@1.500,120,43,pass,history_back@1.500,pass,120,history_back@1.500
+c01-u15-t3.mp4,holdout,extra,False,history_back,35,59,3.967,f6dc0f23a2a377498acc0779b75feb7932e96565eb5e4f103b2be57581cdbe8e,120,68,pass,history_back@1.500,pass,120,history_back@1.500,120,68,pass,history_back@1.500,pass,120,history_back@1.500
+c01-u16-t1.mp4,holdout,extra,False,history_back,35,79,3.967,1473bba4a6d8bcef8572f6903ab78edd29caa3b3ef0b083ff9791f1cd92bcb76,120,120,pass,history_back@1.700,pass,120,history_back@1.700,120,120,pass,history_back@1.700,pass,120,history_back@1.700
+c01-u16-t2.mp4,holdout,extra,False,history_back,30,54,3.967,65b9c9df91c660097acfd5451392e2abdd031fd113de8a883cf362a842c43747,120,103,pass,history_back@1.400,pass,120,history_back@1.400,120,103,pass,history_back@1.400,pass,120,history_back@1.400
+c01-u16-t3.mp4,holdout,first,False,history_back,48,80,3.967,50fa06ab79cce6b4d1c156608e74dd7e977bdadf8b56bc571a98f5ec414b7fd2,120,97,pass,history_back@2.033,pass,120,history_back@2.033,120,97,pass,history_back@2.033,pass,120,history_back@2.033
+c01-u17-t1.mp4,holdout,first,False,history_back,36,58,3.967,709b65065757d1c57153f95cda651599f39c3cf7bf315395a4c403170ad2e70f,120,63,pass,history_back@1.600,pass,120,history_back@1.600,120,63,pass,history_back@1.600,pass,120,history_back@1.600
+c01-u17-t2.mp4,holdout,extra,False,history_back,32,54,3.967,7319859691aed58cd8d81f8bf5376e4f87a9055cff1db4374bb0189caa4121fe,120,72,pass,history_back@1.433,pass,120,history_back@1.433,120,72,pass,history_back@1.433,pass,120,history_back@1.433
+c01-u17-t3.mp4,holdout,extra,False,history_back,34,60,3.967,c2a5ab94fd8604497c2f70a484fd171fa650f2e6b11abf3c07ea77195d497b49,120,77,pass,history_back@1.500,pass,120,history_back@1.500,120,77,pass,history_back@1.500,pass,120,history_back@1.500
+c01-u18-t1.mp4,holdout,extra,False,history_back,37,54,3.967,aaf0fc9e026b11867592591ec1012e12204ca34c7bc480f5df03fa42a8e3a557,120,103,pass,history_back@1.667,pass,120,history_back@1.667,120,103,pass,history_back@1.667,pass,120,history_back@1.667
+c01-u18-t2.mp4,holdout,first,False,history_back,33,48,3.967,c184e8d4e273eea3829e30f18beeb3b9fa1a8c7eef138ab1185830e9fe06d01f,120,105,pass,history_back@1.400,pass,120,history_back@1.400,120,105,pass,history_back@1.400,pass,120,history_back@1.400
+c01-u18-t3.mp4,holdout,extra,False,history_back,38,56,3.967,56e50eccbaf99e9821e99104c581f56fb8411c7a45c5c3316f737adc15d7f849,120,96,pass,history_back@1.633,pass,120,history_back@1.633,120,96,pass,history_back@1.633,pass,120,history_back@1.633
+c01-u19-t1.mp4,holdout,extra,False,history_back,49,68,3.967,93e1011c188aea6ae8a7894cabe06cd7eee30c727117d080a87e4a9f3dd9f137,120,88,multiple,history_back@2.167 history_forward@3.133,multiple,120,history_back@2.167 history_forward@3.133,120,88,multiple,history_back@2.167 history_forward@3.133,multiple,120,history_back@2.167 history_forward@3.133
+c01-u19-t2.mp4,holdout,extra,False,history_back,39,58,3.967,d53da2357bdf3b760df40bd9307bb878e80b4f7f0ee733aa7fe1d60ad486fb9b,120,98,pass,history_back@1.600,pass,120,history_back@1.600,120,98,pass,history_back@1.600,pass,120,history_back@1.600
+c01-u19-t3.mp4,holdout,first,False,history_back,35,55,3.967,95b85fce11581520a6be07110f00a97c82f276bf1c57e83a8cff5ae3d898eacb,120,98,pass,history_back@1.533,pass,120,history_back@1.533,120,98,pass,history_back@1.533,pass,120,history_back@1.533
+c01-u20-t1.mp4,holdout,first,False,history_back,47,61,3.967,2b11a632f601dbe23700de6a79cc0c14f886eade6369f7be70f33501c91bdb1e,120,67,pass,history_back@1.700,pass,120,history_back@1.700,120,67,pass,history_back@1.700,pass,120,history_back@1.700
+c01-u20-t2.mp4,holdout,extra,False,history_back,39,57,3.967,70291f8d743717b2cebf0faf1a9f6d7d5fd299f964e4bd01b7e9d3700dc0de19,120,60,pass,history_back@1.533,pass,120,history_back@1.533,120,60,pass,history_back@1.533,pass,120,history_back@1.533
+c01-u20-t3.mp4,holdout,extra,False,history_back,37,54,3.967,62cab0e3c7bc5e27d56f28db3c2283851e5ce74b169f9315dbdca22861bc06ed,120,66,pass,history_back@1.367,pass,120,history_back@1.367,120,66,pass,history_back@1.367,pass,120,history_back@1.367
+c01-u21-t1.mp4,holdout,extra,False,history_back,87,105,3.967,2c8457ca6dbfdd0d019c19952c85c8969bff5bc0c14d3b6bd39cfaf12ffb7cc1,120,119,pass,history_back@3.100,pass,120,history_back@3.100,120,119,pass,history_back@3.100,pass,120,history_back@3.100
+c01-u21-t2.mp4,holdout,first,False,history_back,14,32,3.967,979fb050bbecb3b4cccc79b8b56c9d03738fd2ecd2b3dda48b9468aecafe3fee,120,119,pass,history_back@0.667,pass,120,history_back@0.667,120,119,pass,history_back@0.667,pass,120,history_back@0.667
+c01-u21-t3.mp4,holdout,extra,False,history_back,17,33,3.967,7fe5d8ef5a4c6aee4e078ea51a1dd2b3952c8d87e6c67ff29b4fd9f967be4263,120,119,pass,history_back@0.967,pass,120,history_back@0.967,120,119,pass,history_back@0.967,pass,120,history_back@0.967
+c02-u01-t1.mp4,dev,extra,False,history_forward,31,57,3.967,3c603d8b65c685bb50b1546fd12582166898b342b50c7a02ce457269c37ad022,120,50,pass,history_forward@1.567,pass,120,history_forward@1.567,120,50,pass,history_forward@1.567,pass,120,history_forward@1.567
+c02-u01-t2.mp4,dev,extra,False,history_forward,34,67,3.967,9206940b8797713dfccac883c8b34e679ae170171419c3141b25170898c19bad,120,52,pass,history_forward@1.500,pass,120,history_forward@1.500,120,52,pass,history_forward@1.500,pass,120,history_forward@1.500
+c02-u01-t3.mp4,dev,first,False,history_forward,35,60,3.967,e9e9061fd161778723777c073fbe6d57d61150a5e00c286cfb0ca78efc927489,120,45,pass,history_forward@1.467,pass,120,history_forward@1.467,120,45,pass,history_forward@1.467,pass,120,history_forward@1.467
+c02-u02-t1.mp4,dev,first,False,history_forward,10,30,3.967,5dd6e36fc4f356c0c7f0eb170d4b27f3fd8308aaaf7c876b2cee62ebc66a4201,120,119,pass,history_forward@0.567,pass,120,history_forward@0.567,120,119,pass,history_forward@0.567,pass,120,history_forward@0.567
+c02-u02-t2.mp4,dev,extra,False,history_forward,22,41,3.967,4093f602c399b2f686af88acca881eb58b8c878b9c0f1cfc774f7f3163ff09d5,120,57,pass,history_forward@1.033,pass,120,history_forward@1.033,120,57,pass,history_forward@1.033,pass,120,history_forward@1.033
+c02-u02-t3.mp4,dev,extra,False,history_forward,21,38,3.967,7057662c20bc3c2485ab9ae1103c977139b57868ad0032da2b6ce6cfc451ceb9,120,54,pass,history_forward@0.967,pass,120,history_forward@0.967,120,54,pass,history_forward@0.967,pass,120,history_forward@0.967
+c02-u03-t1.mp4,dev,extra,False,history_forward,45,64,3.967,edb1999826f09a58661f87bb1c519eafdfb79e47c06ba62bcc039e293e830b55,120,96,pass,history_forward@1.733,pass,120,history_forward@1.733,120,96,pass,history_forward@1.733,pass,120,history_forward@1.733
+c02-u03-t2.mp4,dev,first,False,history_forward,30,50,3.967,097c82fc79287d13183fb47dc6575ab0c71990f83986bce48721afcd3b447a4e,120,93,pass,history_forward@1.200,pass,120,history_forward@1.200,120,93,pass,history_forward@1.200,pass,120,history_forward@1.200
+c02-u03-t3.mp4,dev,extra,False,history_forward,43,60,3.967,d3ba7b28571ecfc7b3687becadc5f86484d7fe77550728d5769b9e149cc0a1ab,120,106,pass,history_forward@1.667,pass,120,history_forward@1.667,120,106,pass,history_forward@1.667,pass,120,history_forward@1.667
+c02-u04-t1.mp4,dev,extra,False,history_forward,23,37,3.967,4dcebe5263b7612879862cf62d346e7f0ff8057ef5bc9eaa2fb52f61025cf2bd,120,57,pass,history_forward@0.933,pass,120,history_forward@0.933,120,57,pass,history_forward@0.933,pass,120,history_forward@0.933
+c02-u04-t2.mp4,dev,extra,False,history_forward,47,64,3.967,fb6c4d53cd4f94522ee5f050076a0ee460004fbfcff0012bcb74a082c6bf29cc,120,60,pass,history_forward@1.733,pass,120,history_forward@1.733,120,60,pass,history_forward@1.733,pass,120,history_forward@1.733
+c02-u04-t3.mp4,dev,first,False,history_forward,48,63,3.967,40cc98bac8779e8b719ff865de1299ce95eaec6ffaff59cbfd0ebc7457e33052,120,75,pass,history_forward@1.800,pass,120,history_forward@1.800,120,75,pass,history_forward@1.800,pass,120,history_forward@1.800
+c02-u05-t1.mp4,dev,first,False,history_forward,40,51,3.967,5ceab6163810d39ec5d8445cb9420ec24984b508a98fd1aad7604a5de1f77406,120,97,pass,history_forward@1.533,pass,120,history_forward@1.533,120,97,pass,history_forward@1.533,pass,120,history_forward@1.533
+c02-u05-t2.mp4,dev,extra,False,history_forward,30,45,3.967,16b9a1e97ffc57cb1f833ff82b3f5e38128921bed4a348d9509088d479a8929a,120,65,pass,history_forward@1.200,pass,120,history_forward@1.200,120,65,pass,history_forward@1.200,pass,120,history_forward@1.200
+c02-u05-t3.mp4,dev,extra,False,history_forward,38,51,3.967,e7ae96a7deea6f1a1e03304c0d1de8de6ff192207a3d7eb7f59b7b64fcee5123,120,72,pass,history_forward@1.433,pass,120,history_forward@1.433,120,72,pass,history_forward@1.433,pass,120,history_forward@1.433
+c02-u06-t1.mp4,dev,extra,False,history_forward,27,44,3.967,9940add71b283767edb21768965654319821f6dc41c306a8408eabe6d6c1e340,120,55,pass,history_forward@1.067,pass,120,history_forward@1.067,120,55,pass,history_forward@1.067,pass,120,history_forward@1.067
+c02-u06-t2.mp4,dev,first,False,history_forward,26,42,3.967,aed8709f648a4dc9928f82513cdcd7da1f7081d86c3c9e1a0abca9d048750714,120,53,pass,history_forward@1.033,pass,120,history_forward@1.033,120,53,pass,history_forward@1.033,pass,120,history_forward@1.033
+c02-u06-t3.mp4,dev,extra,False,history_forward,33,50,3.967,294b6000f04e23c04ca9ce6fe012de868efb6dc4ea31e4d2b3fea26f1457572d,120,56,pass,history_forward@1.233,pass,120,history_forward@1.233,120,56,pass,history_forward@1.233,pass,120,history_forward@1.233
+c02-u07-t1.mp4,dev,extra,False,history_forward,38,56,3.967,d5028af73341cb0f66d01a9ca8d28a270edd6472724e1bca4aa2f1447d483bd2,120,66,pass,history_forward@1.533,pass,120,history_forward@1.533,120,66,pass,history_forward@1.533,pass,120,history_forward@1.533
+c02-u07-t2.mp4,dev,extra,False,history_forward,37,58,3.967,c682b7daa39323e402d7c540a205c39abf5f3dab95601d9fd2bdbd667bf1aa44,120,72,pass,history_forward@1.433,pass,120,history_forward@1.433,120,72,pass,history_forward@1.433,pass,120,history_forward@1.433
+c02-u07-t3.mp4,dev,first,False,history_forward,24,43,3.967,7bc934179479398c1a7a1a7f581e01fe6136d87af80e6e9cff7ec78b9d5ffcd1,120,60,pass,history_forward@1.000,pass,120,history_forward@1.000,120,60,pass,history_forward@1.000,pass,120,history_forward@1.000
+c02-u08-t1.mp4,dev,first,False,history_forward,30,45,3.967,6f8ac9335ddf7eb61c3bee9dcabc59b55f61072b7a1c104a58b557a090c389c4,120,74,pass,history_forward@1.167,pass,120,history_forward@1.167,120,74,pass,history_forward@1.167,pass,120,history_forward@1.167
+c02-u08-t2.mp4,dev,extra,False,history_forward,26,40,3.967,fb39516986edcbe90feab88ae6a64d340a3670c69118ead616ec58460992eeca,120,89,pass,history_forward@1.067,pass,120,history_forward@1.067,120,89,pass,history_forward@1.067,pass,120,history_forward@1.067
+c02-u08-t3.mp4,dev,extra,False,history_forward,27,43,3.967,09e81a7655ee8dde9ab263e556e307ab2e673b5a7ef53f42c75448cae87a9a9b,120,86,pass,history_forward@1.100,pass,120,history_forward@1.100,120,86,pass,history_forward@1.100,pass,120,history_forward@1.100
+c02-u09-t1.mp4,dev,extra,False,history_forward,14,33,3.967,3baee82471ecf7967a6eedbcd0bba793191d665054a17c23ecc093e85f36fe07,120,68,pass,history_forward@0.700,pass,120,history_forward@0.700,120,68,pass,history_forward@0.700,pass,120,history_forward@0.700
+c02-u09-t2.mp4,dev,first,False,history_forward,48,66,3.967,3e1603a644e88e27039a9884d504b30337e2d2784280c923e16df77eb28192cd,120,70,pass,history_forward@1.833,pass,120,history_forward@1.833,120,70,pass,history_forward@1.833,pass,120,history_forward@1.833
+c02-u09-t3.mp4,dev,extra,False,history_forward,24,42,3.967,71e901249eaf3127af6bcb094bb60ffbb40aa72410916cbf543eb9a885cc1fa2,120,52,pass,history_forward@1.000,pass,120,history_forward@1.000,120,52,pass,history_forward@1.000,pass,120,history_forward@1.000
+c02-u10-t1.mp4,holdout,extra,False,history_forward,32,49,3.967,c033b1a251920676bccf3dabdaf6af76f3aab59d1e68d1c29e2420d92cd182b5,120,99,pass,history_forward@1.233,pass,120,history_forward@1.233,120,99,pass,history_forward@1.233,pass,120,history_forward@1.233
+c02-u10-t2.mp4,holdout,extra,False,history_forward,26,49,3.967,143522279e03e4562b65cc515f617e7bd38670441b74285143725e175f20fd3f,120,62,pass,history_forward@1.067,pass,120,history_forward@1.067,120,62,pass,history_forward@1.067,pass,120,history_forward@1.067
+c02-u10-t3.mp4,holdout,first,False,history_forward,24,43,3.967,e4c0d44a18d337fc5ac6d3f4e2c600bb49b095f98d9a5c2cc2ad7d5bb3f8fbc8,120,75,pass,history_forward@1.000,pass,120,history_forward@1.000,120,75,pass,history_forward@1.000,pass,120,history_forward@1.000
+c02-u11-t1.mp4,holdout,first,False,history_forward,12,30,3.967,85627fc1571d1edf7790967e37b5bb97cb4d67df39af593a805bb78a8135c9c0,120,120,pass,history_forward@0.600,pass,120,history_forward@0.600,120,120,pass,history_forward@0.600,pass,120,history_forward@0.600
+c02-u11-t2.mp4,holdout,extra,False,history_forward,10,28,3.967,783fb4616f6fc813fc554685bb89da25eb57175fc698238bcf85b6129497d095,120,47,pass,history_forward@0.467,pass,120,history_forward@0.467,120,47,pass,history_forward@0.467,pass,120,history_forward@0.467
+c02-u11-t3.mp4,holdout,extra,False,history_forward,13,32,3.967,715d261185be577a0e59865e9c159825f55fd2c1d0933f2df5e421e0221043e3,120,66,pass,history_forward@0.600,pass,120,history_forward@0.600,120,66,pass,history_forward@0.600,pass,120,history_forward@0.600
+c02-u12-t1.mp4,holdout,extra,False,history_forward,29,46,3.967,607755d38e11a204f9d91925e8040b1648f244c6a208ceceedd5e6d1d28343cb,120,58,pass,history_forward@1.100,pass,120,history_forward@1.100,120,58,pass,history_forward@1.100,pass,120,history_forward@1.100
+c02-u12-t2.mp4,holdout,first,False,history_forward,26,41,3.967,9c2dc224546269ae5b24a5e1e8def337d022e6660c339f5d2d45f9af2ed64567,120,57,pass,history_forward@1.033,pass,120,history_forward@1.033,120,57,pass,history_forward@1.033,pass,120,history_forward@1.033
+c02-u12-t3.mp4,holdout,extra,False,history_forward,28,44,3.967,5871055da87dde71bd4d2203aa5f09395469368bf484c75c0f2dadb1ae0f8f0e,120,59,pass,history_forward@1.133,pass,120,history_forward@1.133,120,59,pass,history_forward@1.133,pass,120,history_forward@1.133
+c02-u13-t1.mp4,holdout,extra,False,history_forward,21,39,3.967,b7d7d4fc89211d3f0ad7f3e7bd6f994c13917c86ec1d2b5bad23da7cbf1b63ca,120,58,wrong,history_back@1.467,wrong,120,history_back@1.467,120,58,wrong,history_back@1.467,wrong,120,history_back@1.467
+c02-u13-t2.mp4,holdout,extra,False,history_forward,28,45,3.967,33851067f742e3dbb5f950fbbbbffe500c3acd82034a0fce3ce3f86d17b195ec,120,51,pass,history_forward@1.167,pass,120,history_forward@1.167,120,51,pass,history_forward@1.167,pass,120,history_forward@1.167
+c02-u13-t3.mp4,holdout,first,False,history_forward,21,39,3.967,a86b83aa3d84439014549d8dd535c149723a94f9b089faf70cba46d903181799,120,40,pass,history_forward@0.933,pass,120,history_forward@0.933,120,40,pass,history_forward@0.933,pass,120,history_forward@0.933
+c02-u14-t1.mp4,holdout,first,False,history_forward,40,67,3.967,aab46d82cdf0d803903569c81df22e3691f2ecd1297b46508c983e282dd8bb0d,120,98,pass,history_forward@1.667,pass,120,history_forward@1.667,120,98,pass,history_forward@1.667,pass,120,history_forward@1.667
+c02-u14-t2.mp4,holdout,extra,False,history_forward,35,65,3.967,4ce092bd600ced7247781dc251211e2ef0c39abcc903fab68add1f622acd2c31,120,96,pass,history_forward@1.500,pass,120,history_forward@1.500,120,96,pass,history_forward@1.500,pass,120,history_forward@1.500
+c02-u14-t3.mp4,holdout,extra,False,history_forward,39,60,3.967,59ecd73b3a192ef032610f1d8399c353b542df477a9cdcd668a0b209be1b2332,120,97,pass,history_forward@1.500,pass,120,history_forward@1.500,120,97,pass,history_forward@1.500,pass,120,history_forward@1.500
+c02-u15-t1.mp4,holdout,extra,False,history_forward,41,59,3.967,d3ca43ab87d33358077cf939b66706a501d02caa250f35cd1944b95fd6d6a25b,120,103,pass,history_forward@1.567,pass,120,history_forward@1.567,120,103,pass,history_forward@1.567,pass,120,history_forward@1.567
+c02-u15-t2.mp4,holdout,first,False,history_forward,27,43,3.967,8797a05cd81a6a1f0d8ece45ed209fcca8b9c0c4ce766e702a5a0ccbb7d57657,120,38,miss,,miss,120,,120,38,miss,,miss,120,
+c02-u15-t3.mp4,holdout,extra,False,history_forward,31,52,3.967,b6e87de108630256201684c059fd4b76cf3b76ad18c955f4b6be50ac877e38f3,120,63,pass,history_forward@1.267,pass,120,history_forward@1.267,120,63,pass,history_forward@1.267,pass,120,history_forward@1.267
+c02-u16-t1.mp4,holdout,extra,False,history_forward,54,100,3.967,a2da0f774e49487aef4557be6312e39d90b535d57fd3fe498d2b62fd7748a39b,120,103,pass,history_forward@2.167,pass,120,history_forward@2.167,120,103,pass,history_forward@2.167,pass,120,history_forward@2.167
+c02-u16-t2.mp4,holdout,extra,False,history_forward,37,63,3.967,64d39d2218f41be0ace902115d808b95417c904959efd0db215683606e4a953e,120,101,pass,history_forward@1.467,pass,120,history_forward@1.467,120,101,pass,history_forward@1.467,pass,120,history_forward@1.467
+c02-u16-t3.mp4,holdout,first,False,history_forward,37,67,3.967,665713c320de2a4f54b0450ee53a9bd56ff758902a1fecd94cc7f674edf9c61c,120,102,pass,history_forward@1.533,pass,120,history_forward@1.533,120,102,pass,history_forward@1.533,pass,120,history_forward@1.533
+c02-u17-t1.mp4,holdout,first,False,history_forward,33,57,3.967,de4391cd42c5ec5d878abbed5f2ab262bc7cd1f0fe34079555f7e67bc79c7dd9,120,76,pass,history_forward@1.367,pass,120,history_forward@1.367,120,76,pass,history_forward@1.367,pass,120,history_forward@1.367
+c02-u17-t2.mp4,holdout,extra,False,history_forward,30,55,3.967,bdcf6d9fb38e760eabfa5becf560c74cf2b43460d8cad4f79eb5f555c1e4c150,120,78,pass,history_forward@1.333,pass,120,history_forward@1.333,120,78,pass,history_forward@1.333,pass,120,history_forward@1.333
+c02-u17-t3.mp4,holdout,extra,False,history_forward,34,57,3.967,44e54fcd1961582a1ee0e6108f00ca5b568c8bfbf7fdf5e3b44d058580a39cca,120,66,pass,history_forward@1.433,pass,120,history_forward@1.433,120,66,pass,history_forward@1.433,pass,120,history_forward@1.433
+c02-u18-t1.mp4,holdout,extra,False,history_forward,33,54,3.967,5457cbe42ebf4d924426841c8aa1ed7808d2b64c5409e9d3be1df740827658e8,120,100,pass,history_forward@1.400,pass,120,history_forward@1.400,120,100,pass,history_forward@1.400,pass,120,history_forward@1.400
+c02-u18-t2.mp4,holdout,first,False,history_forward,35,54,3.967,de5894828587ce39007cf0b57e258aaf1b3f6b6b9b6e5d31e93742cfc31ffc22,120,107,pass,history_forward@1.433,pass,120,history_forward@1.433,120,107,pass,history_forward@1.433,pass,120,history_forward@1.433
+c02-u18-t3.mp4,holdout,extra,False,history_forward,37,60,3.967,7d7df1a9f7e5a38015aaf50df82d033d9acf0702e146918c9b750d8018651ea5,120,98,pass,history_forward@1.567,pass,120,history_forward@1.567,120,98,pass,history_forward@1.567,pass,120,history_forward@1.567
+c02-u19-t1.mp4,holdout,extra,False,history_forward,34,56,3.967,0c5cb4e097c6123cf715d8370f2b61d11dac01e99cdc6bc3460fa991526943b0,120,102,pass,history_forward@1.333,pass,120,history_forward@1.333,120,102,pass,history_forward@1.333,pass,120,history_forward@1.333
+c02-u19-t2.mp4,holdout,extra,False,history_forward,35,52,3.967,0c1d778bcda65d45920abe9afbb50dff7b17036aa79d3e727fed322cd115ad2e,120,103,pass,history_forward@1.400,pass,120,history_forward@1.400,120,103,pass,history_forward@1.400,pass,120,history_forward@1.400
+c02-u19-t3.mp4,holdout,first,False,history_forward,38,54,3.967,5584ad0a9613684234ccec0d826e51fd65bbe2df050ecdfe107c4f28d4c2f451,120,102,pass,history_forward@1.467,pass,120,history_forward@1.467,120,102,pass,history_forward@1.467,pass,120,history_forward@1.467
+c02-u20-t1.mp4,holdout,first,False,history_forward,38,57,3.967,5d65cf364ce19d8f98edc2d6714499d69d3bd66e53996c7d063ad800b553c3e5,120,66,pass,history_forward@1.433,pass,120,history_forward@1.433,120,66,pass,history_forward@1.433,pass,120,history_forward@1.433
+c02-u20-t2.mp4,holdout,extra,False,history_forward,37,59,3.967,4235ca33597734ce943fba723c09559894a3710ab2cf7317182a0982a754b40f,120,64,pass,history_forward@1.500,pass,120,history_forward@1.533,120,64,pass,history_forward@1.500,pass,120,history_forward@1.533
+c02-u20-t3.mp4,holdout,extra,False,history_forward,42,60,3.967,14b188dc7d4a7cd6e7e2e21ce86acb57d6a83210b5127af725f0383036f41240,120,62,pass,history_forward@1.600,pass,120,history_forward@1.600,120,62,pass,history_forward@1.600,pass,120,history_forward@1.600
+c02-u21-t1.mp4,holdout,extra,False,history_forward,19,40,3.967,bf7e665cb76117d78a3e7e93ddcdf931a1dd9ba97801aa6477c43e1fa7dd3b72,120,74,pass,history_forward@0.867,pass,120,history_forward@0.867,120,74,pass,history_forward@0.867,pass,120,history_forward@0.867
+c02-u21-t2.mp4,holdout,first,False,history_forward,13,36,3.967,6d3da06909360e7cf975ac68baa7710512241b0b13f7357786c7129d6f07b9f3,120,79,pass,history_forward@0.600,pass,120,history_forward@0.600,120,79,pass,history_forward@0.600,pass,120,history_forward@0.600
+c02-u21-t3.mp4,holdout,extra,False,history_forward,14,49,3.967,78c6ec56ca187c667d27b5b4bb8ff69aa23cc66d514045daffc9ac97b73d7662,120,86,pass,history_forward@0.767,pass,120,history_forward@0.767,120,86,pass,history_forward@0.767,pass,120,history_forward@0.767
+c05-u01-t1.mp4,dev,extra,False,prev_tab,35,58,3.967,3dc8f726530828bf2456121eda3aa611c197c2a5e53b8b80ac2a457996e1c0e4,120,61,pass,prev_tab@1.733,pass,120,prev_tab@1.733,120,61,pass,prev_tab@1.733,pass,120,prev_tab@1.733
+c05-u01-t2.mp4,dev,extra,False,prev_tab,32,50,3.967,6f59fb3c89d8674d0414ca172093857b6f9746487eb1ec2e821e8f69a4a46009,120,36,pass,prev_tab@1.567,pass,120,prev_tab@1.567,120,36,pass,prev_tab@1.567,pass,120,prev_tab@1.567
+c05-u01-t3.mp4,dev,first,False,prev_tab,33,57,3.967,4b652e4eab84eb018cad99e1e35966803fb37071caac674c6845de1d8aee80b3,120,66,pass,prev_tab@1.733,pass,120,prev_tab@1.733,120,66,pass,prev_tab@1.733,pass,120,prev_tab@1.733
+c05-u02-t1.mp4,dev,first,False,prev_tab,20,43,3.967,530c0541b3a08a324e55198fa6442c7d80ad7224ceb69b9bdb371c68b5bb5998,120,32,miss,,miss,120,,120,32,miss,,miss,120,
+c05-u02-t2.mp4,dev,extra,False,prev_tab,28,46,3.967,01c4f75edf85efd369ea50253eb16ff12218cb699415d514990487b1a41cd394,120,41,pass,prev_tab@1.433,pass,120,prev_tab@1.433,120,41,pass,prev_tab@1.433,pass,120,prev_tab@1.433
+c05-u02-t3.mp4,dev,extra,False,prev_tab,15,39,3.967,8b1c4ed3447369cffc39f78b7b2bda20012a33f0ad83073ed475d61f0b37851c,120,43,pass,prev_tab@1.100,pass,120,prev_tab@1.100,120,43,pass,prev_tab@1.100,pass,120,prev_tab@1.100
+c05-u03-t1.mp4,dev,extra,False,prev_tab,19,49,3.967,2c4784e1e3a81e0ef73fb19f2b2de9575eae02272dafeacef6a4bcd206aea162,120,110,pass,prev_tab@1.200,pass,120,prev_tab@1.200,120,110,pass,prev_tab@1.200,pass,120,prev_tab@1.200
+c05-u03-t2.mp4,dev,first,False,prev_tab,29,48,3.967,e13fe7e66de722fae350341c521fd7ca1ed579851e19a5316016de65637470f6,120,57,pass,prev_tab@1.233,pass,120,prev_tab@1.233,120,57,pass,prev_tab@1.233,pass,120,prev_tab@1.233
+c05-u03-t3.mp4,dev,extra,False,prev_tab,32,51,3.967,fafe09527c1ee74fab9e97c81ec5e21a0ad654fcda16b15c9d809a1d4a2d1aaa,120,52,pass,prev_tab@1.433,pass,120,prev_tab@1.433,120,52,pass,prev_tab@1.433,pass,120,prev_tab@1.433
+c05-u04-t1.mp4,dev,extra,False,prev_tab,27,46,3.967,cdf3c428e09e43f92ca075a9c33326f62f184cb3bb3852ba4dd42a744cee9950,120,70,pass,prev_tab@1.400,pass,120,prev_tab@1.400,120,70,pass,prev_tab@1.400,pass,120,prev_tab@1.400
+c05-u04-t2.mp4,dev,extra,False,prev_tab,36,47,3.967,31a5b4ff13a4874a9789c005cc6c21162d928680dc5ad5b76d4c65d9ca22e841,120,58,pass,prev_tab@1.367,pass,120,prev_tab@1.367,120,58,pass,prev_tab@1.367,pass,120,prev_tab@1.367
+c05-u04-t3.mp4,dev,first,False,prev_tab,26,43,3.967,73129610f4d7ab74d6f2f67375565a9c894d6acd592abe328cffa267d76cabfe,120,45,pass,prev_tab@1.167,pass,120,prev_tab@1.167,120,45,pass,prev_tab@1.167,pass,120,prev_tab@1.167
+c05-u05-t1.mp4,dev,first,False,prev_tab,31,61,3.967,135f532ac7433ae7db9c5cb29a8783179281a47a356e679feccb38fc430988d2,120,50,pass,prev_tab@1.667,pass,120,prev_tab@1.667,120,50,pass,prev_tab@1.667,pass,120,prev_tab@1.667
+c05-u05-t2.mp4,dev,extra,False,prev_tab,31,51,3.967,2e90718d308cea47951ffe1ee132899cff9056006afe83225cee4c8fe9397b41,120,53,pass,prev_tab@1.533,pass,120,prev_tab@1.533,120,53,pass,prev_tab@1.533,pass,120,prev_tab@1.533
+c05-u05-t3.mp4,dev,extra,False,prev_tab,30,51,3.967,246aad48fa1f8fa765ad1806e6f3f8147c6cb84574706bd0e24617c1e8902091,120,58,pass,prev_tab@1.633,pass,120,prev_tab@1.633,120,58,pass,prev_tab@1.633,pass,120,prev_tab@1.633
+c05-u06-t1.mp4,dev,extra,False,prev_tab,30,78,3.967,fb5c48315904494b6e3966ffe56be84b299565a554ef9269a2455bdd381b189e,120,90,pass,prev_tab@2.133,pass,120,prev_tab@2.133,120,90,pass,prev_tab@2.133,pass,120,prev_tab@2.133
+c05-u06-t2.mp4,dev,first,False,prev_tab,21,42,3.967,4a80b275a74a0cbaab3fdfd6cb4f808a5dd0ba1091993d55ee994a1fb02d6952,120,63,pass,prev_tab@1.300,pass,120,prev_tab@1.300,120,63,pass,prev_tab@1.300,pass,120,prev_tab@1.300
+c05-u06-t3.mp4,dev,extra,False,prev_tab,26,51,3.967,3e53a808eec5f14798ff3b5892d391d568b7c12fb437f3318c2f9d43ee043685,120,41,pass,prev_tab@1.500,pass,120,prev_tab@1.500,120,41,pass,prev_tab@1.500,pass,120,prev_tab@1.500
+c05-u07-t1.mp4,dev,extra,False,prev_tab,30,55,3.967,37643793bcb7ab2fd4730a3a6968089a83abe314dbd50da7cab74fce7c219835,120,59,pass,prev_tab@1.733,pass,120,prev_tab@1.733,120,59,pass,prev_tab@1.733,pass,120,prev_tab@1.733
+c05-u07-t2.mp4,dev,extra,False,prev_tab,35,69,3.967,8c95aff99f1d129eddb5869e6a8469d64251374641e0df1ec4c1281c9828a5cd,120,72,pass,prev_tab@2.000,pass,120,prev_tab@2.000,120,72,pass,prev_tab@2.000,pass,120,prev_tab@2.000
+c05-u07-t3.mp4,dev,first,False,prev_tab,18,39,3.967,5911219b97c59ac8babdd7a0426068e2e652dcfcf7a7cad47b4fdb41318c4a09,120,60,pass,prev_tab@1.067,pass,120,prev_tab@1.067,120,60,pass,prev_tab@1.067,pass,120,prev_tab@1.067
+c05-u08-t1.mp4,dev,first,False,prev_tab,29,57,3.967,66b903885d77b0ae54c082f3f761c266d67b21889569f70213011eba6bf9f4bc,120,77,pass,prev_tab@1.600,pass,120,prev_tab@1.600,120,77,pass,prev_tab@1.600,pass,120,prev_tab@1.600
+c05-u08-t2.mp4,dev,extra,False,prev_tab,23,46,3.967,8be1633e3c9c1b2b11d74797395a30cc8c71561d0fb039c642b10d0a01f5a435,120,55,pass,prev_tab@1.367,pass,120,prev_tab@1.367,120,55,pass,prev_tab@1.367,pass,120,prev_tab@1.367
+c05-u08-t3.mp4,dev,extra,False,prev_tab,17,33,3.967,ae7b44e6d323102390c647a449bca1f702aaa7ab7be0bf08f56192b3f8915acc,120,33,pass,prev_tab@1.067,pass,120,prev_tab@1.067,120,33,pass,prev_tab@1.067,pass,120,prev_tab@1.067
+c05-u09-t1.mp4,dev,extra,False,prev_tab,23,44,3.967,94b710a10b8987b0ddf6d3747a506169253146216ede2fc1b75aea13d0e01657,120,39,miss,,miss,120,,120,39,miss,,miss,120,
+c05-u09-t2.mp4,dev,first,False,prev_tab,24,38,3.967,bb3299b9ac29262ca29e52d8832f07186bfd5c08757e97de48a2ffa6004ddc09,120,29,pass,prev_tab@1.233,pass,120,prev_tab@1.233,120,29,pass,prev_tab@1.233,pass,120,prev_tab@1.233
+c05-u09-t3.mp4,dev,extra,False,prev_tab,27,43,3.967,0f800e691a4033ef91b91da1938dd04e6e32ba87fadc4619ac8010bd65473bc2,120,39,pass,prev_tab@1.300,pass,120,prev_tab@1.300,120,39,pass,prev_tab@1.300,pass,120,prev_tab@1.300
+c05-u10-t1.mp4,holdout,extra,False,prev_tab,25,37,3.967,e2d1220c7113c313dd4c4594a1dfb1897ccd2367cc579595d4df0a0c14cc39d2,120,35,pass,prev_tab@1.100,pass,120,prev_tab@1.100,120,35,pass,prev_tab@1.100,pass,120,prev_tab@1.100
+c05-u10-t2.mp4,holdout,extra,False,prev_tab,21,35,3.967,1c08618c0a9bbf17e60d2d345ea3fd0bc2c7dc5a9fda0705b04544ae73440693,120,47,pass,prev_tab@1.033,pass,120,prev_tab@1.033,120,47,pass,prev_tab@1.033,pass,120,prev_tab@1.033
+c05-u10-t3.mp4,holdout,first,False,prev_tab,27,52,3.967,89634d4a9f38460adc7fcfa81eb82e04cf4515f8e2a2c58d20416cf3f85e1acf,120,42,wrong,next_tab@1.067,wrong,120,next_tab@1.067,120,42,wrong,next_tab@1.067,wrong,120,next_tab@1.067
+c05-u11-t1.mp4,holdout,first,False,prev_tab,6,24,3.967,8e6fb7830f7d367a166ec00a593dd1e986c68622cec48c9e5bdbef212313811d,120,46,pass,prev_tab@0.667,pass,120,prev_tab@0.667,120,46,pass,prev_tab@0.667,pass,120,prev_tab@0.667
+c05-u11-t2.mp4,holdout,extra,False,prev_tab,8,24,3.967,8747f8b3bf61effa4f7b3f5d5bec849c2c337eaba59a3c9df959fdb5701256ec,120,21,miss,,miss,120,,120,21,miss,,miss,120,
+c05-u11-t3.mp4,holdout,extra,False,prev_tab,26,35,3.967,f70934b0658e2335e207a09363def2391dd4ab4e7194eca1f80dd8f3bd4bbd9d,120,32,miss,,miss,120,,120,32,miss,,miss,120,
+c05-u12-t1.mp4,holdout,extra,False,prev_tab,22,42,3.967,e9cffd50a343c708d896d79642b718313d1dffbaaebcb16e2cb566554560c82b,120,48,pass,prev_tab@1.133,pass,120,prev_tab@1.133,120,48,pass,prev_tab@1.133,pass,120,prev_tab@1.133
+c05-u12-t2.mp4,holdout,first,False,prev_tab,23,43,3.967,78c317aec256f5796fe32827ff22499f2bcbb8d534ff49c926dd582c43929c63,120,51,pass,prev_tab@1.267,pass,120,prev_tab@1.267,120,51,pass,prev_tab@1.267,pass,120,prev_tab@1.267
+c05-u12-t3.mp4,holdout,extra,False,prev_tab,23,37,3.967,dbfae0761c12e011f002cd9884b3e7e319049bb65c6e86eccc90338a8814ae55,120,38,pass,prev_tab@1.100,pass,120,prev_tab@1.100,120,38,pass,prev_tab@1.100,pass,120,prev_tab@1.100
+c05-u13-t1.mp4,holdout,extra,False,prev_tab,20,36,3.967,083fea33c5b31a56e9e4a3db2790335eddc26a2e18ef7bce99a5d6db3666bb4a,120,35,pass,prev_tab@1.033,pass,120,prev_tab@1.033,120,35,pass,prev_tab@1.033,pass,120,prev_tab@1.033
+c05-u13-t2.mp4,holdout,extra,False,prev_tab,30,43,3.967,58a2bc92a455c9f95b5255ae1f59c3d482b0eac92f3ed015440c4d9dc3e69b27,120,41,pass,prev_tab@1.267,pass,120,prev_tab@1.267,120,41,pass,prev_tab@1.267,pass,120,prev_tab@1.267
+c05-u13-t3.mp4,holdout,first,False,prev_tab,25,40,3.967,cb64e70011c492955687cecc1f5912f6ce065984f5283d534718661c81a5f536,120,41,pass,prev_tab@1.200,pass,120,prev_tab@1.200,120,41,pass,prev_tab@1.200,pass,120,prev_tab@1.200
+c05-u14-t1.mp4,holdout,first,False,prev_tab,35,60,3.967,028b7a42ba98dab2e301668cabfce5383b058cc4dff7d8574283af4c58016be2,120,97,pass,prev_tab@1.833,pass,120,prev_tab@1.833,120,97,pass,prev_tab@1.833,pass,120,prev_tab@1.833
+c05-u14-t2.mp4,holdout,extra,False,prev_tab,28,52,3.967,aba8a455cf80b171559daeba769a768884fcbbc4f6245e4e46f927ebb59d2943,120,102,pass,prev_tab@1.600,pass,120,prev_tab@1.600,120,102,pass,prev_tab@1.600,pass,120,prev_tab@1.600
+c05-u14-t3.mp4,holdout,extra,False,prev_tab,31,56,3.967,6680acb7a44ff6a453b5d6eaae2606a08339debf39bfd0de4fdaa7ab3fcc27c8,120,105,pass,prev_tab@1.667,pass,120,prev_tab@1.667,120,105,pass,prev_tab@1.667,pass,120,prev_tab@1.667
+c05-u15-t1.mp4,holdout,extra,False,prev_tab,49,59,3.967,2bfd6f5ef452cf1951aade2f2d066659c6372db4cbd4e2537982207c37dd4a57,120,74,pass,prev_tab@1.900,pass,120,prev_tab@1.900,120,74,pass,prev_tab@1.900,pass,120,prev_tab@1.900
+c05-u15-t2.mp4,holdout,first,False,prev_tab,34,60,3.967,f51236d4a37cdba0ce4b2992341fc240c9837088c4cce1ef5cdd23ef8637fecb,120,53,pass,prev_tab@1.867,pass,120,prev_tab@1.867,120,53,pass,prev_tab@1.867,pass,120,prev_tab@1.867
+c05-u15-t3.mp4,holdout,extra,False,prev_tab,38,58,3.967,6240ef098321472bccfbdc7e7c82138eab3f77eca6ca3685a776010a325f012c,120,47,pass,prev_tab@1.833,pass,120,prev_tab@1.833,120,47,pass,prev_tab@1.833,pass,120,prev_tab@1.833
+c05-u16-t1.mp4,holdout,extra,False,prev_tab,67,87,3.967,054ada8f98ca0ed3edf65ff7f19e748f541b4c8e91ff6961a462415eda0ef431,120,82,pass,prev_tab@2.767,pass,120,prev_tab@2.767,120,82,pass,prev_tab@2.767,pass,120,prev_tab@2.767
+c05-u16-t2.mp4,holdout,extra,False,prev_tab,38,71,3.967,8e4c6871ff2f9cbad8360af99fac12c4f1264f3e04a2e004d437de8f17bc2e0b,120,102,pass,prev_tab@2.167,pass,120,prev_tab@2.167,120,102,pass,prev_tab@2.167,pass,120,prev_tab@2.167
+c05-u16-t3.mp4,holdout,first,False,prev_tab,35,67,3.967,693740738a491d47e5db39a770f32a1aa1bca0594b2f455755c59aacd9341596,120,99,pass,prev_tab@2.067,pass,120,prev_tab@2.067,120,99,pass,prev_tab@2.067,pass,120,prev_tab@2.067
+c05-u17-t1.mp4,holdout,first,False,prev_tab,43,62,3.967,b92cd769fd2c79e3c4fd461e9e64c3ceb6586291ea3996a72df2d718dad88e40,120,82,multiple,prev_tab@1.867 next_tab@3.200,multiple,120,prev_tab@1.867 next_tab@3.200,120,82,multiple,prev_tab@1.867 next_tab@3.200,multiple,120,prev_tab@1.867 next_tab@3.200
+c05-u17-t2.mp4,holdout,extra,False,prev_tab,50,70,3.967,bd26a6ac49ddc034da9a50e3a26acf3b5b008119892f75e5c1ad0b5f78cb75d8,120,75,multiple,scroll_up@1.700 next_tab@2.533,multiple,120,scroll_up@1.700 next_tab@2.533,120,75,multiple,scroll_up@1.700 next_tab@2.533,multiple,120,scroll_up@1.700 next_tab@2.533
+c05-u17-t3.mp4,holdout,extra,False,prev_tab,47,64,3.967,9b9345a93dfc5edb36b09b7fea0f664d0f5c9e2792381e5f3694befc8ac8ceee,120,66,pass,prev_tab@2.100,pass,120,prev_tab@2.100,120,66,pass,prev_tab@2.100,pass,120,prev_tab@2.100
+c05-u18-t1.mp4,holdout,extra,False,prev_tab,50,70,3.967,46e537566031c9aca6cf77d312e984cf5a498daf8f35849b06b6d474fb555ea9,120,98,wrong,next_tab@1.867,wrong,120,next_tab@1.867,120,98,wrong,next_tab@1.867,wrong,120,next_tab@1.867
+c05-u18-t2.mp4,holdout,first,False,prev_tab,43,64,3.967,9a8c5c5abbca706821267dbef373266f92c34076f77555be48a0e5dd2c9e21f2,120,101,wrong,next_tab@1.667,wrong,120,next_tab@1.667,120,101,wrong,next_tab@1.667,wrong,120,next_tab@1.667
+c05-u18-t3.mp4,holdout,extra,False,prev_tab,23,44,3.967,9e5da3f05bc2327e15c32b72306f276b195e960af9d8a1e4c247707deccfce35,120,104,multiple,prev_tab@1.267 scroll_up@2.800,multiple,120,prev_tab@1.267 scroll_up@2.800,120,104,multiple,prev_tab@1.267 scroll_up@2.800,multiple,120,prev_tab@1.267 scroll_up@2.800
+c05-u19-t1.mp4,holdout,extra,False,prev_tab,44,75,3.967,89a7d6381a249bd635c3a6e7b3478d4f9b2d73714fad03ad2031f799a41b01f1,120,82,pass,prev_tab@2.033,pass,120,prev_tab@2.033,120,82,pass,prev_tab@2.033,pass,120,prev_tab@2.033
+c05-u19-t2.mp4,holdout,extra,False,prev_tab,63,94,3.967,ad8b5cd26bfa4711aeeb9554bbeb687796e6290c40e21f8159de16ecb4affba5,120,102,pass,prev_tab@2.833,pass,120,prev_tab@2.833,120,102,pass,prev_tab@2.833,pass,120,prev_tab@2.833
+c05-u19-t3.mp4,holdout,first,False,prev_tab,38,65,3.967,df969795330d3e6918657d45aec9da95e0b3800212bf105695050ec3d7d43d93,120,97,pass,prev_tab@1.867,pass,120,prev_tab@1.867,120,97,pass,prev_tab@1.867,pass,120,prev_tab@1.867
+c05-u20-t1.mp4,holdout,first,False,prev_tab,26,52,3.967,c8c47e6ceb763d6f01dc32a7b7456c2cde585fc9648b0bdb004aec1aa35cef59,120,43,wrong,next_tab@1.167,wrong,120,next_tab@1.167,120,43,wrong,next_tab@1.167,wrong,120,next_tab@1.167
+c05-u20-t2.mp4,holdout,extra,False,prev_tab,35,58,3.967,940ccd9ca8899359a3854d6d2d2532aba6c70c708612170e0781c5fcf28ec4d6,120,49,wrong,next_tab@1.333,wrong,120,next_tab@1.333,120,49,wrong,next_tab@1.333,wrong,120,next_tab@1.333
+c05-u20-t3.mp4,holdout,extra,False,prev_tab,38,66,3.967,650a9abb8ee6408755d0f628a8f617fdff4c246f1a5a2ff31d81c20ceddd1046,120,58,wrong,next_tab@1.700,wrong,120,next_tab@1.700,120,58,wrong,next_tab@1.700,wrong,120,next_tab@1.700
+c05-u21-t1.mp4,holdout,extra,False,prev_tab,10,32,3.967,273bc9fdd18c289eff414e8c594ef81986d55cbd7619c1152eb5b20c6ece4abf,120,84,pass,prev_tab@0.800,pass,120,prev_tab@0.800,120,84,pass,prev_tab@0.800,pass,120,prev_tab@0.800
+c05-u21-t2.mp4,holdout,first,False,prev_tab,1,30,3.967,65323c4fe0935cb5aac2789e7875e6e3fe01d64fc43c8fe5a54b8fbe7d615d50,120,55,pass,prev_tab@0.667,pass,120,prev_tab@0.667,120,55,pass,prev_tab@0.667,pass,120,prev_tab@0.667
+c05-u21-t3.mp4,holdout,extra,False,prev_tab,13,28,3.967,0ea9cb61c8357d41b91f68c7e06642d4c5570261ffbca764cbd75e894901b587,120,43,pass,prev_tab@0.633,pass,120,prev_tab@0.633,120,43,pass,prev_tab@0.633,pass,120,prev_tab@0.633
+c06-u01-t1.mp4,dev,extra,False,next_tab,27,52,3.967,a9e9014f55e01ac516d32af83309587625836b4c0d233154c13ed07fceb1c597,120,55,pass,next_tab@1.400,pass,120,next_tab@1.400,120,55,pass,next_tab@1.433,pass,120,next_tab@1.433
+c06-u01-t2.mp4,dev,extra,False,next_tab,34,52,3.967,160d1d08a27fe43ff52325df4a1183f12113c8595c37372b6625c0b22a817934,120,52,pass,next_tab@1.433,pass,120,next_tab@1.433,120,52,pass,next_tab@1.467,pass,120,next_tab@1.467
+c06-u01-t3.mp4,dev,first,False,next_tab,27,51,3.967,6632cf04ddb4754fb7751714530f612642329302abe82bf8b5df6413a3bcff98,120,110,pass,next_tab@1.233,pass,120,next_tab@1.233,120,110,pass,next_tab@1.233,pass,120,next_tab@1.233
+c06-u02-t1.mp4,dev,first,False,next_tab,11,39,3.967,7ee322102c100581baa3beae6b8b663e64a2f482a550d0e930dac3338cc07f1a,120,69,pass,next_tab@0.700,pass,120,next_tab@0.700,120,69,pass,next_tab@0.700,pass,120,next_tab@0.700
+c06-u02-t2.mp4,dev,extra,False,next_tab,21,44,3.967,914cb366ef38db09feaf4240e2c8836b487855485b8edc4edf41cb5c01af64fb,120,56,pass,next_tab@0.967,pass,120,next_tab@0.967,120,56,pass,next_tab@0.967,pass,120,next_tab@0.967
+c06-u02-t3.mp4,dev,extra,False,next_tab,21,42,3.967,067247990be76ad0ab0ae209307cf233634a565a506fe2a99388806098c5d085,120,54,pass,next_tab@1.000,pass,120,next_tab@1.000,120,54,pass,next_tab@1.000,pass,120,next_tab@1.000
+c06-u03-t1.mp4,dev,extra,False,next_tab,30,53,3.967,69c33a1402c215d1aab2efd574f1d68d5f53d1bbd37dec112518efb4b3425dcc,120,109,pass,next_tab@1.433,pass,120,next_tab@1.433,120,109,pass,next_tab@1.433,pass,120,next_tab@1.433
+c06-u03-t2.mp4,dev,first,False,next_tab,19,38,3.967,8d2553c7bfade1ef4f34cfdb3119394ffc6d3b99b6ac3e05f6c02bfb3574942e,120,68,pass,next_tab@1.000,pass,120,next_tab@1.000,120,68,pass,next_tab@1.000,pass,120,next_tab@1.000
+c06-u03-t3.mp4,dev,extra,False,next_tab,25,38,3.967,611dc862d7fefa9a625ae6cd69d30c2b282765c7d0c34cf5ee9b6068698eefc9,120,62,pass,next_tab@1.100,pass,120,next_tab@1.100,120,62,pass,next_tab@1.100,pass,120,next_tab@1.100
+c06-u04-t1.mp4,dev,extra,False,next_tab,19,34,3.967,bedba3bfa35e93957deecec6dd19c9d0e7a593fa2b542b9781837f5a919e75da,120,46,pass,next_tab@1.067,pass,120,next_tab@1.067,120,46,pass,next_tab@1.067,pass,120,next_tab@1.067
+c06-u04-t2.mp4,dev,extra,False,next_tab,13,30,3.967,8581c425f2bb5aecadc2ff67a8dd923c1b00c122fa5c032049b2095660abf414,120,49,pass,next_tab@0.800,pass,120,next_tab@0.800,120,49,pass,next_tab@0.800,pass,120,next_tab@0.800
+c06-u04-t3.mp4,dev,first,False,next_tab,15,32,3.967,656a7f8e641e8fd01f74cc8d348283ea08fd08053bf92b4d2cdd3b1764b1f635,120,69,pass,next_tab@0.967,pass,120,next_tab@0.967,120,69,pass,next_tab@0.967,pass,120,next_tab@0.967
+c06-u05-t1.mp4,dev,first,False,next_tab,40,62,3.967,cdc5691fe73b2d658437688b6c04e2ccffb2951e002fc2c539546e23814477b2,120,75,pass,next_tab@1.967,pass,120,next_tab@1.967,120,75,pass,next_tab@1.967,pass,120,next_tab@1.967
+c06-u05-t2.mp4,dev,extra,False,next_tab,29,49,3.967,febb414bf18d6983311a97c3f92d70f73d90f865e8c464e6df79d0574ca7493f,120,64,pass,next_tab@1.567,pass,120,next_tab@1.567,120,64,pass,next_tab@1.567,pass,120,next_tab@1.567
+c06-u05-t3.mp4,dev,extra,False,next_tab,22,42,3.967,17ff50299539d6888a47142c63f9e4a3fba88681a9bcff08774e88802bbf2be7,120,57,pass,next_tab@1.367,pass,120,next_tab@1.367,120,57,pass,next_tab@1.367,pass,120,next_tab@1.367
+c06-u06-t1.mp4,dev,extra,False,next_tab,27,46,3.967,a26f3a1d6981de702f1d7fffadcab96f6dc25b10121567e2daa20f74c87750b1,120,54,pass,next_tab@1.400,pass,120,next_tab@1.400,120,54,pass,next_tab@1.400,pass,120,next_tab@1.400
+c06-u06-t2.mp4,dev,first,False,next_tab,21,38,3.967,7f92e1e9735dd675f55d9bcb1f76fd26ba681367a805ec8dc1991971961c88ab,120,46,pass,next_tab@1.033,pass,120,next_tab@1.033,120,46,pass,next_tab@1.033,pass,120,next_tab@1.033
+c06-u06-t3.mp4,dev,extra,False,next_tab,30,46,3.967,1449eff99f1b6fea63f8656940cc6324f67725c88b4711e2cc3c5aaa502509c1,120,45,pass,next_tab@1.300,pass,120,next_tab@1.300,120,45,pass,next_tab@1.300,pass,120,next_tab@1.300
+c06-u07-t1.mp4,dev,extra,False,next_tab,33,68,3.967,8383759027d28827b6886f48ba6f68a0fa88a974bc269c7b925078ef82176fc2,120,80,pass,next_tab@2.100,pass,120,next_tab@2.100,120,80,pass,next_tab@2.100,pass,120,next_tab@2.100
+c06-u07-t2.mp4,dev,extra,False,next_tab,25,47,3.967,db9cd59bd34a304c859097da20bd341246bd6fd698f700aee51e4aa136e7369d,120,67,pass,next_tab@1.500,pass,120,next_tab@1.500,120,67,pass,next_tab@1.500,pass,120,next_tab@1.500
+c06-u07-t3.mp4,dev,first,False,next_tab,29,46,3.967,7734b27e393a9dbbdaaa1b6e8b0efa0ffcc5474cfa20cdd12b9c371b6e3871d2,120,51,pass,next_tab@1.433,pass,120,next_tab@1.433,120,51,pass,next_tab@1.433,pass,120,next_tab@1.433
+c06-u08-t1.mp4,dev,first,False,next_tab,22,38,3.967,b151dffb1104d832c2748da431acc726492509cc3d82a727bb7ac610165430c0,120,68,pass,next_tab@0.967,pass,120,next_tab@0.967,120,68,pass,next_tab@0.967,pass,120,next_tab@0.967
+c06-u08-t2.mp4,dev,extra,False,next_tab,26,38,3.967,c25ad1b9453a94b9786be1d1a6917c48cec4687f8839f0417592ba960919f3b2,120,86,pass,next_tab@1.067,pass,120,next_tab@1.067,120,86,pass,next_tab@1.067,pass,120,next_tab@1.067
+c06-u08-t3.mp4,dev,extra,False,next_tab,24,35,3.967,f1281b8b5c0aae8518f28271eb3cd7544d46ad9481400638b04713c09e7883d2,120,20,miss,,miss,120,,120,20,miss,,miss,120,
+c06-u09-t1.mp4,dev,extra,False,next_tab,19,40,3.967,266c52b38cee4fc854416dd7e9a3b3d24bd82b4208194ac8f01d3144defeb3b0,120,52,pass,next_tab@1.300,pass,120,next_tab@1.300,120,52,pass,next_tab@1.300,pass,120,next_tab@1.300
+c06-u09-t2.mp4,dev,first,False,next_tab,23,43,3.967,c95b0a7b0a5dbf51dc24e3ef1d8788a45dc79ee8f2014e588342417cfe1e2007,120,51,pass,next_tab@1.400,pass,120,next_tab@1.400,120,51,pass,next_tab@1.400,pass,120,next_tab@1.400
+c06-u09-t3.mp4,dev,extra,False,next_tab,31,47,3.967,e368fdf0564938d3de90531d9c230148cb819b97cc21a8f5003a817ad824c0cf,120,56,miss,,miss,120,,120,56,miss,,miss,120,
+c06-u10-t1.mp4,holdout,extra,False,next_tab,36,48,3.967,963224da47b7c169e7997cc7b32b480ef93d6a9e67664ddb9d9d93088a3e7591,120,51,pass,next_tab@1.500,pass,120,next_tab@1.500,120,51,pass,next_tab@1.500,pass,120,next_tab@1.500
+c06-u10-t2.mp4,holdout,extra,False,next_tab,18,34,3.967,40850cd98f2ab6dd233ad0d25fd98781bba9056cb6706e9d3c254c3ed7bd7532,120,50,pass,next_tab@0.933,pass,120,next_tab@0.933,120,50,pass,next_tab@0.933,pass,120,next_tab@0.933
+c06-u10-t3.mp4,holdout,first,False,next_tab,21,41,3.967,6f2623ec4973f5717da3be6f4e9fcda6e77f00c9246691d9093322df2b75dd71,120,45,pass,next_tab@1.133,pass,120,next_tab@1.133,120,45,pass,next_tab@1.133,pass,120,next_tab@1.133
+c06-u11-t1.mp4,holdout,first,False,next_tab,1,22,3.967,fdca12542132377c5757f6bbaa64d16f5908eca2533aaba73420d3285fa59141,120,34,pass,next_tab@0.433,pass,120,next_tab@0.433,120,34,pass,next_tab@0.433,pass,120,next_tab@0.433
+c06-u11-t2.mp4,holdout,extra,False,next_tab,17,33,3.967,0047320534eff43055e6eef2a6c361caf5e2da36086353d9a0cb127c1e98da04,120,43,pass,next_tab@0.867,pass,120,next_tab@0.867,120,43,pass,next_tab@0.867,pass,120,next_tab@0.867
+c06-u11-t3.mp4,holdout,extra,False,next_tab,4,22,3.967,b4d69d3262f2f18009d91919560a737d4c8b7f673d1bab694621325fb0bcb757,120,48,pass,next_tab@0.667,pass,120,next_tab@0.667,120,48,pass,next_tab@0.667,pass,120,next_tab@0.667
+c06-u12-t1.mp4,holdout,extra,False,next_tab,19,38,3.967,1ee814a60e1f92b04e3c26656c16e26e9105fc71222104ab3f04b80a57be104b,120,50,pass,next_tab@1.100,pass,120,next_tab@1.100,120,50,pass,next_tab@1.100,pass,120,next_tab@1.100
+c06-u12-t2.mp4,holdout,first,False,next_tab,19,34,3.967,cc4b52bd780571cf0a4353a4ab75ba7ec2d928010c8cebe976cb79a342499004,120,49,pass,next_tab@0.967,pass,120,next_tab@0.967,120,49,pass,next_tab@0.967,pass,120,next_tab@0.967
+c06-u12-t3.mp4,holdout,extra,False,next_tab,17,29,3.967,52b1122f22a77e04031d95e2d0ae47535f862da5647df106fe17a0d7a12c4efa,120,39,pass,next_tab@0.867,pass,120,next_tab@0.867,120,39,pass,next_tab@0.867,pass,120,next_tab@0.867
+c06-u13-t1.mp4,holdout,extra,False,next_tab,32,46,3.967,f4151698c6680bf04867b530eca2d71fd76c7eb6fd99e4f9a3d5506961327df1,120,48,pass,next_tab@1.300,pass,120,next_tab@1.300,120,48,pass,next_tab@1.300,pass,120,next_tab@1.300
+c06-u13-t2.mp4,holdout,extra,False,next_tab,34,50,3.967,3e6e8ce0fcb3bf54e7614e68c0d2f6bbf2d34b5238a4ce46bab0bf74e5d147ce,120,49,pass,next_tab@1.500,pass,120,next_tab@1.500,120,49,pass,next_tab@1.500,pass,120,next_tab@1.500
+c06-u13-t3.mp4,holdout,first,False,next_tab,18,35,3.967,699dd17c823250d71616bcdbe2da53ab403199d6554d593ad7a5c20d66025b39,120,40,pass,next_tab@1.000,pass,120,next_tab@1.000,120,40,pass,next_tab@1.000,pass,120,next_tab@1.000
+c06-u14-t1.mp4,holdout,first,False,next_tab,34,50,3.967,2d458dc570055d2ce906e6290510efc60cc8818970d337ce80a5174d103bc744,120,99,pass,next_tab@1.467,pass,120,next_tab@1.467,120,99,pass,next_tab@1.467,pass,120,next_tab@1.467
+c06-u14-t2.mp4,holdout,extra,False,next_tab,36,56,3.967,39c08dc01f6a93107b2cd939223fd961af455a022d2f3c133cb6e81e42ce2deb,120,97,wrong,prev_tab@1.333,wrong,120,prev_tab@1.333,120,97,wrong,prev_tab@1.333,wrong,120,prev_tab@1.333
+c06-u14-t3.mp4,holdout,extra,False,next_tab,28,49,3.967,4e5e0783bb253e5fa30f68719df84c0ba80ddab8aa4ee464dc9402ea5fe6b4c9,120,107,wrong,prev_tab@1.133,wrong,120,prev_tab@1.133,120,107,wrong,prev_tab@1.133,wrong,120,prev_tab@1.133
+c06-u15-t1.mp4,holdout,extra,False,next_tab,45,58,3.967,eb3cf534c83eb20f1dfd2cf7ff58c48f44fb6d67b36f9ffa0705db6763c382f8,120,66,pass,next_tab@1.833,pass,120,next_tab@1.833,120,66,pass,next_tab@1.833,pass,120,next_tab@1.833
+c06-u15-t2.mp4,holdout,first,False,next_tab,35,48,3.967,8fa0ec7df57ecbb85a5ce773267325e7157f72f18d6ee72319eb38838cae70b0,120,60,pass,next_tab@1.433,pass,120,next_tab@1.433,120,60,pass,next_tab@1.433,pass,120,next_tab@1.433
+c06-u15-t3.mp4,holdout,extra,False,next_tab,32,44,3.967,dfaa28d72104eddd5f375b08f0a4f97892cba084c7a7bde6483170cb041f074a,120,45,pass,next_tab@1.300,pass,120,next_tab@1.300,120,45,pass,next_tab@1.300,pass,120,next_tab@1.300
+c06-u16-t1.mp4,holdout,extra,False,next_tab,53,75,3.967,2197169a0af4ff6577c3fc31d40c6e1e6a4a380a0878a6d52d7ff4dbad2b3bbd,120,101,pass,next_tab@2.267,pass,120,next_tab@2.267,120,101,pass,next_tab@2.267,pass,120,next_tab@2.267
+c06-u16-t2.mp4,holdout,extra,False,next_tab,30,57,3.967,c691fc4499b2b65e205fd161c0019fca03b695724e54dea73dd7df5f3795c427,120,104,pass,next_tab@1.567,pass,120,next_tab@1.567,120,104,pass,next_tab@1.567,pass,120,next_tab@1.567
+c06-u16-t3.mp4,holdout,first,False,next_tab,31,59,3.967,a6202a21a8cb87506bf8f1e2c5606e6d798a5dd0679a17ed34732706d120e97f,120,100,pass,next_tab@1.633,pass,120,next_tab@1.633,120,100,pass,next_tab@1.633,pass,120,next_tab@1.633
+c06-u17-t1.mp4,holdout,first,False,next_tab,34,50,3.967,feaa04ba3936f167880974a024a274c5f6abfa322215088232550b9740b7dc28,120,59,wrong,prev_tab@2.033,wrong,120,prev_tab@2.033,120,59,wrong,prev_tab@2.033,wrong,120,prev_tab@2.033
+c06-u17-t2.mp4,holdout,extra,False,next_tab,36,58,3.967,77276a68282efb086d9a22bf6c1e091daf456c2106ef5e31f83b247e1e475606,120,78,pass,next_tab@1.667,pass,120,next_tab@1.667,120,78,pass,next_tab@1.667,pass,120,next_tab@1.667
+c06-u17-t3.mp4,holdout,extra,False,next_tab,37,52,3.967,60b1d5d7151bf6b3fc089bb400d0c689bf9fd6fd63837bd057edaca885131d7e,120,66,miss,,miss,120,,120,66,miss,,miss,120,
+c06-u18-t1.mp4,holdout,extra,False,next_tab,32,45,3.967,224327ee04f0ca810a7d191031d66df4eb3501c7bb5b0246496e1e89c2adcd27,120,106,multiple,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,multiple,120,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,120,106,multiple,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900,multiple,120,prev_tab@1.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400 scroll_up@3.567 scroll_up@3.733 scroll_up@3.900
+c06-u18-t2.mp4,holdout,first,False,next_tab,31,45,3.967,580db50c45988593de76cc6f6a12cffd72527a3d1ecb773796bc4f94c76be46f,120,105,pass,next_tab@1.300,pass,120,next_tab@1.300,120,105,pass,next_tab@1.300,pass,120,next_tab@1.300
+c06-u18-t3.mp4,holdout,extra,False,next_tab,30,47,3.967,3b982658de0a2998846dacbbeae2ef656467bf2c952a64d5989e9a369fc044cf,120,100,pass,next_tab@1.333,pass,120,next_tab@1.333,120,100,pass,next_tab@1.333,pass,120,next_tab@1.333
+c06-u19-t1.mp4,holdout,extra,False,next_tab,37,50,3.967,296b0115db5182e138797c850b5a7095c5799f285de40045750db07cf12f5942,120,104,pass,next_tab@1.433,pass,120,next_tab@1.433,120,104,pass,next_tab@1.433,pass,120,next_tab@1.433
+c06-u19-t2.mp4,holdout,extra,False,next_tab,31,41,3.967,9ca8e9ed7df36184fa8f60a082c19c15b47625bfefda3c749e58832b5ede31da,120,104,pass,next_tab@1.167,pass,120,next_tab@1.167,120,104,pass,next_tab@1.167,pass,120,next_tab@1.167
+c06-u19-t3.mp4,holdout,first,False,next_tab,29,42,3.967,35f5802d932521306b49c91d4dccfdeb5b0c862708d18294538d8e8ba92bdac0,120,103,pass,next_tab@1.200,pass,120,next_tab@1.200,120,103,pass,next_tab@1.200,pass,120,next_tab@1.200
+c06-u20-t1.mp4,holdout,first,False,next_tab,24,42,3.967,810e45083fa34154cb75beb240871d446ec3eb1008497d3b27d64091038c5896,120,36,pass,next_tab@1.167,pass,120,next_tab@1.167,120,36,pass,next_tab@1.167,pass,120,next_tab@1.167
+c06-u20-t2.mp4,holdout,extra,False,next_tab,16,35,3.967,43b773b2a29d966455bc6ebc61d9469b42029aaa4988a2e388f1160dbb94034e,120,50,pass,next_tab@1.067,pass,120,next_tab@1.067,120,50,pass,next_tab@1.067,pass,120,next_tab@1.067
+c06-u20-t3.mp4,holdout,extra,False,next_tab,34,47,3.967,0ce7532ebfe451803994c8a3170e1f3e10fc4fbf71848783eab4d93f6fe77fee,120,50,pass,next_tab@1.533,pass,120,next_tab@1.533,120,50,pass,next_tab@1.533,pass,120,next_tab@1.533
+c06-u21-t1.mp4,holdout,extra,False,next_tab,15,30,3.967,b1b83985860d3a16977010d1274988dfb0dd381e529ed9b8be24fe4e70ce5208,120,64,pass,next_tab@0.700,pass,120,next_tab@0.700,120,64,pass,next_tab@0.700,pass,120,next_tab@0.700
+c06-u21-t2.mp4,holdout,first,False,next_tab,35,56,3.967,e44cbd03fb3352df7374adb6ee48f52829674d6d8364fb4521799a44a99702bb,120,62,pass,next_tab@1.467,pass,120,next_tab@1.467,120,62,pass,next_tab@1.467,pass,120,next_tab@1.467
+c06-u21-t3.mp4,holdout,extra,False,next_tab,28,45,3.967,7d6e7a10ff34ce624cc3151460199b56d5978939772209cac491d8205fedfc63,120,70,pass,next_tab@1.267,pass,120,next_tab@1.267,120,70,pass,next_tab@1.267,pass,120,next_tab@1.267
+Typing_example.ogv,everyday,Everyday,False,,,,34.833,d082a8bbf3949491dd2b9aeb785b162bae6f882463621cf89f4f8218b9ccc1a4,1046,405,quiet,,quiet,1046,,1046,405,quiet,,quiet,1046,
+Speed_typing_with_dvorak.webm,everyday,Everyday,False,,,,76.878,bbc9fe9db38e455523893f29d0df74272c1ae70eccafcd60996fea3d906313f0,2307,770,quiet,,quiet,2307,,2302,761,quiet,,quiet,2307,
+Solving_Rubiks_Cube.webm,everyday,Everyday,False,,,,116.733,1387d441a51cf59f17f416854a7aacebd0978d2f529c3701b25ce753fc6256a4,3400,1781,quiet,,unwanted,3400,history_back@35.367,3400,1782,quiet,,unwanted,3400,history_back@35.367
+Clean_hands_short.webm,everyday,Everyday,False,,,,22.956,b6afe16e598ec730d92185308220298f48a0b0865f7bacb39f5d34eecd61bbf3,689,438,quiet,,quiet,689,,689,438,quiet,,quiet,689,
+pointing-2.mp4,everyday,Pointing,False,,,,3.8,d5ca3232fc7c43e4100bd604e05daaf6af92e3998ddcfc6fda8a6d3b0d72713c,58,2,quiet,,quiet,58,,58,2,quiet,,quiet,58,
+pointing-3.mp4,everyday,Pointing,False,,,,11.2,e3028875d974abcda78aa6dfaaf5c0178eddbcd00b398afe0497591031020d84,169,1,quiet,,quiet,169,,169,1,quiet,,quiet,169,
+pointing-5.mp4,everyday,Pointing,False,,,,8.0,926f4c1e4627ad70b00e4e77186fbdded249c5b9b190a7f5864721ad55d23ee5,121,36,quiet,,quiet,121,,121,36,quiet,,quiet,121,
+pointing-6.mp4,everyday,Pointing,False,,,,6.8,b484ee2a9b2b634cb8855453be4796fa92828a75b747e688abfc02d3d0d6550e,103,10,quiet,,quiet,103,,103,10,quiet,,quiet,103,
+pointing-7.mp4,everyday,Pointing,False,,,,4.8,908f59f4a80a964fe31efd8150b6141d4bd1f971c533add2526ae6d34fd2d008,73,43,quiet,,quiet,73,,73,43,quiet,,quiet,73,
+pointing-8.mp4,everyday,Pointing,False,,,,4.4,661131adf2125e29b5285ea0bccbdfd853f334a0a4d1082cc80790a28895e7c7,67,30,quiet,,quiet,67,,67,30,quiet,,quiet,67,
+pointing-9.mp4,everyday,Pointing,False,,,,10.4,6230fe5c8c4569862a3d1a07bab5906e9111294c51f08f1fb2925993cd94d2d6,157,67,quiet,,quiet,157,,157,67,quiet,,quiet,157,
+typing-103.mp4,everyday,Typing,False,,,,4.067,f3a23d2dd88eb4eafd4f5cd3be746a32516ecaf81b76d949943c5b23e78cf79b,123,1,quiet,,quiet,123,,123,1,quiet,,quiet,123,
+typing-179.mp4,everyday,Typing,False,,,,8.133,5258eeea0a5625cfcaa6ee2359e0de37d9afa2007592a81551207aa7f34f34aa,245,4,quiet,,quiet,245,,245,4,quiet,,quiet,245,
+typing-245.mp4,everyday,Typing,False,,,,9.333,98caed2ccbb3e121e900d1febcdce412992d2206df4a67b5b887a9d4cc3de4cf,281,11,quiet,,quiet,281,,281,11,quiet,,quiet,281,
+typing-323.mp4,everyday,Typing,False,,,,11.3,c3def4f1b59baf5ef2a69d1e806626e4834a4723eba406e2d5190d745ade95f6,340,0,quiet,,quiet,340,,340,0,quiet,,quiet,340,
+Fast_Typing_Example.webm,everyday,Typing,False,,,,27.827,0674a74fdf603ce6517f917ed2afde0dc088e53254c6ade24c92cc9888015297,834,834,quiet,,quiet,834,,834,834,quiet,,quiet,834,
+Hunt_and_peck_typing_Monkeytype_benchmark.webm,everyday,Typing,False,,,,18.952,140499a8c858187989f7b855474285611d30fee509d0cef83c9ea92b444866c4,1137,1136,quiet,,unwanted,1137,history_forward@1.969 history_forward@8.509,1129,1128,quiet,,unwanted,1118,history_forward@1.969 history_forward@8.509
+Touch_Typing_example._Monkeytype_160WPM_.webm,everyday,Typing,False,,,,126.272,c30391ba367fefc747196b990c6bdca012f1e56967c17991d0513d99ef28d465,1856,1569,quiet,,quiet,1856,,1856,1569,quiet,,quiet,1856,
+Olivetti_Lettera_22_-_typing_a_document_using_tab_stops.webm,everyday,Typing,False,,,,55.36,69ca7634118beb088926be1a3cc26052389e8196869b89a0c6b89515b245f224,1385,128,quiet,,quiet,1385,,1385,128,quiet,,quiet,1384,
+Snapping_fingers.ogv,everyday,Snapping,False,,,,2.067,ea32549ee2def8cc2689ce28a06ad9ffdbf7535a997d306e6294d56acea5dd15,63,63,quiet,,quiet,63,,63,63,quiet,,quiet,63,
+Alt_Finger_Snap.ogv,everyday,Snapping,False,,,,3.937,15f88cd52414a86de822135c2d55b822375a68f0b0a0f65069a1c9e08cdef901,119,103,quiet,,quiet,119,,119,103,quiet,,quiet,119,
+Finger_snap.ogv,everyday,Snapping,False,,,,2.033,3322c86e1eae677e027cb4c958fc605689438b86826bc02e284974439521716a,62,58,quiet,,quiet,62,,62,58,quiet,,quiet,62,
+Gesture_Flick.ogv,everyday,Touchscreen,False,,,,4.505,315313d82c60b27441b11d74593a6d41edafc3ccf6b865d00bb0c2ff66eab38c,136,5,quiet,,quiet,136,,136,5,quiet,,quiet,136,
+Gesture_Long_Press.ogv,everyday,Touchscreen,False,,,,4.671,ee8554fd40e4ebc898798ef05c46a1824492ee2a64b558f358595ba447d970d7,141,0,quiet,,quiet,141,,141,0,quiet,,quiet,141,
+Gesture_Scroll.ogv,everyday,Touchscreen,False,,,,4.004,88ff58e25fe8a27be46da1255e2f3424f66480d429aec7955955ef2ac4148d47,121,0,quiet,,quiet,121,,121,0,quiet,,quiet,121,
+Gesture_Tap.ogv,everyday,Touchscreen,False,,,,2.002,ce762c6b3cdc62b3d85781c92ee06f0016c6621e5ce768f5067f2f7ced4ac314,61,0,quiet,,quiet,61,,61,0,quiet,,quiet,61,
+Gesture_Two_Finger_Scroll.ogv,everyday,Touchscreen,False,,,,4.505,13e232be265e5e6ae6dc5bb07c0904a3010dd3e20387ccc38a48f7e83d0b565a,136,0,quiet,,quiet,136,,136,0,quiet,,quiet,136,
+Gesture_Unpinch.ogv,everyday,Touchscreen,False,,,,4.004,c4b0e5581fae23621300a44c54c574db923f3a5b5604f364165a2d08204e7dd7,121,7,quiet,,quiet,121,,121,7,quiet,,quiet,121,
+Dell_laptop_keyboard_mouse_02.webm,everyday,Keyboard,False,,,,5.587,5de8784dba13c947d5f0f2dad562d119b70ab96525f771fbf8a7b99861ff096c,169,0,quiet,,quiet,169,,169,0,quiet,,quiet,169,
+Dell_laptop_keyboard_mouse_001.webm,everyday,Keyboard,False,,,,5.486,1d6b54118a89214767f180c8127ec770c7e83e8514ea34a917d77701119c7fc1,165,0,quiet,,quiet,165,,165,0,quiet,,quiet,165,
+c1.gif,mixed,IPN Hand,False,,,,1.8,de11e88afaa7fa4910b8b9ce70a12aea6421654aafbb443798d7e74dd9465216,31,14,observed,,observed,31,,31,14,observed,,observed,31,
+c2.gif,mixed,IPN Hand,False,,,,1.8,be03c826bb1627644d4100b71a4577dd4f9624145e8ed3f1f5af02e006994d63,31,31,observed,prev_tab@1.200,observed,31,prev_tab@1.200,31,31,observed,prev_tab@1.200,observed,31,prev_tab@1.200
+c3.gif,mixed,IPN Hand,False,,,,0.9,bf3fd1a013adee661c5ebaf7cd135a73d3efcced049ce7d07bddc0cd1df2d1dc,16,15,observed,,observed,16,,16,15,observed,,observed,16,
+c4.gif,mixed,IPN Hand,False,,,,0.78,5ac631728c2f4001558f4a4d69877b1b5fc1417874bd09a70f97ab3ef55c7528,14,14,observed,,observed,14,,14,14,observed,,observed,14,
+c5.gif,mixed,IPN Hand,False,,,,1.74,f25f29168c30d01a125c574254d734beec371f9fd131d49263499beefaea8aa3,30,30,observed,,observed,30,,30,30,observed,,observed,30,
+c6.gif,mixed,IPN Hand,False,,,,1.8,06351ef5325384f7cf600c52c44a52ae66477d01b51aeaae519488c16c89c27c,31,29,observed,,observed,31,,31,29,observed,,observed,31,
+c7.gif,mixed,IPN Hand,False,,,,1.68,3029f9aacb1760b71a84002e3cf46a65dbfc0e58ae29f1d0cf582a414da1b902,29,25,observed,,observed,29,,29,25,observed,,observed,29,
+c8.gif,mixed,IPN Hand,False,,,,1.92,4ceacc4aa39bc84544926ed055408f54a894bdba841da87793040c24d873df6e,33,31,observed,,observed,33,,33,31,observed,,observed,33,
+c9.gif,mixed,IPN Hand,False,,,,1.8,0ceed23a84ca27e7dcb39b7b570ad33faf42079cf2df87aafc3c57d514f445fa,31,31,observed,,observed,31,,31,31,observed,,observed,31,
+c10.gif,mixed,IPN Hand,False,,,,1.14,8f312d5c5d5a6720711b7eda9ac0bebe2aaeb97a64d1d206a1bd57774e22feec,20,20,observed,,observed,20,,20,20,observed,,observed,20,
+c11.gif,mixed,IPN Hand,False,,,,1.44,3587ab7a28265b9d9fbb7bcbc32f78c13aacb27ada52391f597b43a238b69006,25,25,observed,,observed,25,,25,25,observed,,observed,25,
+c12.gif,mixed,IPN Hand,False,,,,0.9,52862144effab7fba2999d49fee438d8b77d655449f07ee71d7e644861410d12,16,16,observed,,observed,16,,16,16,observed,,observed,16,
+c13.gif,mixed,IPN Hand,False,,,,0.9,fc3a317ae2bb8249f7c8197852e5b9d2f6ae6e5967a73966af5cdaac0506c3b8,16,16,observed,,observed,16,,16,16,observed,,observed,16,
+ud1-fist.mp4,mixed,UD,False,,,,4.189,e1b0358cf7e4291cbbfeea650468d3bd9b2c2a8908c7842d5b5fee4946f83b3b,125,69,observed,,observed,125,,125,69,observed,,observed,125,
+ud1-four.mp4,mixed,UD,False,,,,4.898,6ea2189eb7dd06851b15505247870bd14ed438a03cd2621b61e12e13b502e09e,146,75,observed,,observed,146,,146,75,observed,,observed,146,
+ud1-me.mp4,mixed,UD,False,,,,4.189,a2bf884d8c4c41beb2fea698cda2872ba78f38105b0ce125436fb49255ca5abf,125,68,observed,,observed,125,,125,68,observed,,observed,125,
+ud1-one.mp4,mixed,UD,False,,,,4.155,879921223b7a073c54fee883c26ec6fb83ec57a20e5d0b397df22a5d97b42e5d,124,58,observed,scroll_up@1.790 scroll_up@1.959,observed,124,scroll_up@1.790 scroll_up@1.959,124,58,observed,scroll_up@1.790 scroll_up@1.959,observed,124,scroll_up@1.790 scroll_up@1.959
+ud1-small.mp4,mixed,UD,False,,,,5.438,be0df7bb82c27a753ff6e7f0e1ef6a4c90aa9cc5f5a6e8f1f7a9d44c0c52f43f,162,99,observed,,observed,162,,162,99,observed,,observed,162,
+ud2-fist.mp4,mixed,UD,False,,,,10.766,c50cbee4bfae72b6473b8054d31a273ab71451926f32e8e9e97d1750e81467ff,324,92,observed,,observed,324,,324,92,observed,,observed,324,
+Woman_counting_on_fingers.webm,mixed,Wikimedia,False,,,,12.75,71c19b00a8b575cbe6bbc061ce07e507cd303d8ba3f5263069b9fa3a6cab742e,377,355,observed,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926,observed,377,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926,377,355,observed,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926,observed,377,scroll_up@2.346 scroll_up@2.510 scroll_up@2.674 scroll_up@2.838 scroll_up@3.002 scroll_up@3.166 scroll_up@3.330 app_switcher_start@9.074 app_switcher_cancel@11.926
+Finger-counting_in_Dutch.webm,mixed,Wikimedia,False,,,,13.2,f7a935305dcba7385a382121bf2bcc143696d26427f7e5a7c83f9e9fc36a5a4d,397,397,observed,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200,observed,397,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200,397,397,observed,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200,observed,397,scroll_up@2.333 scroll_up@2.500 scroll_up@2.667 scroll_up@2.833 scroll_up@3.000 app_switcher_start@6.367 app_switcher_cancel@13.200
+Gesture_Pinch.ogv,mixed,Wikimedia,False,,,,4.338,2bbeadc9a8a9ee116fe1abb6896d32baeed770a8fee2688769d62dea6552a5c6,131,0,observed,,observed,131,,131,0,observed,,observed,131,
+HandWaveExample.webm,mixed,Wikimedia,False,,,,5.167,4be68b156d3281f5c4c2a777c75060479635eb75486b704f183a70c5db08972e,156,144,observed,,observed,156,,156,144,observed,,observed,156,
+NGT_handalfabet.webm,mixed,Wikimedia,False,,,,40.007,14431d471725ce797a696dfe8e0cdfc21b6f45119bca05381be2ef5771d7de93,1200,1060,observed,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370,observed,1200,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370,1200,1060,observed,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370,observed,1200,scroll_up@4.404 scroll_up@7.508 scroll_up@7.808 scroll_up@7.975 scroll_down@9.977 scroll_down@10.143 scroll_down@10.310 scroll_down@11.745 scroll_up@12.379 scroll_up@13.547 scroll_up@14.114 scroll_up@14.915 scroll_up@15.082 scroll_up@19.820 click@29.029 scroll_up@33.200 scroll_up@34.067 scroll_up@34.234 scroll_down@34.568 scroll_down@34.902 scroll_down@35.068 scroll_up@36.370
+Alphabets_-_Ghanaian_Sign_Language.webm,mixed,Wikimedia,False,,,,51.033,fe1e673df3cd854aaea3214a6c2bb51344ec120a4162a024e5a752d698fa0d27,1532,1413,observed,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500,observed,1532,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500,1532,1413,observed,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500,observed,1532,scroll_up@5.767 scroll_up@5.933 scroll_up@6.100 scroll_up@12.500 scroll_up@12.867 scroll_up@13.033 scroll_up@13.200 scroll_up@13.367 scroll_up@13.533 click@15.767 scroll_up@17.667 scroll_up@17.833 scroll_up@18.000 scroll_down@21.000 scroll_down@21.167 scroll_down@21.333 scroll_down@21.500 scroll_down@21.667 scroll_up@25.333 scroll_up@25.967 scroll_up@26.133 scroll_up@26.300 scroll_up@26.467 scroll_up@32.867 scroll_up@33.033 scroll_up@33.200 scroll_up@33.767 scroll_up@34.500 scroll_up@34.667 scroll_up@34.833 scroll_up@38.833 scroll_down@47.333 scroll_down@47.500
+A_1.mp4,mixed,ASL,False,,,,32.267,022b2f816e0c13dda6ca46cdce6b8d157049982488b718dc74876516a35bf33d,969,969,observed,,observed,969,,969,969,observed,,observed,967,
+B_1.mp4,mixed,ASL,False,,,,32.567,65c94ab6d8d5dc3b03cf787f40d5c39fc01d4bf432228725f159a4e483837fa0,978,978,observed,app_switcher_start@2.000 app_switcher_cancel@10.000,observed,978,app_switcher_start@2.000 app_switcher_cancel@10.000,978,978,observed,app_switcher_start@2.000 app_switcher_cancel@10.000,observed,978,app_switcher_start@2.000 app_switcher_cancel@10.000
+W_1.mp4,mixed,ASL,False,,,,35.367,4aa860abbfb0cc17450f669247b1bc1ed05a4adfaca809506b55457789a8e4a8,1062,1060,observed,,observed,1062,,1062,1060,observed,,observed,1062,
+W_2.mp4,mixed,ASL,False,,,,33.4,c5c54a7a8b29a877da5ca27ec93428884d287edc3caa89e57a4b85636b526d79,1003,996,observed,,observed,1003,,1003,996,observed,,observed,1003,
+aidin-swipes.mp4,mixed,Demo,False,,,,13.9,2ef4d8056f4ed2e71ceaae869a5732c650b716c883511d7aa16d47b0fb8de5a4,140,30,observed,,observed,140,,140,30,observed,,observed,140,
+faizy-pinch-scroll.mp4,mixed,Demo,False,,,,9.917,46bcf1337828ff3bcc64d2e50fe80bd7148d92af0e270c4c703f41051b0b5325,120,120,observed,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167,observed,120,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167,120,120,observed,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167,observed,120,scroll_up@0.250 scroll_up@0.417 scroll_up@0.583 scroll_up@0.750 scroll_up@0.917 scroll_up@1.083 scroll_up@1.417 scroll_up@1.583 scroll_up@1.917 scroll_up@2.083 scroll_up@2.250 scroll_up@2.417 scroll_up@3.500 scroll_up@3.667 scroll_up@3.833 scroll_up@4.000 scroll_up@4.167
+c03-u01-t2.avi,mixed,Vertical,False,,,,3.967,9598b33e959d2273b5b2e9099f48a16c7cd44c8df7db5e196f1079bccb585502,120,58,observed,,observed,120,,120,58,observed,,observed,120,
+c04-u07-t1.avi,mixed,Vertical,False,,,,3.967,730fa06b6f22f253147e3fd157bd160f5dcfb923ea0242a3d7c72f59df55ad64,120,80,observed,,observed,120,,120,80,observed,,observed,120,
+c07-u05-t1.avi,mixed,Vertical,False,,,,3.967,c189dbc60798ac4e5adf96bbcd5643c2435b819c914f7c8a6de2781639d2af5c,120,81,observed,,observed,120,,120,81,observed,,observed,120,
+c08-u01-t2.avi,mixed,Vertical,False,,,,3.967,588bce221326b9ffb80d31fe497ecc7b36d32fcd08e3ea02b354728b4094f564,120,52,observed,,observed,120,,120,52,observed,,observed,120,
+c09-u01-t1.avi,mixed,Other poses,False,,,,3.967,ef4c6e3f7a8fc330e5a32da275dc2f98aa5cd7f9aba753f6adfbf859f5d02ad1,120,77,observed,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400,observed,120,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400,120,77,observed,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400,observed,120,scroll_up@1.533 scroll_up@1.700 scroll_up@2.567 scroll_up@2.733 scroll_up@2.900 scroll_up@3.067 scroll_up@3.233 scroll_up@3.400
+c11-u01-t1.avi,mixed,Other poses,False,,,,3.967,c9960e9c8b363714a632357dba4f9d17f2f32c82a1d80fd7fb5095ef4da4f55e,120,67,observed,,observed,120,,120,67,observed,,observed,120,
+c12-u01-t1.avi,mixed,Other poses,False,,,,3.967,2fa6350eed3c78c317396b61f73847a4105f0079d3004ad192e1303f6b05dcc7,120,103,observed,,observed,120,,120,103,observed,,observed,120,
+c13-u01-t1.avi,mixed,Other poses,False,,,,3.967,2cab260cbe4eaace80970343ffdbf1e3d8e63c4eecbb080944a06f2efbbdd925,120,83,observed,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133,observed,120,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133,120,83,observed,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133,observed,120,scroll_up@1.633 scroll_up@1.800 scroll_up@1.967 scroll_up@2.133 scroll_up@2.300 scroll_up@2.467 scroll_up@2.633 scroll_up@2.800 scroll_up@2.967 scroll_up@3.133
+c14-u01-t1.avi,mixed,Other poses,False,,,,3.967,9c9fefe570cba17a0a716180c1160073499d6177687cba2767a53177515f3077,120,73,observed,,observed,120,,120,73,observed,,observed,120,
+c15-u01-t1.avi,mixed,Other poses,False,,,,3.967,fc559fdf10d049d300203cc4a4c3f33d5f12621052e25a15d9b07e3a7aabce3d,120,90,observed,,observed,120,,120,90,observed,,observed,120,
+c23-u01-t1.avi,mixed,Other poses,False,,,,3.967,787f651f225388cc3058aff2d24b925620094c91928568790461bf57012dc2d6,120,63,observed,,observed,120,,120,63,observed,,observed,120,
+c24-u01-t1.avi,mixed,Other poses,False,,,,3.967,993a9b2a0f1afa49074ff86fcd58f16bc8fd8a2b25958def9d919979652e2286,120,99,observed,,observed,120,,120,99,observed,,observed,120,
+c25-u01-t1.avi,mixed,Other poses,False,,,,3.967,9c6a6c9995564b56a5c56b3e9c8fdd4c7337f479901d12d8f45f67641fed03fe,120,100,observed,click@1.267,observed,120,click@1.267,120,100,observed,click@1.267,observed,120,click@1.267

@@ -123,10 +123,10 @@ def load(files, expected, realtime, guard=False):
                 raise ValueError(f"Unexpected settings for {name}")
             if clip["frames"] <= 0 or sum(clip["poses"].values()) != clip["frames"]:
                 raise ValueError(f"Inconsistent frame count for {name}")
-            if (name in expected and "expected" in expected[name] and not realtime
-                    and not isclose(clip["last_frame_s"], 29 / expected[name]["fps"], abs_tol=.002)):
-                raise ValueError(f"Unexpected playback rate for {name}")
             row = expected.get(name, {})
+            if ("expected" in row and row.get("split") != "wearable" and not realtime
+                    and not isclose(clip["last_frame_s"], 29 / row["fps"], abs_tol=.002)):
+                raise ValueError(f"Unexpected playback rate for {name}")
             if not realtime and row.get("split", "").startswith("sequence-"):
                 clip["sweep"] = dict.fromkeys(("palm_run", "travel_pct", "continuous_pct", "wide", "outer", "open_finish"))
                 if row["expected"] and "trace" in clip:
@@ -185,7 +185,7 @@ def measure(clip, row):
             verdict = "multiple"
         else:
             verdict = "pass" if actions[0] == row["expected"] else "wrong"
-    elif row["split"] in {"everyday", "guarded"} or "expected" in row:
+    elif row["split"] in {"everyday", "guarded", "signs", "signs-guarded"} or "expected" in row:
         verdict = "unwanted" if clip["events"] else "quiet"
     else:
         verdict = "observed"
@@ -218,7 +218,7 @@ def flat(record):
     result = {k: v for k, v in record.items() if k not in ("offline", "camera")}
     for mode in ("offline", "camera"):
         for k, v in record[mode].items():
-            if k == "events":
+            if k in ("events", "previous_events"):
                 v = " ".join(f"{action}@{when:.3f}" for when, action in v)
             result[f"{mode}_{k}"] = v
     return result

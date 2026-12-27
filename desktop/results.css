@@ -6,7 +6,10 @@ nav button { white-space:nowrap }
 .panel { background:white; border:1px solid var(--rule); border-radius:22px; padding:28px }
 .sample,.filter,.filter label,.paging { display:flex; align-items:center; flex-wrap:wrap; gap:14px }
 label { color:var(--muted); font-weight:590; font-size:.94rem; max-width:100% }
-select { background:#fff; padding:8px 12px; color:var(--ink); border-radius:10px; border:1px solid #9cb9ae; min-height:44px; font:inherit; font-weight:600; max-width:100%; cursor:pointer }
+select { appearance:none; -webkit-appearance:none; background:#fff;
+  background-image:linear-gradient(45deg,transparent 50%,var(--teal) 50%),linear-gradient(135deg,var(--teal) 50%,transparent 50%);
+  background-position:right 17px center,right 12px center; background-size:5px 5px; background-repeat:no-repeat;
+  padding:8px 34px 8px 12px; color:var(--ink); border-radius:10px; border:1px solid #9cb9ae; min-height:44px; font:inherit; font-weight:600; max-width:100%; cursor:pointer }
 select:focus-visible { outline:3px solid var(--teal); outline-offset:3px }
 .metrics { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-block:25px }
 .metrics strong { display:block; font-size:clamp(2rem,3.7vw,3rem); line-height:1.1; letter-spacing:-.055em; color:var(--teal); font-variant-numeric:tabular-nums }
@@ -19,6 +22,16 @@ progress { appearance:none; background:#e3ebe6; color:#168473; border:0; border-
 progress::-webkit-progress-bar { background:#e3ebe6 }
 progress::-webkit-progress-value { background:#168473; border-radius:10px }
 progress::-moz-progress-bar { background:#168473; border-radius:10px }
+#changes { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; padding:6px 18px; margin:0 0 18px;
+  background:#edf6f1; border-radius:14px; font-size:.93rem; font-variant-numeric:tabular-nums }
+#changes:empty { display:none }
+#changes span { padding:10px 0 }
+#changes span:first-child { font-weight:680; margin-right:auto }
+#changes button { padding:0 6px; color:var(--teal); text-decoration:underline; text-underline-offset:4px }
+#changes button.activated,#changes button.lost { color:var(--alert) }
+#compare details { margin-top:9px; padding:9px 13px; border-radius:10px; background:#edf3ef; font-size:.91rem }
+#compare summary { cursor:pointer; font-weight:600 }
+#compare details p { margin-top:7px }
 #note,.help,footer { color:var(--muted); font-size:.94rem; line-height:1.55 }
 #note { padding-top:17px; border-top:1px solid var(--rule) }
 section { margin-top:30px }
@@ -61,15 +74,19 @@ footer { margin:28px 0 40px }
   .metrics div { display:grid; grid-template-columns:45% 1fr; align-items:center; gap:10px }
   .metrics strong { font-size:1.58rem }
   .metrics span { margin:0; font-size:.88rem }
-  select { padding:9px 5px; font-size:.92rem }
+  select { padding:9px 30px 9px 8px; font-size:1rem }
   .sample { display:block }
   .sample select { display:block; width:100%; margin-top:5px }
-  .measure { grid-template-columns:96px 1fr 52px; font-size:.83rem }
+  .measure { grid-template-columns:84px minmax(0,1fr) 64px; font-size:.83rem }
   .filter { gap:10px }
   .filter h2 { width:100% }
   .filter label { flex-direction:column; align-items:flex-start; flex:1; min-width:0 }
   .filter select { width:100% }
   #repeat-label { flex-direction:row; flex-basis:100% }
+  #changes { gap:0 10px; padding:10px 12px; font-size:.88rem }
+  #changes span:first-child { flex-basis:100%; padding-bottom:2px }
+  #changes button { padding:0 }
+  #changes span { padding:5px 0 }
   .head { display:none }
   .entry { grid-template-columns:minmax(0,1fr) auto; gap:6px; font-size:.9rem; line-height:1.45 }
   .entry span:first-child { grid-row:1; grid-column:1 }

@@ -16,7 +16,7 @@
 
 ![Android in landscape with Stop all available during video replay](images/android-landscape.png)
 
-The desktop test suite passed 174 tests and 127 subtests on Apple silicon and Intel Python under Rosetta, including the three real recordings, a stalled reader and local launcher checks. The earlier 166-test suite with 127 subtests also passed on Ubuntu ARM64. The Ubuntu test did not run the Mac launcher.
+The desktop suite passed **215 tests and 127 subtests** on each of three runtimes. Apple silicon Python 3.11, Intel Python 3.11 under Rosetta and Ubuntu ARM64 Python 3.12 all ran the three recorded videos and the stalled-camera check. Ubuntu reported two protobuf deprecation warnings. Only macOS ran the Mac launcher. The full [paired benchmark](VIDEO_TESTS.md) ran on Apple silicon.
 
 ### Why separate native clients
 

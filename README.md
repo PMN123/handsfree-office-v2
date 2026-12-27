@@ -10,7 +10,7 @@ Control a computer with tilt, voice and hand gestures. Use an iPhone or Android 
 
 Open [desktop/replay.html](desktop/replay.html) in a browser from a local copy of the project. Choose **Holds & pinch**, **Swipes** or **Fist lock**. Select a moment, slow playback to ¼ speed or move frame by frame with the slider and arrow keys. The overlays show actual measurements saved from the desktop recognizer. No installation, network or desktop control is involved.
 
-Open the [video test results](desktop/results.html) to compare real-time and frame-by-frame runs. Select a recording to see exactly when each action fired. The [test report](docs/VIDEO_TESTS.md) explains how to reproduce the measurements.
+The [same 124 swipes](docs/VIDEO_TESTS.md) now produce **105 correct commands, up from 54** at an assumed 15 fps. The same 174 of 175 stop and thumb gestures stayed quiet. In the local [results viewer](desktop/results.html), choose **51 recovered** to see the saved actions and timing for both versions. These are recorded tests on a previously used benchmark.
 
 To run the recognizer again on your Mac, double-click [TryRecording.command](TryRecording.command), then choose **Play recording**. This runs the video through the same tracker, gesture state machine and action callbacks as a webcam. The first run installs the desktop dependencies. Run `./TryRecording.command --guard` for the fist-and-pinch example. To test a local clip, run `./TryRecording.command "/path/to/your video.mp4"`. You can put `--guard` before the filename.
 
@@ -65,14 +65,14 @@ Use **Gestures → Customize** before starting tracking to enable only the actio
 | Scroll down | Hold up your little finger. Alternatively, turn on **One-finger scrolling**, hold your index finger still to set a center, then move up or down and hold. Return to center between directions. |
 | Click | Touch thumb and index fingertips, leaving the other three fingers raised. Hold briefly, then separate the fingertips before clicking again. |
 | Zoom | Hold the index, middle and ring fingers up, then move your hand up to zoom in or down to zoom out. |
-| Browser history | Pause with an open palm, then move left to go back or right to go forward. For a wide sweep, watch the gold dot in **Browser history** and finish over one of the solid lines. [See the guide](docs/images/sweep.png). |
+| Browser history | Raise an open hand with your fingertips above your wrist. Pause, then swipe left to go back or right to go forward. For a wide sweep, watch the gold dot in **Browser history** and finish over one of the solid lines. [See the guide](docs/images/sweep.png). |
 | Switch apps | Hold an open palm still for two seconds. Move it sideways to select. Close your hand with your thumb tucked in to choose. Withdraw your hand to cancel. |
 
 Use one hand, keep your wrist and fingertips in view and pause between gestures. Move closer if the studio suggests it. Small hands on screen can still show a pose while scrolling and clicking stay disabled. At 360p, the same 36 development clips produced 35 correct swipes at 30 fps and 22 at 15 fps. Try better lighting and a camera that delivers 30 fps.
 
 To reduce accidental input, choose **Customize → Require a fist before each action**. Tuck your thumb in and hold your fist still for 0.65 seconds. When the studio says **Ready for one gesture**, you have five seconds to start. A scroll hold lasts at most until that window expires. App selection can continue until you choose, cancel or time out. Moving out of view locks the camera again. This option affects only hand gestures.
 
-With the default settings, two of 30 everyday recordings triggered unwanted browser navigation. Fist lock kept all 30 quiet in the [recorded tests](docs/VIDEO_TESTS.md). Unrelated gestures can still unlock it. Start with a single enabled gesture and check the active window before using Live.
+With default settings, all 30 everyday clips stayed quiet. Signing still triggered commands in 35 of 174 [additional videos](docs/VIDEO_TESTS.md#signing-as-a-separate-control). Fist lock kept those 174 clips quiet, but a separate alphabet recording triggered commands even with it enabled. Start with one gesture, check the active window before using Live and pause tracking when you’re done.
 
 ![Gesture studio testing only the pinch gesture](docs/images/studio.png)
 

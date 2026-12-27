@@ -5,6 +5,7 @@ const names={history_back:'Back',history_forward:'Forward',prev_tab:'Previous ta
   index:'Index',tabs:'Two fingers',zoom:'Three fingers',pinch:'Pinch',
   scroll_up:'Scroll up',scroll_down:'Scroll down',click:'Click',app_switcher_start:'Show app switcher',
   app_switcher_cancel:'Cancel app switcher',app_switcher_commit:'Choose app',zoom_in:'Zoom in',zoom_out:'Zoom out',
+  recovered:'Recovered',lost:'Lost passes',activated:'New activations',silenced:'Now quiet',
   pass:'Pass',miss:'Miss',wrong:'Wrong',multiple:'Multiple',timing:'Timing',quiet:'Quiet',unwanted:'Unwanted',observed:'Observed'};
 const info={
   holdout:'Twelve people performed four movements three times. We saw the first 48 results during development. We tested the other 96 after the first revision, then used all 144 to check for regressions.',
@@ -14,7 +15,11 @@ const info={
   postures:'Twenty people each demonstrated an index finger, two fingers, three fingers and an OK sign. We looked for the pose during the labeled interval. Actions are shown separately because these clips have no command labels.',
   everyday:'Typing, pointing, snapping, touchscreen use, a puzzle and handwashing. Even one action counts as unwanted. Compare these 30 recordings with the same clips using fist lock.',
   guarded:'The same 30 activities with fist lock enabled. A tucked fist held steady for 0.65 seconds unlocks one gesture. This sample cannot establish that all accidental commands are prevented.',
-  'sequence-final':'These 299 sequences were reserved until the final detector settings were fixed.',
+  wearable:'BiCE-HG shows the backs of open hands from a first-person camera. All 46 movements point right after mirroring. This tests Forward only, across two recordings per person.',
+  signs:'All 174 sign-language videos were selected before testing. Any desktop command is an error. Repeated performances of the same sign are related.',
+  'signs-guarded':'The same 174 videos with fist lock on. Each clip starts locked. A quiet clip here does not guarantee the lock will stay closed in live use.',
+  'sequence-final':'Both detectors saw the same 299 clips from the earlier benchmark.',
+  'sequence-speed':'The same 299 sequences as the swipe comparison, replayed twice as fast. We count the two playback rates separately.',
   'sequence-slow':'The same 100 validation sequences shown in the 30 fps test. We saw aggregate results before the last revision.',
   'sequence-fast':'The same 100 validation sequences played twice as fast. We saw aggregate results before the last revision.',
   'sequence-check':'These 120 sequences were first evaluated with an earlier detector. They now serve as regression checks.',
@@ -38,15 +43,51 @@ const options=(id,all,values)=>{
   if(values.includes(old)) select.value=old;
 };
 const outcome=r=>r[mode].verdict;
+const transitions=['recovered','lost','activated','silenced'];
+function change(r){
+  const before=r[mode].previous_verdict;
+  if(!before||before==='observed') return '';
+  if(before==='quiet'&&outcome(r)==='unwanted') return 'activated';
+  if(before==='unwanted'&&outcome(r)==='quiet') return 'silenced';
+  if(before==='pass'&&outcome(r)!=='pass') return 'lost';
+  if(before!=='pass'&&outcome(r)==='pass') return 'recovered';
+  return '';
+}
+function showChanges(scored,usual,hasControls){
+  const panel=get('changes');
+  panel.replaceChildren();
+  if(!scored.length||!scored[0][mode].previous_verdict||scored[0][mode].verdict==='observed') return;
+  const correct=scored.filter(r=>r[mode].previous_verdict===(usual?'quiet':'pass')).length;
+  panel.append(el('span','Earlier detector · '+correct+' / '+scored.length+(usual?' quiet':' passed')));
+  const keys=usual?[]:['recovered','lost'];
+  if(hasControls) keys.push('activated','silenced');
+  for(const key of keys){
+    const count=sample.filter(r=>change(r)===key).length;
+    if(!count&&key==='silenced') continue;
+    const label={recovered:'recovered',lost:'lost',activated:'new false positives',silenced:'now quiet'}[key];
+    const node=el(count?'button':'span',count+' '+label+(count?' ↓':''),key);
+    if(key==='activated') node.title='Previously quiet clips that now cause a command';
+    if(count) node.onclick=()=>{
+      get('expected').value='';
+      get('verdict').value=key;
+      page=0; list();
+      get('clips-title').scrollIntoView({block:'start'});
+      get('rows').firstChild?.focus({preventScroll:true});
+    };
+    panel.append(node);
+  }
+}
 const isSequence=group=>group.startsWith('sequence-');
-const rate=group=>group==='sequence-fast'?30:15;
+const rate=group=>['sequence-fast','sequence-speed'].includes(group)?30:15;
 const target=r=>r.expected||(r.split==='mixed'?'':'quiet');
 const available=new Set(topLevel.flatMap(r=>r.split==='holdout'?[r.split,r.batch]:[r.split]));
 for(const option of Array.from(get('set').options)) if(!available.has(option.value)) option.remove();
 for(const group of document.querySelectorAll('optgroup')) if(!group.children.length) group.remove();
+const requested=new URLSearchParams(location.search).get('set');
+if(available.has(requested)) get('set').value=requested;
 function render(){
   const group=get('set').value;
-  const other=group==='mixed', usual=group==='everyday'||group==='guarded', labeled=!other&&!usual;
+  const other=group==='mixed', usual=['everyday','guarded','signs','signs-guarded'].includes(group), labeled=!other&&!usual;
   const sequence=isSequence(group), postures=group==='postures';
   const keep=group==='dev'&&get('repeat').checked;
   sample=topLevel.filter(r=>(r.split===group||(r.split==='holdout'&&r.batch===group))&&(keep||!r.duplicate));
@@ -58,6 +99,7 @@ function render(){
   get('criterion').textContent=other?'Clips with actions':usual?'Clips with no commands':
     (right*100/scored.length).toFixed(1)+(sequence?'% · Correct swipes':'% · One correct, timed action');
   if(postures) get('criterion').textContent='Poses held for 6+ frames';
+  if(group==='wearable') get('criterion').textContent='One Forward action';
   const errors=['miss','wrong','multiple','timing'].map(v=>[v,sample.filter(r=>outcome(r)===v).length]);
   const errorLabel={miss:'missed',wrong:'wrong',multiple:'multiple',timing:'mistimed'};
   get('failures').textContent=labeled?sample.length-right:sample.reduce((n,r)=>n+r[mode].events.length,0);
@@ -72,7 +114,8 @@ function render(){
   get('frames').textContent=number(sum(mode));
   get('frame-label').textContent='Frames processed'+(dropped?' · '+dropped+' dropped':'');
   let rule='';
-  if(sequence) rule=' We played each set of 30 frames at an assumed '+rate(group)+' fps. A swipe must produce exactly one action in the right direction. Stop and thumbs-up or thumbs-down should produce no action.';
+  if(sequence) rule=' Each clip has 30 frames, played at an assumed '+rate(group)+' fps. A swipe must produce exactly one correct action. Stop and thumb gestures should produce none.';
+  else if(group==='wearable') rule=' A pass requires exactly one Forward command during the entire clip.';
   else if(labeled&&!postures) rule=' Each four-second clip must produce exactly one correct action from two frames before the annotated start through six frames after the end.';
   get('note').textContent=info[group]+rule;
   get('breakdown').replaceChildren();
@@ -92,7 +135,8 @@ function render(){
   get('detected-label').textContent=postures?'Longest matching run':'Detected';
   options('expected',postures?'All poses':'All actions',sample.map(target).filter(Boolean));
   get('expected').parentElement.hidden=!labeled;
-  options('verdict','All outcomes',sample.map(outcome));
+  options('verdict','All outcomes',[...sample.map(outcome),...sample.map(change).filter(Boolean)]);
+  showChanges(scored,usual,usual||sequence);
   get('verdict').parentElement.hidden=other;
   page=0; list();
 }
@@ -102,6 +146,8 @@ function details(r){
     const wanted=r.expected?names[r.expected]:'no actions';
     get('interval').textContent='Source gesture · '+nameFor(r.batch)+'. Expected '+wanted+
       ' across all 30 frames at an assumed '+rate(r.split)+' fps. No timing labels are available.';
+  } else if(r.split==='wearable'){
+    get('interval').textContent=(r.batch==='full_lighting/sitting'?'Seated in full light':'Standing in low light')+'. Expected one Forward command after horizontal mirroring.';
   } else get('interval').textContent=r.expected?
     'Expected '+names[r.expected]+'. Annotated movement from frame '+r.start+' to '+r.end+' at 30 fps, counting from zero.'+(r.duplicate?' Same source as take 1.':''):
     r.split==='mixed'?'Observation only. No expected control action.':'Expected no commands during this activity.';
@@ -115,6 +161,15 @@ function details(r){
     const log=el('ol');
     for(const [time,event] of m.events) log.append(el('li',time.toFixed(3)+' s · '+nameFor(event)));
     compare.append(heading,body,m.events.length?log:el('p','No actions.'));
+    if(m.previous_verdict){
+      const previous=el('details');
+      const summaryText='Earlier detector · '+names[m.previous_verdict]+' · '+summary(m.previous_events);
+      previous.append(el('summary',summaryText),el('p',m.previous_frames+' frames processed.'));
+      const entries=el('ol');
+      for(const [time,event] of m.previous_events) entries.append(el('li',time.toFixed(3)+' s · '+nameFor(event)));
+      if(entries.children.length) previous.append(entries);
+      compare.append(previous);
+    }
   }
   if(r.offline.palm_run!=null){
     const s=r.offline;
@@ -126,7 +181,7 @@ function details(r){
     compare.append(el('h3','Palm movement · Every frame'),
       el('p','The longest open or edge-on run lasted '+s.palm_run+' frames. The palm moved up to '+
         s.travel_pct+'% of the view in the expected direction, or '+s.continuous_pct+'% within one continuous sweep.'),
-      el('p',outcome+' These measurements describe wide sweeps. A short movement after a pause can also trigger a command.','help'));
+      el('p',outcome+' This measure uses uninterrupted poses. The detector can also use knuckle positions and image motion when fingers blur.','help'));
   }
   get('detail').showModal();
   get('detail').scrollTop=0;
@@ -138,7 +193,8 @@ function summary(events){
 }
 function list(){
   const expected=get('expected').value, verdict=get('verdict').value;
-  const filtered=sample.filter(r=>(!expected||expected===target(r))&&(!verdict||verdict===outcome(r)));
+  const matches=transitions.includes(verdict)?change:outcome;
+  const filtered=sample.filter(r=>(!expected||expected===target(r))&&(!verdict||verdict===matches(r)));
   const start=page*pageSize, end=Math.min(start+pageSize,filtered.length);
   const rows=get('rows'); rows.replaceChildren();
   for(const r of filtered.slice(start,end)){
@@ -147,7 +203,7 @@ function list(){
     button.append(el('span',r.file+(r.duplicate?' · duplicate':'')),
       el('span',names[target(r)]||'Unlabeled'),
       el('span',r.split==='postures'?r[mode].longest_run+' frames':summary(r[mode].events)),
-      el('span',names[status],'badge '+status));
+      el('span',change(r)==='recovered'?'Recovered':names[status],'badge '+status));
     button.onclick=()=>details(r);
     rows.append(button);
   }

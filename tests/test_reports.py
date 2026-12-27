@@ -52,7 +52,9 @@ def test_results_tables_and_browser_agree():
     embedded = json.loads(js.split(" = ", 1)[1].strip().removesuffix(";"))
     rows = []
     for name, size in (("results.csv", 326), ("posture-results.csv", 80), ("guard.csv", 30),
-                       ("sequence-results.csv", 863)):
+                       ("sequence-results.csv", 863), ("signs.csv", 174),
+                       ("signs-guarded.csv", 174), ("speed-results.csv", 299),
+                       ("bice-results.csv", 46)):
         entries = read(name)
         assert len(entries) == size
         rows.extend(entries)
@@ -66,7 +68,15 @@ def test_results_tables_and_browser_agree():
         r["file"] for r in rows if r["split"] == "everyday"
     }
     earlier = {r["file"]: r["revised"] for r in read("comparison.csv")}
-    assert earlier == {r["file"]: r["offline_verdict"] for r in rows if r["split"] in {"dev", "holdout"}}
+    paired = {r["file"]: r for r in rows if r["split"] in {"dev", "holdout"}}
+    assert earlier.keys() == paired.keys()
+    # The same old detector has one changed result after re-encoding.
+    # Compare the two detectors on the exact same inputs in the new run.
+    assert {n for n, v in earlier.items() if paired[n]["offline_previous_verdict"] != v} == {"c05-u18-t3.mp4"}
+    assert paired["c05-u18-t3.mp4"]["sha256"] != report.labels()["c05-u18-t3.mp4"]["sha256"]
+    assert {n for n, r in paired.items() if r["offline_previous_verdict"] != r["offline_verdict"]} == {
+        "c01-u10-t3.mp4", "c01-u13-t1.mp4",
+    }
 
 
 @pytest.mark.parametrize(("label", "events", "verdict"), [
@@ -105,8 +115,11 @@ def test_sweep_diagnostics_keep_interrupted_runs_and_opposite_directions_separat
 
 def test_published_diagnostics_cover_both_successful_and_missed_swipes():
     rows = [r for r in read("sequence-results.csv") if r["split"] == "sequence-final"]
-    for verdict, wide, outer, facing in (("pass", 50, 46, 46), ("miss", 28, 9, 7)):
-        cases = [r for r in rows if r["offline_verdict"] == verdict]
+    for field, verdict, wide, outer, facing in (
+        ("offline_previous_verdict", "pass", 50, 46, 46), ("offline_previous_verdict", "miss", 28, 9, 7),
+        ("offline_verdict", "pass", 77, 55, 53), ("offline_verdict", "miss", 1, 0, 0),
+    ):
+        cases = [r for r in rows if r[field] == verdict]
         assert sum(r["offline_wide"] == "True" for r in cases) == wide
         assert sum(r["offline_outer"] == "True" for r in cases) == outer
         assert sum(r["offline_open_finish"] == "True" for r in cases) == facing
@@ -147,3 +160,59 @@ def test_inconsistent_settings_or_playback_speed_rejected(tmp_path):
         report.load([path], expected, False, guard=True)
     with pytest.raises(ValueError):
         report.load([path, path], expected, False)
+
+
+@pytest.mark.parametrize("mode", ["offline", "camera"])
+@pytest.mark.parametrize(("table", "group", "prior", "current", "scrolls"), [
+    ("sequence-results.csv", "sequence-final", 54, 105, 3),
+    ("speed-results.csv", "sequence-speed", 60, 100, 1),
+])
+def test_each_recovered_swipe_is_correct_with_no_new_control_events(mode, table, group, prior, current, scrolls):
+    rows = {r["file"]: r for r in read(table) if r["split"] == group}
+    assert rows.keys() == report.sequence_labels("final").keys()
+    assert sum(int(r[mode + "_frames"]) for r in rows.values()) == 8970
+    passed = []
+    for prefix, target in (("_previous_", prior), ("_", current)):
+        hits, false = set(), {}
+        for name, row in rows.items():
+            events = [item.split("@")[0] for item in row[mode + prefix + "events"].split()]
+            if events and row["expected"]:
+                assert events == [row["expected"]]
+                hits.add(name)
+            elif events:
+                false[name] = events
+        assert len(hits) == target
+        passed.append(hits)
+        assert false == {"train-077-stop.mkv": ["scroll_up"] * scrolls}
+    assert passed[0] < passed[1]
+
+
+@pytest.mark.parametrize("mode", ["camera", "offline"])
+def test_control_clip_ids_and_action_counts_cannot_trade_off(mode):
+    rows = [r for table in ("sequence-results.csv", "results.csv", "signs.csv") for r in read(table)
+            if not r["expected"] and r["split"] not in ("sequence-fast", "mixed")]
+    assert len(rows) == len({(r["split"], r["file"]) for r in rows}) == 653
+    counts = Counter()
+    for row in rows:
+        earlier, current = [Counter(x.split("@")[0] for x in row[mode + key].split())
+                            for key in ("_previous_events", "_events")]
+        assert not current - earlier, row["file"]
+        counts.update(old_clips=bool(earlier), new_clips=bool(current),
+                      old_events=earlier.total(), new_events=current.total())
+    assert counts == {"old_clips": 40, "new_clips": 37, "old_events": 70, "new_events": 66}
+
+
+def test_independent_sources_and_guard_use_the_same_media():
+    signs, wearable = read("signs/manifest.tsv"), read("bice/manifest.tsv")
+    assert len({r["frames_sha256"] for r in signs}) == len(signs) == 174
+    assert len({r["participant"] for r in wearable}) == 23
+    assert len({r["sha256"] for r in signs + wearable}) == 220
+    for table, manifest, count in (("signs.csv", signs, 11435), ("signs-guarded.csv", signs, 11435),
+                                   ("bice-results.csv", wearable, 3062)):
+        results = read(table)
+        assert {r["file"]: r["sha256"] for r in results} == {r["file"]: r["sha256"] for r in manifest}
+        assert sum(int(r["offline_frames"]) for r in results) == count
+    for mode in ("offline", "camera"):
+        assert all(not r[mode + "_events"] for r in read("signs-guarded.csv") + read("guard.csv"))
+        assert sum(bool(r[mode + "_events"]) for r in read("signs.csv")) == 35
+        assert sum(r[mode + "_verdict"] == "pass" for r in read("bice-results.csv")) == 39

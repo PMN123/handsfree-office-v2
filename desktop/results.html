@@ -38,13 +38,19 @@
         <optgroup label="Cagliari · held poses">
           <option value="postures">Four poses · 20 people</option>
         </optgroup>
+        <optgroup label="BiCE-HG · head-mounted camera">
+          <option value="wearable">First-person swipes · 46 clips</option>
+        </optgroup>
         <optgroup label="Unrelated activities">
           <option value="everyday">Everyday activities</option>
           <option value="guarded">Same clips with fist lock</option>
+          <option value="signs">Signing · 174 clips</option>
+          <option value="signs-guarded">Signing with fist lock</option>
           <option value="mixed">Other gesture examples</option>
         </optgroup>
         <optgroup label="Gesture Recognition · sequences">
-          <option value="sequence-final">Final test · 299 sequences</option>
+          <option value="sequence-final" selected>Swipe comparison · 299 clips</option>
+          <option value="sequence-speed">Same 299 clips · 30 fps</option>
           <option value="sequence-slow">Validation · 15 fps</option>
           <option value="sequence-fast">Validation · 30 fps</option>
           <option value="sequence-check">Earlier test · 120 sequences</option>
@@ -59,6 +65,7 @@
       <div><strong id="frames"></strong><span id="frame-label"></span></div>
     </div>
     <div id="breakdown"></div>
+    <div id="changes" aria-label="Comparison with the earlier detector" role="group"></div>
     <p id="note"></p>
   </div>
   <section aria-labelledby="clips-title">
@@ -77,11 +84,12 @@
         <button class="round" id="next" aria-label="Next page">→</button>
       </div>
     </div>
-    <p class="help">Choose any row for its timing and both processing modes. Real time uses the threaded mock camera and may drop late frames. Every frame processes the video without pacing.</p>
+    <p class="help">Choose a recording to see action times for both detectors. Real time uses the threaded mock camera and may drop late frames. Every frame processes the video without pacing.</p>
   </section>
   <footer>
     <p>Swipe labels adapted from the <a href="https://zenodo.org/records/16040322" rel="noreferrer">University of Cagliari gesture dataset</a> by Simone Porcu, Alessandro Floris and Luigi Atzori (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>).</p>
     <p>Frame sequences from the <a href="https://github.com/imsparsh/Gesture-Recognition-Dataset" rel="noreferrer">Gesture Recognition dataset</a> by imsparsh. We assigned playback rates for testing. Source timing was unavailable.</p>
+    <p>First-person swipes from <a href="https://doi.org/10.15131/shef.data.32374137.v2" rel="noreferrer">BiCE-HG</a> by Awfa Dakheel and Charith Abhayaratne (CC BY 4.0). Signing clips come from the three datasets listed in docs/video/signs.</p>
     <p>See <a href="replay.html">Gesture replay</a> for examples and docs/VIDEO_TESTS.md in the project for sources, limitations and reproducible commands.</p>
   </footer>
 </main>
