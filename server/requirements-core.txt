@@ -1,0 +1,10 @@
+aiohttp>=3.12,<4
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+httpx>=0.27,<1
+tenacity>=8.2.2
+scikit-learn>=1.5,<2
+psutil>=6,<8
+# TLS identity for the native phone connection (48 is the last Intel Mac wheel).
+cryptography>=51.0.1,<52 ; sys_platform != "darwin" or platform_machine != "x86_64"
+cryptography==48.0.1 ; sys_platform == "darwin" and platform_machine == "x86_64"

@@ -1,0 +1,9 @@
+file	dataset	label	member	sha256	reason
+lesco-desmayar-2.mp4	lesco	desmayar	LESCO/desmayar/desmayar_2.mp4	a9f7dafc6248ac8d8b6415d139f1a4edf858d027eada5c4fcc2be4885a05def4	Invalid H.264 NAL unit size during strict decoding
+lesco-fosforo-1.mp4	lesco	fosforo	LESCO/fosforo/fosforo_1.mp4	3615e4adb84d5dffd511940e1d9112ff30ebe88e708095fe032fb7d824a698d4	Invalid H.264 NAL unit size during strict decoding
+lesco-inconsciente-3.mp4	lesco	inconsciente	LESCO/inconsciente/inconsciente_3.mp4	460153fb2b842952b8cf1194dd13e857910459568bbfc50e671e5cc3b3aad2ed	Invalid H.264 NAL unit size during strict decoding
+lesco-nacerbebe-3.mp4	lesco	nacerbebe	LESCO/nacerbebe/nacerbebe_3.mp4	b09f991e71e2b1640660a09483593167430a9da9f1e04e8f359669b498293088	Invalid H.264 NAL unit size during strict decoding
+lesco-nopermiso-2.mp4	lesco	nopermiso	LESCO/nopermiso/nopermiso_2.mp4	7d2c57fb1595777dd6ec78e16f12faf834cfdc69ffa7c1b6a27b539f233c3b89	Invalid H.264 NAL unit size during strict decoding
+lesco-tio-3.mp4	lesco	tio	LESCO/tio/tio_3.mp4	5f9f71a5b8c542b93402d7de8c102a10ff82c71247351c908fd84e0cd30dea05	Invalid H.264 NAL unit size during strict decoding
+lesco-violento-2.mp4	lesco	violento	LESCO/violento/violento_2.mp4	a126b77312715fb9bde62a8ce9163c4c05b42b6d261df3721effc8c0b9170a49	Invalid H.264 NAL unit size during strict decoding
+lesco-vomitar-3.mp4	lesco	vomitar	LESCO/vomitar/vomitar_3.mp4	3cc8f63c4bc0e5afe4f3567a180061ef851c3c013bdead7ea4ea8a88be3f2349	Invalid H.264 NAL unit size during strict decoding

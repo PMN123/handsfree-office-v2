@@ -1,0 +1,175 @@
+file,split,batch,duplicate,expected,start,end,last_s,sha256,offline_frames,offline_tracked,offline_verdict,offline_events,offline_previous_verdict,offline_previous_frames,offline_previous_events,camera_frames,camera_tracked,camera_verdict,camera_events,camera_previous_verdict,camera_previous_frames,camera_previous_events
+lesco-agredir-1.mp4,signs,lesco,False,,,,2.87,cc39e7bef92d7ba9a1afe6b2f4e9488a14f177866e3d0664f30980b89558415a,87,75,quiet,,quiet,87,,87,75,quiet,,quiet,87,
+lesco-agredir-2.mp4,signs,lesco,False,,,,2.344,81ad32a41de496f00794e0ad2516be32234f781338848f78cfcf5cedeb34ba05,73,63,quiet,,quiet,73,,73,63,quiet,,quiet,73,
+lesco-agredir-3.mp4,signs,lesco,False,,,,2.102,5663a212e014f6f68ef74a99b14b966052aaa1810da5139fd191e06b28f73e37,64,64,quiet,,quiet,64,,64,64,quiet,,quiet,64,
+lesco-ahi-1.mp4,signs,lesco,False,,,,1.902,c852bf8185f212f08cc38f53e3a0412c25c2ba1eed93ba6f381ae585661ef620,58,53,unwanted,scroll_up@0.934 scroll_up@1.101 scroll_up@1.268 scroll_up@1.435 scroll_up@1.602,unwanted,58,scroll_up@0.934 scroll_up@1.101 scroll_up@1.268 scroll_up@1.435 scroll_up@1.602,58,53,unwanted,scroll_up@0.934 scroll_up@1.101 scroll_up@1.268 scroll_up@1.435 scroll_up@1.602,unwanted,58,scroll_up@0.934 scroll_up@1.101 scroll_up@1.268 scroll_up@1.435 scroll_up@1.602
+lesco-ahi-2.mp4,signs,lesco,False,,,,1.533,4db86d84c0dfa32be1d4d8db5842fa0a94e2867347007645455c0d43abe59306,47,47,quiet,,quiet,47,,47,47,quiet,,quiet,47,
+lesco-ahi-3.mp4,signs,lesco,False,,,,1.333,1443f7c6e440e1697c26dfe1a32bbb35003f440818d0d8dfc4be57849c97d4e9,42,42,unwanted,scroll_up@1.221,unwanted,42,scroll_up@1.221,42,42,unwanted,scroll_up@1.221,unwanted,42,scroll_up@1.221
+lesco-arboles-1.mp4,signs,lesco,False,,,,2.569,8c3644ebcdb26186fdfa2a834275eee06316be0600a61ad7c147a771061ddf1e,78,72,unwanted,history_forward@1.134,unwanted,78,history_forward@1.134,78,72,unwanted,history_forward@1.134,unwanted,78,history_forward@1.134
+lesco-arboles-2.mp4,signs,lesco,False,,,,0.868,59f24f14a25dafe14c73b2c183dd80569c033cd3c342a422f82aa3f5dcbed3c5,27,27,quiet,,quiet,27,,27,27,quiet,,quiet,27,
+lesco-arboles-3.mp4,signs,lesco,False,,,,1.367,20b766a80ac9536693ce9a2c53f555662cbceb08dd79ee678f8db7a275a23e9d,42,42,quiet,,quiet,42,,42,42,quiet,,quiet,42,
+lesco-ataquecorazon-1.mp4,signs,lesco,False,,,,0.88,d60518c2ed25bad538ecea9cd6efbce2104aa27a17842746f000d925bdf797e2,23,10,quiet,,quiet,23,,23,10,quiet,,quiet,23,
+lesco-ataquecorazon-2.mp4,signs,lesco,False,,,,1.235,4b3bcfb260d7f6124769b9a27ecfe4b1eb8cfe82eea2c59bc1ef83142e199ad9,38,38,quiet,,quiet,38,,38,38,quiet,,quiet,38,
+lesco-ataquecorazon-3.mp4,signs,lesco,False,,,,1.368,2c52e6b2aab680baed608b6dbf511bd4440c3ef8c11f855ead8f0e5f1192c2bd,42,17,quiet,,quiet,42,,42,17,quiet,,quiet,42,
+lesco-atropellar-1.mp4,signs,lesco,False,,,,1.134,2f9bf45ec2f5b18ba6efe9054385d7a0b33d6088bb299ab154065321b4722310,35,35,unwanted,scroll_up@0.267 scroll_up@0.434 scroll_up@0.601 scroll_up@0.767,unwanted,35,scroll_up@0.267 scroll_up@0.434 scroll_up@0.601 scroll_up@0.767,35,35,unwanted,scroll_up@0.267 scroll_up@0.434 scroll_up@0.601 scroll_up@0.767,unwanted,35,scroll_up@0.267 scroll_up@0.434 scroll_up@0.601 scroll_up@0.767
+lesco-atropellar-2.mp4,signs,lesco,False,,,,1.067,05b2c7fb05654662057a1aacf2a96082e42d45ee7b22946fc472768661370ac6,33,33,quiet,,quiet,33,,33,33,quiet,,quiet,33,
+lesco-atropellar-3.mp4,signs,lesco,False,,,,1.633,f80bf23058aaaa9968512dadb3c942677f14fb93c59e004760acc6a50bf3e1d6,50,50,quiet,,quiet,50,,47,47,quiet,,quiet,50,
+lesco-basura-1.mp4,signs,lesco,False,,,,1.267,9307c99ea143f9ef488f624df2d7cfe0f95f145b821e1eec0e52adb5494c300f,39,38,quiet,,quiet,39,,39,38,quiet,,quiet,39,
+lesco-basura-2.mp4,signs,lesco,False,,,,1.167,b2cd0e7b4a776bfab0485ad9f7dc9081996d1221f4edf7660ee91e8880cc8ffd,36,30,quiet,,quiet,36,,36,30,quiet,,quiet,36,
+lesco-basura-3.mp4,signs,lesco,False,,,,1.0,f62c80f2688b74398175af628c9c6c90e8df8520ed92a7af12614aaf0cbbf438,31,26,unwanted,scroll_up@0.967,unwanted,31,scroll_up@0.967,31,26,unwanted,scroll_up@0.967,unwanted,31,scroll_up@0.967
+lesco-calle-1.mp4,signs,lesco,False,,,,1.301,793a8e84b760bf6b9efd7295e2b6d556fad2bceb719f4c8e4e37480fc9f37466,40,33,quiet,,quiet,40,,40,33,quiet,,quiet,40,
+lesco-calle-2.mp4,signs,lesco,False,,,,1.235,1530b0274ce8862e285e4b2fe61794747adaacc2a44480081b4878ae831b62b1,38,38,quiet,,quiet,38,,38,38,quiet,,quiet,38,
+lesco-calle-3.mp4,signs,lesco,False,,,,1.068,acc69a04d1d1d67525afc8c4c1b3596157e6314124c335c1cca08315c05606d4,33,33,quiet,,quiet,33,,33,33,quiet,,quiet,33,
+lesco-carro-1.mp4,signs,lesco,False,,,,1.468,2231ec503da9b60c3cd7d578238a192afb1e07dae2cab37edbe36ee1dcccc89c,45,45,quiet,,quiet,45,,45,45,quiet,,quiet,45,
+lesco-carro-2.mp4,signs,lesco,False,,,,1.235,d724519631daf851c36e7abb94c7bde7498854ca7e536a3055660604e9af9dc8,38,38,quiet,,quiet,38,,38,38,quiet,,quiet,38,
+lesco-carro-3.mp4,signs,lesco,False,,,,1.667,ba92b9b75981084810b65ac3e93b2b9218005ec8f0cda664815595f3217c2335,52,52,quiet,,quiet,52,,52,52,quiet,,quiet,52,
+lesco-casa-1.mp4,signs,lesco,False,,,,1.835,56a349a5fadd916ac176072cd7cd995b5257781ddb39094a70622206aa46955e,56,52,quiet,,quiet,56,,56,52,quiet,,quiet,56,
+lesco-casa-2.mp4,signs,lesco,False,,,,1.133,f5fd242be5574156d061183ec8850258cd9d72dda936fadb5fda4490cf5403e6,36,36,quiet,,quiet,36,,36,36,quiet,,quiet,36,
+lesco-casa-3.mp4,signs,lesco,False,,,,1.5,c2bb789471aca5b5af4e7581a73f79b2b4cebd0e27af0d77735782c89b122d04,46,41,quiet,,quiet,46,,46,41,quiet,,quiet,46,
+lesco-chocar-1.mp4,signs,lesco,False,,,,1.468,80755d2d0121d04b6aaf942fe98a7ed741ef1191df041470d4b57668424f8b0d,45,45,quiet,,quiet,45,,45,45,quiet,,quiet,45,
+lesco-chocar-2.mp4,signs,lesco,False,,,,1.368,88550d598a15a5606612de0fde0f597481a62775127186241dc09dce70a0e746,42,42,quiet,,quiet,42,,42,42,quiet,,quiet,42,
+lesco-chocar-3.mp4,signs,lesco,False,,,,1.368,631cfc0e5d25218db9c7955faa402c1866f8afef4fcefb3162d1e58b5bc5b672,42,42,unwanted,next_tab@0.667,unwanted,42,next_tab@0.667,42,42,unwanted,next_tab@0.667,unwanted,42,next_tab@0.667
+lesco-cocina-1.mp4,signs,lesco,False,,,,1.722,dcd6bff97193bfd9f3709097a4602a324c57a407269d48dacac8bca3192f0819,54,52,quiet,,quiet,54,,54,52,quiet,,quiet,54,
+lesco-cocina-2.mp4,signs,lesco,False,,,,1.735,b0147fb49ecfc692710843dbd65ca7f992fdd292ca3090547f2b3c934cf9df20,53,53,quiet,,quiet,53,,53,53,quiet,,quiet,53,
+lesco-cocina-3.mp4,signs,lesco,False,,,,0.967,979419812a540855f91db79facfb28bd14c0ab096a802a31f1e506b77ea7329f,30,29,quiet,,quiet,30,,30,29,quiet,,quiet,30,
+lesco-desmayar-1.mp4,signs,lesco,False,,,,2.536,109cf14241842e3163ebdf36876c92042d06e0ee3264f0bdf2c9e1ab2d962741,77,51,quiet,,quiet,77,,77,51,quiet,,quiet,77,
+lesco-desmayar-3.mp4,signs,lesco,False,,,,2.903,9e1e67e38002b044c23ec7cd8ba06db30277722b4a0d7d2f9d3275834534da54,88,81,quiet,,quiet,88,,88,81,quiet,,quiet,88,
+lesco-dolorestomago-1.mp4,signs,lesco,False,,,,1.502,e59b473663b02a0f991098e998906edd497bcf3b3d1792ac8c1ac1fc372e9b96,46,46,unwanted,scroll_up@1.401,unwanted,46,scroll_up@1.401,46,46,unwanted,scroll_up@1.401,unwanted,46,scroll_up@1.401
+lesco-dolorestomago-2.mp4,signs,lesco,False,,,,1.6,90e71572ea4a7933fe434b29d892558fa81e3904c15a24eba8bc0ef2cd6ed334,41,41,unwanted,scroll_up@0.880 scroll_up@1.280 scroll_up@1.480,unwanted,41,scroll_up@0.880 scroll_up@1.280 scroll_up@1.480,41,41,unwanted,scroll_up@0.880 scroll_up@1.280 scroll_up@1.480,unwanted,41,scroll_up@0.880 scroll_up@1.280 scroll_up@1.480
+lesco-dolorestomago-3.mp4,signs,lesco,False,,,,1.435,11cca92b030547823eb73ba9aa19aea1bd5f2f01b06390289e02daedc5a69e6b,44,44,quiet,,quiet,44,,44,44,quiet,,quiet,44,
+lesco-ebrio-1.mp4,signs,lesco,False,,,,2.769,11b5ef01b51748e4d962cb018ea58b7ff11a154efd82f749e0d3c245f923b79c,84,82,unwanted,scroll_down@1.668 scroll_down@2.636,unwanted,84,scroll_down@1.668 scroll_down@2.636,84,82,unwanted,scroll_down@1.668 scroll_down@2.636,unwanted,84,scroll_down@1.668 scroll_down@2.636
+lesco-ebrio-2.mp4,signs,lesco,False,,,,1.2,f4ffd058df322b9ba8d475447f05e784e5a1cb1627a37bac567a88fcd09289f8,37,37,unwanted,scroll_down@0.300,unwanted,37,scroll_down@0.300,37,37,unwanted,scroll_down@0.300,unwanted,37,scroll_down@0.300
+lesco-ebrio-3.mp4,signs,lesco,False,,,,2.169,98f4ed2278182429cee28227ad5cd35006a36444d48cd8d6778b971dbe43a478,66,61,quiet,,quiet,66,,66,61,quiet,,quiet,66,
+lesco-ellos-1.mp4,signs,lesco,False,,,,1.4,1a19451842b8c8695c7688a9a56ad01b91b8b5549648169864d6a266c543e522,43,33,quiet,,quiet,43,,43,33,quiet,,quiet,43,
+lesco-ellos-2.mp4,signs,lesco,False,,,,1.467,eeffa3711f2c77c1169e57ee1fba5181ca1973c0ee9f0a4191c7b122ec92ea30,45,42,quiet,,quiet,45,,45,42,quiet,,quiet,45,
+lesco-ellos-3.mp4,signs,lesco,False,,,,1.333,c602ca64ac184c91409569d5c370bd91c119c86e26c77edb575d94e2f701cc38,41,41,quiet,,quiet,41,,41,41,quiet,,quiet,41,
+lesco-esposa-1.mp4,signs,lesco,False,,,,1.633,02816445ba4679c5b2127b9b2e5551ad9d01951e3bacbc9bce2ee44948d50e66,50,48,quiet,,quiet,50,,50,48,quiet,,quiet,50,
+lesco-esposa-2.mp4,signs,lesco,False,,,,2.336,3eaec738bebb288b01916cc0b75b30cd249d483095d6358a0da00afc4de14f15,71,66,quiet,,quiet,71,,71,66,quiet,,quiet,71,
+lesco-esposa-3.mp4,signs,lesco,False,,,,2.102,81da44f27e22a802dde7e2deacade4d5c1342094941c36c1686a1736a1a83b9d,64,61,quiet,,quiet,64,,64,61,quiet,,quiet,64,
+lesco-esposo-1.mp4,signs,lesco,False,,,,1.633,413bf2933d0f1e40922b275c84bc929afaf17971dec61516a82836958c9aa6cb,50,47,quiet,,quiet,50,,50,47,quiet,,quiet,50,
+lesco-esposo-2.mp4,signs,lesco,False,,,,1.702,545687cde571c5ff7d3e2dfb7ff085a0b9aaff073213d4f7a2a786211761c1cc,52,50,quiet,,quiet,52,,52,50,quiet,,quiet,52,
+lesco-esposo-3.mp4,signs,lesco,False,,,,1.3,fde5b863507fbd59ede8aeeb3bbbd68b7641b1aecd63ae25c2550a5dab6179fe,40,39,quiet,,quiet,40,,40,39,quiet,,quiet,40,
+lesco-fosforo-2.mp4,signs,lesco,False,,,,1.067,05afead4f4049f52a8a1ee4f4fc26f254d1546f8f396f708a4117a05eb607204,33,33,quiet,,quiet,33,,33,33,quiet,,quiet,33,
+lesco-fosforo-3.mp4,signs,lesco,False,,,,1.635,136f4c0ba26f1433cf9eefafae578c32ce9a7b3d0a33f14787991d02755ee0f0,50,42,quiet,,quiet,50,,50,42,quiet,,quiet,50,
+lesco-fuego-1.mp4,signs,lesco,False,,,,1.533,af819f5b3edcc285b513da366cf34395e359d9f07c212e30ac9938925888ae25,47,45,quiet,,quiet,47,,47,45,quiet,,quiet,47,
+lesco-fuego-2.mp4,signs,lesco,False,,,,1.267,eadb0eb2963b4c2832705414307edfcd008c71b1a901ec3f9bb31872ce28b0fa,39,37,quiet,,quiet,39,,39,37,quiet,,quiet,39,
+lesco-fuego-3.mp4,signs,lesco,False,,,,1.233,06ac92ec2d9e499c28d9304018ad04bf901d514d2acbf50b5fe6f1079fe74086,38,33,quiet,,quiet,38,,38,33,quiet,,quiet,38,
+lesco-hermana-1.mp4,signs,lesco,False,,,,1.933,9623dbea3ca992fd7aab985b9fee5ee59274f9e102e41fa0b4637e198dc1fb7c,59,54,quiet,,quiet,59,,59,54,quiet,,quiet,59,
+lesco-hermana-2.mp4,signs,lesco,False,,,,1.668,29b6f823fdf83adcfceed8b575b008f2a055dc1493260e6ca2eb578efafa391c,51,50,quiet,,quiet,51,,51,50,quiet,,quiet,51,
+lesco-hermana-3.mp4,signs,lesco,False,,,,1.5,ad531915ab08c1660a58498c63adbc44082d220520be8a1b9f6ec18bb604be29,46,46,quiet,,quiet,46,,46,46,quiet,,quiet,46,
+lesco-hijo-1.mp4,signs,lesco,False,,,,1.233,3125aee054bd0d18e2d4e62abdba3799341602c79eaa23624300e87bb6512452,38,35,quiet,,quiet,38,,38,35,quiet,,quiet,38,
+lesco-hijo-2.mp4,signs,lesco,False,,,,2.903,6016d0cf9893ff2354d53790dd55c1b87930a5a5614e6ff329440341851b4444,88,82,quiet,,quiet,88,,88,82,quiet,,quiet,88,
+lesco-hijo-3.mp4,signs,lesco,False,,,,1.917,eda492018ebb6eae0e8ede23ce5068f74baf508667b691539085cadc309891d2,47,47,unwanted,history_forward@0.500,unwanted,47,history_forward@0.500,47,47,unwanted,history_forward@0.500,unwanted,47,history_forward@0.500
+lesco-inconsciente-1.mp4,signs,lesco,False,,,,1.8,e97d5b6261e8818ae4680d860688503361961e6a701eb72e770abc760bb12cf6,55,50,unwanted,scroll_up@0.700,unwanted,55,scroll_up@0.700,55,50,unwanted,scroll_up@0.700,unwanted,55,scroll_up@0.700
+lesco-inconsciente-2.mp4,signs,lesco,False,,,,1.568,67aee508621e0fb5cf29a1e91fadcc86aea526e2e630cd19763598b192334c27,48,32,quiet,,quiet,48,,48,32,quiet,,quiet,48,
+lesco-llavecarro-1.mp4,signs,lesco,False,,,,1.56,300feb13d29cb0f28e91a58284bb578e2c19457afc536c8d0f6b85ee35a04289,40,40,quiet,,quiet,40,,40,40,quiet,,quiet,40,
+lesco-llavecarro-2.mp4,signs,lesco,False,,,,1.702,59a7cc3370cb736e2b33a12933c314e33b5006624f7448100307e6ee2f14d0a3,52,52,quiet,,quiet,52,,52,52,quiet,,quiet,52,
+lesco-llavecarro-3.mp4,signs,lesco,False,,,,2.402,b6edadf2d376ccbcfacb2b42811ef204d19dc0df28c63acc6e637c90d8c42680,73,68,quiet,,quiet,73,,73,68,quiet,,quiet,73,
+lesco-madre-1.mp4,signs,lesco,False,,,,1.6,3f191c526ead6a7671616ab8720be385e0738a5e8561f47b368363409907a2a0,49,49,quiet,,quiet,49,,49,49,quiet,,quiet,49,
+lesco-madre-2.mp4,signs,lesco,False,,,,1.535,abedce5340189624d015a0b1cf60771388f947b8b9712349d488e0e63df89ce7,47,43,quiet,,quiet,47,,47,43,quiet,,quiet,47,
+lesco-madre-3.mp4,signs,lesco,False,,,,1.12,99b951f9482f13ec7208b67e788e1f862312fa58db8f987fd963ef843a511f09,29,29,quiet,,quiet,29,,29,29,quiet,,quiet,29,
+lesco-mi-1.mp4,signs,lesco,False,,,,1.368,8510402c2e2e74e313c226cab95f1730f6b0c26cb62372eb703e5497ba538a6d,42,38,quiet,,quiet,42,,42,38,quiet,,quiet,42,
+lesco-mi-2.mp4,signs,lesco,False,,,,1.335,179bd5dbb2e59481b168c4e237537d7ca02dd2113b9631c3021bb054ea58fec2,41,37,quiet,,quiet,41,,41,37,quiet,,quiet,41,
+lesco-mi-3.mp4,signs,lesco,False,,,,1.083,6770014e177435eb842292b21a3b7d46559378f59d967eb5f3e600207bc48177,27,15,quiet,,quiet,27,,27,15,quiet,,quiet,27,
+lesco-muerto-1.mp4,signs,lesco,False,,,,1.869,9d109fbb711629f194be97c7a00446a0fbd939c8c0bbcc9bc95a08812d5b94ce,57,51,quiet,,quiet,57,,57,51,quiet,,quiet,57,
+lesco-muerto-2.mp4,signs,lesco,False,,,,1.583,6fa6fbea3762f32f775237b26dec39cdae47dc3dd2c85a10d87c1e5a2f3211c9,39,39,quiet,,quiet,39,,39,39,quiet,,quiet,39,
+lesco-muerto-3.mp4,signs,lesco,False,,,,1.635,4149f6ab95590f65b2f0cb13bd0735a412b10cdc47fd425b510e9736fa93145e,50,46,quiet,,quiet,50,,50,46,quiet,,quiet,50,
+lesco-nacerbebe-1.mp4,signs,lesco,False,,,,2.736,bec157874dbd38dfdb832f600f16e7ddda77a4c5cde060bdc18437d3efcb5b24,83,80,quiet,,quiet,83,,83,80,quiet,,quiet,83,
+lesco-nacerbebe-2.mp4,signs,lesco,False,,,,2.133,388ad289a5a1772210d03830a4fa5dcb79cf9abdc39f1d51d6e314c69ae7cb61,65,40,quiet,,quiet,65,,65,40,quiet,,quiet,65,
+lesco-nopermiso-1.mp4,signs,lesco,False,,,,2.302,c17562892be3acbcecc78c8e71ae8c22d59eede7d7c6d0a95a399144c9cf5d98,70,67,quiet,,quiet,70,,70,67,quiet,,quiet,70,
+lesco-nopermiso-3.mp4,signs,lesco,False,,,,1.7,7ad4fc48fbdb24987be9b30984055db5e4a2b53183bd4ba9190f13ced009d3b8,52,52,quiet,,quiet,52,,52,52,quiet,,quiet,52,
+lesco-padre-1.mp4,signs,lesco,False,,,,1.768,f1f4d64aa4dc369c6f624a849ea253de01d5c184e03fd5f0151fa4704da470ce,54,50,quiet,,quiet,54,,54,50,quiet,,quiet,54,
+lesco-padre-2.mp4,signs,lesco,False,,,,1.267,d2145dded2f46410461662e25111512a7e03899b99ce2967088cf7fb87945277,39,39,quiet,,quiet,39,,39,39,quiet,,quiet,39,
+lesco-padre-3.mp4,signs,lesco,False,,,,1.502,e9c5c6a84bedbfe2ffa84667aa8aad972d0fb302e55caf8f31daaffc566ceb5c,46,43,unwanted,scroll_up@1.101 scroll_up@1.268 scroll_up@1.435,unwanted,46,scroll_up@1.101 scroll_up@1.268 scroll_up@1.435,46,43,unwanted,scroll_up@1.101 scroll_up@1.268 scroll_up@1.435,unwanted,46,scroll_up@1.101 scroll_up@1.268 scroll_up@1.435
+lesco-personaacostada-1.mp4,signs,lesco,False,,,,1.0,6d519ec6ff8e57ec31e7aeddf0fb39dd77cca13fefdc068356318571585c824a,26,26,quiet,,quiet,26,,26,26,quiet,,quiet,26,
+lesco-personaacostada-2.mp4,signs,lesco,False,,,,1.435,b98637922e84914eb44e7c61b4b4e538ceb0a34ca28ce17adbab420fde6e7498,44,42,quiet,,quiet,44,,44,42,quiet,,quiet,44,
+lesco-personaacostada-3.mp4,signs,lesco,False,,,,2.536,6dfc222136f050b5bc9e9fb2f0d309cbd7bf472fd6f42b2b94cf0cd51dcd482f,77,69,quiet,,quiet,77,,77,69,quiet,,quiet,77,
+lesco-pistola-1.mp4,signs,lesco,False,,,,1.433,5e6093bed68d56d6291fbb1e661c04f1c57aa8445744e0ab4548a87aaa652b99,44,44,unwanted,scroll_up@1.100 scroll_up@1.400,unwanted,44,scroll_up@1.100 scroll_up@1.400,44,44,unwanted,scroll_up@1.100 scroll_up@1.400,unwanted,44,scroll_up@1.100 scroll_up@1.400
+lesco-pistola-2.mp4,signs,lesco,False,,,,1.333,49633449fa1853bb51d1cffc3ecc70a90d9bb0d7368d067490b455a5f9b0f734,41,41,quiet,,quiet,41,,41,41,quiet,,quiet,41,
+lesco-pistola-3.mp4,signs,lesco,False,,,,1.835,e403cecae036f931c954a2b2c1905288c73e32223291aad5a102310b154fb12d,56,56,unwanted,scroll_up@0.601,unwanted,56,scroll_up@0.601,56,56,unwanted,scroll_up@0.601,unwanted,56,scroll_up@0.601
+lesco-talar-1.mp4,signs,lesco,False,,,,1.835,636839bd311f5de746a5f27d0687621c127ff44a4f19a98f7f9d0b025710efff,56,56,quiet,,quiet,56,,56,56,quiet,,quiet,56,
+lesco-talar-2.mp4,signs,lesco,False,,,,1.233,e7f2aa5eed2d7d2a5388022bbc35711c0c5cbab04cef92ae15bfb78cd36cddb6,38,2,quiet,,quiet,38,,38,2,quiet,,quiet,38,
+lesco-talar-3.mp4,signs,lesco,False,,,,1.867,90d08a2efae654fbe0838c67fbb4a5174f8bf713dd1168d931218946b1d897b7,57,55,quiet,,quiet,57,,57,55,quiet,,quiet,57,
+lesco-tener-1.mp4,signs,lesco,False,,,,1.7,8bc43616013a64d35e6fcc81605141d4a3c50971602387d40e699d681ac7c09d,52,52,quiet,,quiet,52,,52,52,quiet,,quiet,52,
+lesco-tener-2.mp4,signs,lesco,False,,,,1.535,81f6c55eff7633e9b43adccefdeff61f3d01cca70626911abc3c1c2b0b2b9b74,47,46,quiet,,quiet,47,,47,46,quiet,,quiet,47,
+lesco-tener-3.mp4,signs,lesco,False,,,,1.3,f8704fc18122e75f2320cac2633ffaca243056ca276cd5166725b1db0c0cdeae,40,40,quiet,,quiet,40,,40,40,quiet,,quiet,40,
+lesco-tio-1.mp4,signs,lesco,False,,,,1.969,de6f0434e45b9f6fd7262dd9f3a54efcf4386b08a3d47c90469d72ad073fcaad,60,57,quiet,,quiet,60,,60,57,quiet,,quiet,60,
+lesco-tio-2.mp4,signs,lesco,False,,,,1.333,e4bba6dca5e12b2f1228ccf35c39443f5c1523f8b1c00c77ece7db67b9df43eb,41,40,quiet,,quiet,41,,41,40,quiet,,quiet,41,
+lesco-vecino-1.mp4,signs,lesco,False,,,,2.233,65fe8258d7eb1559107d2582cf9e26ed66787ace55e90b11d67df7a55f730259,68,68,quiet,,quiet,68,,68,68,quiet,,quiet,68,
+lesco-vecino-2.mp4,signs,lesco,False,,,,1.3,6e3002c0b9c9ebff48d2699f7dbcfb304185ff80064c45b59a50914710e41623,40,40,unwanted,history_forward@1.033,unwanted,40,history_forward@1.033,40,40,unwanted,history_forward@1.033,unwanted,40,history_forward@1.033
+lesco-vecino-3.mp4,signs,lesco,False,,,,1.802,3d8cc74a259b385448e41d758b59df1733f2c850bcc863188735a829d9c4a61d,55,55,quiet,,quiet,55,,55,55,quiet,,quiet,54,
+lesco-veneno-1.mp4,signs,lesco,False,,,,1.4,5518594a4aa25688753d4f6c5cfa0cb7bf8bd7b481d367eb1e6d838cb8bca960,43,43,quiet,,quiet,43,,43,43,quiet,,quiet,43,
+lesco-veneno-2.mp4,signs,lesco,False,,,,1.4,d23cffb4237b436d87434df79e91cb4dc2b67d48a6aa634917117b5dd0f07d5b,36,36,quiet,,quiet,36,,36,36,quiet,,quiet,36,
+lesco-veneno-3.mp4,signs,lesco,False,,,,1.902,645f3e0fdc9657c3aacf0cd3df8ec81cc2d25e3ddf6805a55c029bff198f7912,58,58,quiet,,quiet,58,,58,58,quiet,,quiet,58,
+lesco-violento-1.mp4,signs,lesco,False,,,,1.535,62a938efc588c4a7de3c5b1beb84ded8dbd13104d5d4e944c1f302889826f387,47,44,quiet,,quiet,47,,47,44,quiet,,quiet,47,
+lesco-violento-3.mp4,signs,lesco,False,,,,1.602,bf2d4c8972add69c34f4c68a1a330b60a97eb42ba81f9c960470f9b0a9204c4e,49,45,quiet,,quiet,49,,49,45,quiet,,quiet,49,
+lesco-vomitar-1.mp4,signs,lesco,False,,,,1.733,fbf2bb1d9e60a408c779b79d8e6939b0a4adf244b5170f3fe811cf137b2df277,53,52,quiet,,quiet,53,,53,52,quiet,,quiet,53,
+lesco-vomitar-2.mp4,signs,lesco,False,,,,1.735,4f89dbfcbcd357ff78ff6775a88414d1551341e26be5f752d4451ba8e189996b,53,47,quiet,,quiet,53,,53,47,quiet,,quiet,53,
+lesco-yo-1.mp4,signs,lesco,False,,,,1.168,ffa865514f7c78a7c17b721eaff85080e8e5e63ece3cd8f60f60e52495a4363e,36,33,unwanted,scroll_up@0.834 scroll_up@1.001,unwanted,36,scroll_up@0.834 scroll_up@1.001,36,33,unwanted,scroll_up@0.834 scroll_up@1.001,unwanted,36,scroll_up@0.834 scroll_up@1.001
+lesco-yo-2.mp4,signs,lesco,False,,,,0.6,46273b5a67b532b34f083b514426279c9d9972bac7186ea8972c91ccfab53463,16,12,quiet,,quiet,16,,16,12,quiet,,quiet,16,
+lesco-yo-3.mp4,signs,lesco,False,,,,1.0,b58bb97d11cf1a5ea27132b05a5b0e840c3729c07179c8227bf0281dcd13249b,26,21,quiet,,quiet,26,,26,21,quiet,,quiet,26,
+lsm-s20-j-1.mp4,signs,lsm,False,,,,0.584,7bbd9defc12515f00ed5b384e0b893f94841c034666141a49a8ccf980c3ab740,36,36,quiet,,quiet,36,,36,36,quiet,,quiet,36,
+lsm-s20-j-2.mp4,signs,lsm,False,,,,0.884,7eab48311e4350023e3c2222e089035c61097d22625a8f823b2755474748cccd,54,46,unwanted,scroll_down@0.250,unwanted,54,scroll_down@0.250,54,46,unwanted,scroll_down@0.250,unwanted,54,scroll_down@0.250
+lsm-s20-j-3.mp4,signs,lsm,False,,,,0.596,1ab99c50fbe577a17bb90634d5b8d61fc3125ccc5ddd804c5af09d4fd9cd8ce2,36,28,quiet,,quiet,36,,36,28,quiet,,quiet,36,
+lsm-s20-j-4.mp4,signs,lsm,False,,,,0.692,9e07759c53a935d29e229bdcad2d2313030d83c7ab168fc5782dfd68a9041c29,42,42,quiet,,quiet,42,,42,42,quiet,,quiet,42,
+lsm-s20-j-5.mp4,signs,lsm,False,,,,0.988,96ba4901b540c5bbc84fabb1dc8c49547ac1c9988e5f790f2c2578ea0547971a,60,45,unwanted,scroll_down@0.251,unwanted,60,scroll_down@0.251,60,45,unwanted,scroll_down@0.251,unwanted,60,scroll_down@0.251
+lsm-s20-k-1.mp4,signs,lsm,False,,,,0.684,d05bb8c0b2afaac0c1642c6632dee14b6f1b5e2085351fa6b37fe30689317c95,42,42,quiet,,quiet,42,,42,42,quiet,,quiet,42,
+lsm-s20-k-2.mp4,signs,lsm,False,,,,1.084,6f192c3ba56adfc1661a251653e832f8c54fa6719d5564997be8491445d71ab3,66,66,unwanted,scroll_up@0.968,unwanted,66,scroll_up@0.968,66,66,unwanted,scroll_up@0.968,unwanted,66,scroll_up@0.968
+lsm-s20-k-3.mp4,signs,lsm,False,,,,0.793,31b8f992a59d3a7ce1a5dace01b1e9e68ae863aa6b6daa8c219f50a13a923d17,48,48,quiet,,quiet,48,,48,48,quiet,,quiet,48,
+lsm-s20-k-4.mp4,signs,lsm,False,,,,0.979,da27b3dedb31c2a9883f7040debeca5b85613e5cef4a6b77aecdd1fd2ee205c8,59,59,unwanted,scroll_up@0.962,unwanted,59,scroll_up@0.962,59,59,unwanted,scroll_up@0.962,unwanted,59,scroll_up@0.962
+lsm-s20-k-5.mp4,signs,lsm,False,,,,0.995,cd28ddf53ba5cd4adb2f57127128685be29e4c63ee7cf1df75949d29f517da92,60,59,unwanted,scroll_up@0.962,unwanted,60,scroll_up@0.962,60,59,unwanted,scroll_up@0.962,unwanted,60,scroll_up@0.962
+lsm-s20-q-1.mp4,signs,lsm,False,,,,2.8,6ec50a12280385b4c7ad3e7b5e8f91f72d5fafe15db93c65e2d0a6ed82e08ba4,169,167,quiet,,quiet,169,,169,167,quiet,,quiet,169,
+lsm-s20-q-2.mp4,signs,lsm,False,,,,1.933,ad35d2e799923e9e2a6ecec7b81a19d200fe836b0c96a6723b8fa34e41fb9f07,117,117,quiet,,quiet,117,,117,117,quiet,,quiet,117,
+lsm-s20-q-3.mp4,signs,lsm,False,,,,2.15,448c4f8a14d23602ae820fc00c9efae19fb9d536014801baf205613ce1a232be,130,129,quiet,,quiet,130,,130,129,quiet,,quiet,130,
+lsm-s20-q-4.mp4,signs,lsm,False,,,,1.767,99db384c4c36cc648f4d833d3888c565729d170a421deb99ab5e9f082f1766e7,107,107,quiet,,quiet,107,,107,107,quiet,,quiet,107,
+lsm-s20-q-5.mp4,signs,lsm,False,,,,2.1,a425aa4e8affe6be0db5d8b62c105a28550f7e7207668ccd4416f381b6160172,127,127,quiet,,quiet,127,,127,127,quiet,,quiet,127,
+lsm-s20-x-1.mp4,signs,lsm,False,,,,2.667,75005adfdc2358b62cf703dc62f1fcd88ffcde49f2e6ec6b99b058e5465431bc,161,161,quiet,,quiet,161,,161,161,quiet,,quiet,161,
+lsm-s20-x-2.mp4,signs,lsm,False,,,,2.1,a75561a13672aa1d5b4c9194250ec6d9be238411444f74966902ef9d9be1281e,127,127,quiet,,quiet,127,,127,127,quiet,,quiet,127,
+lsm-s20-x-3.mp4,signs,lsm,False,,,,2.067,62bb145cabc98c295dcb2aec7333faa308006fad7c529391d9f4e61f0d86f9d8,125,125,quiet,,quiet,125,,119,119,quiet,,quiet,125,
+lsm-s20-x-4.mp4,signs,lsm,False,,,,1.633,153465074696dd008384246be881baae36c4e6205a3b9abed1e1a38328a9b955,99,99,unwanted,scroll_up@1.333 scroll_up@1.500,unwanted,99,scroll_up@1.333 scroll_up@1.500,99,99,unwanted,scroll_up@1.333 scroll_up@1.500,unwanted,99,scroll_up@1.333 scroll_up@1.500
+lsm-s20-x-5.mp4,signs,lsm,False,,,,1.917,8bdd5f6645eead63115713fd25d7ec3663a2e06d9166e63f4aa085ef4d4006b1,116,116,quiet,,quiet,116,,116,116,quiet,,quiet,116,
+lsm-s20-z-1.mp4,signs,lsm,False,,,,2.15,96df8d57b5147c547ec6aeefd30bf3c302d6c2f2ab1d47249f378522a46c799f,130,51,quiet,,quiet,130,,130,51,quiet,,quiet,130,
+lsm-s20-z-2.mp4,signs,lsm,False,,,,1.1,abdf3c1c9c3eff4688b572358e4b87cdd89a2f5ca35cdf09a8f0ded05b9fe6c5,67,44,quiet,,quiet,67,,67,44,quiet,,quiet,67,
+lsm-s20-z-3.mp4,signs,lsm,False,,,,1.85,df9389295bafba75277055c6c58827e450762e76cd6880582853897cfdf4282b,112,50,quiet,,quiet,112,,112,50,quiet,,quiet,112,
+lsm-s20-z-4.mp4,signs,lsm,False,,,,1.467,6538a9cb5e13e634b117ac9e9db18590cd714db0964f1cf6db362e6d13b8ca7d,89,54,quiet,,quiet,89,,89,54,quiet,,quiet,89,
+lsm-s20-z-5.mp4,signs,lsm,False,,,,1.967,da872422fd8c7220a2a041334a8a181e69b53282cda36123d4df1324a34f4ba5,119,60,quiet,,quiet,119,,119,60,quiet,,quiet,118,
+lsm-s20-nn-1.mp4,signs,lsm,False,,,,2.7,ea83960d9d3263c310a3abfb06e89380c4cc047b1b7a3a9d262ed2d4760b63f9,163,154,quiet,,quiet,163,,163,154,quiet,,quiet,163,
+lsm-s20-nn-2.mp4,signs,lsm,False,,,,2.717,d32ae079d94a39fb4355d08c4e7edc1a30217271c4f5dcee97b1c5bd630de569,164,161,quiet,,quiet,164,,164,161,quiet,,quiet,164,
+lsm-s20-nn-3.mp4,signs,lsm,False,,,,2.833,5b47928bf8f19ebc0ee49406fcdfd6a78afe2e62d0f1bd3f13f60c9066fa34c9,171,166,quiet,,quiet,171,,171,166,quiet,,quiet,171,
+lsm-s20-nn-4.mp4,signs,lsm,False,,,,2.283,8aea5d7125501b573725f08af994c8107196d103addbb2122a253816bac65f23,138,132,quiet,,quiet,138,,138,132,quiet,,quiet,138,
+lsm-s20-nn-5.mp4,signs,lsm,False,,,,2.05,190d4338287b61e54cd7407c015d949e9bf2498d1e9aedda3b30007d2b5ae69c,124,116,quiet,,quiet,124,,124,116,quiet,,quiet,124,
+lsm-s21-j-1.mp4,signs,lsm,False,,,,1.485,4e2a0c5197669dfa870824b037f9196411d34095057fa6a0e392496a20f4f863,90,90,unwanted,scroll_down@1.485,unwanted,90,scroll_down@1.485,90,90,unwanted,scroll_down@1.485,unwanted,90,scroll_down@1.485
+lsm-s21-j-2.mp4,signs,lsm,False,,,,1.385,8bebb580c4a6c1628801aa3b6280e67e7ecdf915beb08184648b39c22d53f4a9,84,82,unwanted,scroll_down@0.250 scroll_down@1.201 scroll_down@1.368,unwanted,84,scroll_down@0.250 scroll_down@1.201 scroll_down@1.368,84,82,unwanted,scroll_down@0.250 scroll_down@1.201 scroll_down@1.368,unwanted,84,scroll_down@0.250 scroll_down@1.201 scroll_down@1.368
+lsm-s21-j-3.mp4,signs,lsm,False,,,,1.38,f3d36d811fcd672ac262281e09f06984a0d70e5594925683e47705359ef3e72e,83,83,unwanted,scroll_down@0.252 scroll_down@1.380,unwanted,83,scroll_down@0.252 scroll_down@1.380,83,83,unwanted,scroll_down@0.252 scroll_down@1.380,unwanted,83,scroll_down@0.252 scroll_down@1.380
+lsm-s21-j-4.mp4,signs,lsm,False,,,,1.316,63a4aafdc1c67a8fea43acd79e8a01f50e84a19cbbcf2dfbe49da8bad1a04c89,78,77,unwanted,scroll_down@0.256 scroll_down@1.316,unwanted,78,scroll_down@0.256 scroll_down@1.316,78,77,unwanted,scroll_down@0.256 scroll_down@1.316,unwanted,78,scroll_down@0.256 scroll_down@1.316
+lsm-s21-j-5.mp4,signs,lsm,False,,,,1.292,d929087e15489942bfca7e0d15af4ccf6df88eafc3205525cf7cd9f99729ed7b,78,75,quiet,,quiet,78,,78,75,quiet,,quiet,78,
+lsm-s21-k-1.mp4,signs,lsm,False,,,,1.785,bd766499818613441a2eb3572a840ab1130e29651752c915189688218b6d7a84,108,102,unwanted,scroll_up@0.250,unwanted,108,scroll_up@0.250,108,102,unwanted,scroll_up@0.250,unwanted,108,scroll_up@0.250
+lsm-s21-k-2.mp4,signs,lsm,False,,,,1.28,c761dff065e7731af241bdf2183a1b70e4a3cb5fe18e92b5e0b63dca07a3d88e,77,74,quiet,,quiet,77,,77,74,quiet,,quiet,77,
+lsm-s21-k-3.mp4,signs,lsm,False,,,,1.38,ac7ffea93c51fb0434826bf51180d4734a3a8d0bedfc22121a52f4a50de947eb,83,82,unwanted,scroll_up@0.252,unwanted,83,scroll_up@0.252,83,82,unwanted,scroll_up@0.252,unwanted,83,scroll_up@0.252
+lsm-s21-k-4.mp4,signs,lsm,False,,,,0.992,5e9418afa45ae919b7081a1ffcc48d4f935695a61b91da94d343f065355679bd,60,58,quiet,,quiet,60,,60,58,quiet,,quiet,60,
+lsm-s21-k-5.mp4,signs,lsm,False,,,,1.092,4093ac2f411b8282229fb9040dd7a79b11cfbc6097336b8d8472e0bcff82878c,66,65,quiet,,quiet,66,,66,65,quiet,,quiet,66,
+lsm-s21-q-1.mp4,signs,lsm,False,,,,1.685,f3cdeccff1a40b03df5dcfba8a1968413a092e97d89b20505307e890461dad04,102,100,quiet,,quiet,102,,102,100,quiet,,quiet,102,
+lsm-s21-q-2.mp4,signs,lsm,False,,,,1.6,730b5996e6cdf2d824487eb99b87f8c74dfa99b97114bf68cc902958b10b0127,96,96,quiet,,quiet,96,,96,96,quiet,,quiet,96,
+lsm-s21-q-3.mp4,signs,lsm,False,,,,1.318,55b9f2fb58c3ccf6898f0de1b67939cb466a731fb10c238381e6062e6e4c7a5e,78,78,quiet,,quiet,78,,78,78,quiet,,quiet,78,
+lsm-s21-q-4.mp4,signs,lsm,False,,,,1.395,3bee3d7d2b8f172fc0ca3b66d5216cc83742b8a8f8f895e6fc2c226effc8406f,84,84,quiet,,quiet,84,,84,84,quiet,,quiet,84,
+lsm-s21-q-5.mp4,signs,lsm,False,,,,1.491,479b6c9eda5371dbb5a2f6fb1d856b37e23e2a9c75debb78120c964491aaa3a8,90,90,quiet,,quiet,90,,90,90,quiet,,quiet,90,
+lsm-s21-x-1.mp4,signs,lsm,False,,,,2.083,b833fc26d0b8c8a20491da902a316109624496a8255878c2658ef8609eee2ee2,125,125,unwanted,scroll_up@0.252 scroll_up@0.924 scroll_up@1.932,unwanted,125,scroll_up@0.252 scroll_up@0.924 scroll_up@1.932,125,125,unwanted,scroll_up@0.252 scroll_up@0.924 scroll_up@1.932,unwanted,125,scroll_up@0.252 scroll_up@0.924 scroll_up@1.932
+lsm-s21-x-2.mp4,signs,lsm,False,,,,1.485,039716eb510ac0220f62634cc513d695cffb4c064f3e031460f51ebc8159abae,90,90,unwanted,scroll_up@1.151 scroll_up@1.318 scroll_up@1.485,unwanted,90,scroll_up@1.151 scroll_up@1.318 scroll_up@1.485,90,90,unwanted,scroll_up@1.151 scroll_up@1.318 scroll_up@1.485,unwanted,90,scroll_up@1.151 scroll_up@1.318 scroll_up@1.485
+lsm-s21-x-3.mp4,signs,lsm,False,,,,1.881,f869e9d81be96cb906c63e7d60901108559326c1299305e38217d45df1eebafb,113,113,quiet,,quiet,113,,113,113,quiet,,quiet,113,
+lsm-s21-x-4.mp4,signs,lsm,False,,,,1.521,e866aefd9e67699be7bbdd5df2f81165bd1b924324e5a3a44962c03770f29e8e,90,90,quiet,,quiet,90,,90,90,quiet,,quiet,90,
+lsm-s21-x-5.mp4,signs,lsm,False,,,,2.02,85e01bba799b0861188897602949e4b3d35319aad762c8033e95fc2eed38b67f,120,120,unwanted,scroll_up@0.764 scroll_up@0.933,unwanted,120,scroll_up@0.764 scroll_up@0.933,120,120,unwanted,scroll_up@0.764 scroll_up@0.933,unwanted,120,scroll_up@0.764 scroll_up@0.933
+lsm-s21-z-1.mp4,signs,lsm,False,,,,2.382,f99a0a330f9b4cf82c2693edf395629234a59974dc029d3f5d36fa35049aea7d,143,143,unwanted,scroll_up@0.252 scroll_up@0.419 scroll_up@0.587,unwanted,143,scroll_up@0.252 scroll_up@0.419 scroll_up@0.587,143,143,unwanted,scroll_up@0.252 scroll_up@0.419 scroll_up@0.587,unwanted,143,scroll_up@0.252 scroll_up@0.419 scroll_up@0.587
+lsm-s21-z-2.mp4,signs,lsm,False,,,,1.699,553f883f03327896346b3a5d6148303a234de60ac127aa079d5a1861c6830ca1,102,102,unwanted,scroll_up@0.252,unwanted,102,scroll_up@0.252,102,102,unwanted,scroll_up@0.252,unwanted,102,scroll_up@0.252
+lsm-s21-z-3.mp4,signs,lsm,False,,,,1.794,d452c4de770f980ffbf9a342408e7bba2a03468feafc60194bcf4a8712d01482,108,108,quiet,,quiet,108,,108,108,quiet,,quiet,108,
+lsm-s21-z-4.mp4,signs,lsm,False,,,,1.819,f970bed7d3db135d7068ff81f531cc56946e34f0cf8da083601e29c33f5376ef,108,108,unwanted,scroll_up@0.255 scroll_up@0.425,unwanted,108,scroll_up@0.255 scroll_up@0.425,108,108,unwanted,scroll_up@0.255 scroll_up@0.425,unwanted,108,scroll_up@0.255 scroll_up@0.425
+lsm-s21-z-5.mp4,signs,lsm,False,,,,1.49,4220ffb09dbc26cb4fb851017d54601dd22115dd593b802cfaea3543fa58f8e9,90,90,quiet,,quiet,90,,90,90,quiet,,quiet,90,
+lsm-s21-nn-1.mp4,signs,lsm,False,,,,1.285,20d9cf6f2c7c1ebc7bff004f7e2ff64b822885ae1866c46a4d876dce7a3c3d0b,78,66,quiet,,quiet,78,,78,66,quiet,,quiet,78,
+lsm-s21-nn-2.mp4,signs,lsm,False,,,,1.479,b8eb06efee226b51b18f8dc0fbe55ff4de01ef5ced8d4d8ec44acf62701518f7,89,81,quiet,,quiet,89,,89,81,quiet,,quiet,89,
+lsm-s21-nn-3.mp4,signs,lsm,False,,,,1.482,5368671717d309063b0045e76159698850f63b5065170758853e34863c7a39b4,89,79,quiet,,quiet,89,,89,79,quiet,,quiet,89,
+lsm-s21-nn-4.mp4,signs,lsm,False,,,,1.491,2725e6d3d03bb9e58854e5ee894bbaa83db1655bc1933d47b3251f0401946766,90,81,quiet,,quiet,90,,90,81,quiet,,quiet,90,
+lsm-s21-nn-5.mp4,signs,lsm,False,,,,1.394,a63a0c3c8ccaa9400b521175f4b206c04c3e4a5a41748e289e7781ffee5d6851,84,77,quiet,,quiet,84,,84,77,quiet,,quiet,84,
+arabic-ab-1.mp4,signs,arabic,False,,,,2.42,dd2b6f365da465e6e7d723998b4cdff9dfabcc63f6b824445e41ff80115903f1,52,34,quiet,,unwanted,52,history_forward@2.022,52,34,quiet,,unwanted,52,history_forward@2.022
+arabic-ab-11.mp4,signs,arabic,False,,,,2.329,2c7cecb7255fb2bf26d97c75f4f9f1bab5b108da9efb8dff28e493f54014c76c,59,34,quiet,,quiet,59,,59,34,quiet,,quiet,59,
+arabic-ab-16.mp4,signs,arabic,False,,,,4.246,fbd367d4070cc3df76322bb734ae57a81f4cced4f4d24a589baba73e820aada4,111,37,quiet,,quiet,111,,111,37,quiet,,quiet,111,
+arabic-ab-21.mp4,signs,arabic,False,,,,0.993,281d401aac556665b8cb3aef5731cd91b0f160f9f9cb37c0007863207ffaed27,31,13,quiet,,quiet,31,,31,13,quiet,,quiet,31,
+arabic-ab-6.mp4,signs,arabic,False,,,,2.841,21cc8d1741541ba667fd804e0a7edfd7f771a2f8f1dd7338a02060fd0eefec86,61,31,quiet,,quiet,61,,61,31,quiet,,quiet,61,

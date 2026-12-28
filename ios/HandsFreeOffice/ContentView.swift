@@ -1,275 +1,301 @@
-//
-//  ContentView.swift
-//  HandsFreeOffice
-//
-//  Created by Praniil Nagaraj on 9/20/25.
-//
-
+import AVFAudio
 import SwiftUI
 
-// MARK: - Liquid Glass Button
-struct GlassButtonStyle: ButtonStyle {
-    var isProminent: Bool = false
-    func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-        return configuration.label
-            .font(.title3)
-            .frame(width: 56, height: 56)
-            .background(
-                ZStack {
-                    // frosted pill
-                    RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.ultraThinMaterial)
-                    // liquid sheen
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(LinearGradient(colors: [Color.white.opacity(0.25), Color.white.opacity(0.05)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .blur(radius: 8)
-                    // tint for prominent
-                    if isProminent {
-                        LinearGradient(colors: [Color.accentColor.opacity(0.35), Color.accentColor.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    }
-                }
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(
-                // gradient stroke + inner highlight
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(LinearGradient(colors: [Color.white.opacity(0.6), Color.white.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
-                    .blendMode(.overlay)
-            )
-            .shadow(color: (isProminent ? Color.accentColor : Color.black).opacity(isProminent ? 0.25 : 0.10), radius: isProminent ? 16 : 10, x: 0, y: 10)
-            .scaleEffect(pressed ? 0.96 : 1.0)
-            .animation(.spring(response: 0.28, dampingFraction: 0.8), value: pressed)
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .padding(2)
-    }
-}
-
-struct GlassCard<CardContent: View>: View {
-    let content: CardContent
-    init(@ViewBuilder content: () -> CardContent) { self.content = content() }
-    var body: some View {
-        content
-            .padding(16)
-            .frame(maxWidth: .infinity)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .stroke(LinearGradient(colors: [Color.white.opacity(0.55), Color.white.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .stroke(Color.black.opacity(0.08), lineWidth: 1)
-                        .blur(radius: 1)
-                        .offset(y: 1)
-                        .mask(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)))
-                }
-            )
-    }
-}
-
-// MARK: - Animated Liquid Background
-struct LiquidBackground: View {
-    var body: some View {
-        TimelineView(.animation) { timeline in
-            // Drive animation from the timeline's date without mutating view state
-            let t = CGFloat(timeline.date.timeIntervalSinceReferenceDate)
-            ZStack {
-                LinearGradient(colors: [Color(.systemBackground), Color.accentColor.opacity(0.05)],
-                               startPoint: .topLeading,
-                               endPoint: .bottomTrailing)
-                    .ignoresSafeArea()
-                Circle()
-                    .fill(RadialGradient(colors: [Color.accentColor.opacity(0.35), .clear],
-                                          center: .center,
-                                          startRadius: 0,
-                                          endRadius: 220))
-                    .frame(width: 440, height: 440)
-                    .blur(radius: 60)
-                    .offset(x: sin(t) * 120, y: cos(t * 0.8) * 140)
-                Circle()
-                    .fill(RadialGradient(colors: [Color.purple.opacity(0.28), .clear],
-                                          center: .center,
-                                          startRadius: 0,
-                                          endRadius: 240))
-                    .frame(width: 420, height: 420)
-                    .blur(radius: 70)
-                    .offset(x: cos(t * 0.6) * -130, y: sin(t * 0.9) * 150)
-            }
-        }
-    }
-}
-
-struct StatusPill: View {
-    let title: String
-    let systemImage: String
-    let isOn: Bool
-    var body: some View {
-        HStack(spacing: 6) {
-            Image(systemName: systemImage)
-                .imageScale(.small)
-            Text(title)
-                .font(.caption)
-                .monospaced()
-        }
-        .padding(.vertical, 6)
-        .padding(.horizontal, 10)
-        .background((isOn ? Color.green : Color.gray).opacity(0.15))
-        .foregroundStyle(isOn ? Color.green : Color.secondary)
-        .clipShape(Capsule())
-        .overlay(Capsule().stroke((isOn ? Color.green : Color.secondary).opacity(0.25), lineWidth: 1))
-    }
-}
-
-// MARK: - Main View
 struct ContentView: View {
-    @StateObject var streamer = MotionSpeechStreamer()
+    @State private var streamer = MotionSpeechStreamer()
+    @State private var panel: Panel?
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private enum Panel: String, Identifiable {
+        case guide, diagnostics
+        var id: String { rawValue }
+    }
 
     var body: some View {
-        ZStack {
-            LiquidBackground()
-
+        VStack(spacing: 0) {
+            header
+                .padding(.horizontal, 20)
+                .padding(.vertical, 8)
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    header
-
-                    // Status row=
-                    GlassCard {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack(spacing: 10) {
-                                StatusPill(title: streamer.connectionStatus, systemImage: "antenna.radiowaves.left.and.right", isOn: streamer.connectionStatus.lowercased().contains("connected"))
-                                StatusPill(title: streamer.isListening ? "listening" : "idle", systemImage: "mic", isOn: streamer.isListening)
-                                StatusPill(title: streamer.isMotionActive ? "motion on" : "motion off", systemImage: "figure.walk.motion", isOn: streamer.isMotionActive)
-                                StatusPill(title: streamer.isGesturesOn ? "gestures on" : "gestures off", systemImage: "hand.point.up.left", isOn: streamer.isGesturesOn)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            Text("hands-free controls for your Mac")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-
-                    // Controls grid
-                    VStack(spacing: 16) {
-                        GlassCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text("voice control").font(.headline)
-                                HStack(alignment: .center) {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(streamer.isListening ? "listening" : "idle")
-                                            .font(.subheadline)
-                                        Text(streamer.isListening ? "tap to stop" : "tap to start")
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Button {
-                                        streamer.isListening ? streamer.stopListening() : streamer.startListening()
-                                    } label: {
-                                        Image(systemName: streamer.isListening ? "mic.slash.fill" : "mic.fill")
-                                            .symbolRenderingMode(.hierarchical)
-                                    }
-                                    .buttonStyle(GlassButtonStyle(isProminent: true))
-                                    .accessibilityLabel(streamer.isListening ? "stop voice listening" : "start voice listening")
-                                }
-                            }
-                        }
-
-                        GlassCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text("motion control").font(.headline)
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(streamer.isMotionActive ? "motion on" : "motion off")
-                                            .font(.subheadline)
-                                        Text(streamer.isMotionActive ? "tap to stop" : "tap to start")
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Button {
-                                        streamer.isMotionActive ? streamer.stopMotion() : streamer.startMotion()
-                                    } label: {
-                                        Image(systemName: streamer.isMotionActive ? "pause.circle.fill" : "play.circle.fill")
-                                            .symbolRenderingMode(.hierarchical)
-                                    }
-                                    .buttonStyle(GlassButtonStyle())
-                                    .accessibilityLabel(streamer.isMotionActive ? "stop motion" : "start motion")
-                                }
-                            }
-                        }
-
-                        GlassCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text("hand gestures").font(.headline)
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(streamer.isGesturesOn ? "gestures on" : "gestures off")
-                                            .font(.subheadline)
-                                        Text(streamer.isGesturesOn ? "tap to stop" : "tap to start")
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Button {
-                                        let enable = !streamer.isGesturesOn
-                                        streamer.sendJSON(["type": "gesture", "kind": "gestures_toggle", "enabled": enable])
-                                        streamer.isGesturesOn = enable
-                                    } label: {
-                                        Image(systemName: streamer.isGesturesOn ? "hand.raised.slash.fill" : "hand.raised.fill")
-                                            .symbolRenderingMode(.hierarchical)
-                                    }
-                                    .buttonStyle(GlassButtonStyle())
-                                    .accessibilityLabel(streamer.isGesturesOn ? "disable hand gestures" : "enable hand gestures")
-                                }
-                            }
-                        }
-                    }
-
-                    // Quick tips
-                    GlassCard {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("try saying")
-                                .font(.headline)
-                            VStack(alignment: .leading, spacing: 6) {
-                                Label("open gmail", systemImage: "envelope.open")
-                                Label("type hello team meeting at 3 pm", systemImage: "keyboard")
-                                Label("send email", systemImage: "paperplane")
-                                Label("open presentation", systemImage: "play.rectangle.on.rectangle")
-                                Label("next slide / previous slide", systemImage: "arrow.left.arrow.right")
-                            }
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                        }
-                    }
-
-                    Spacer(minLength: 8)
+                if streamer.connection.paired {
+                    Controls(streamer: streamer)
+                } else if case .verifying(let candidate) = streamer.connection {
+                    ComputerVerification(streamer: streamer, candidate: candidate)
+                        .id(candidate.attempt)
+                } else {
+                    PairingForm(streamer: streamer)
                 }
-                .padding(20)
-                .onAppear { streamer.connect() }
-                .onDisappear { streamer.disconnect() }
             }
+            .scrollDismissesKeyboard(.interactively)
+            .id(streamer.connection.paired)
+            if streamer.connection.paired {
+                Button(action: streamer.stopAll) {
+                    Label(streamer.stoppingAll ? "Stopping…" : "Stop all", systemImage: "stop.circle.fill")
+                }
+                .buttonStyle(ActionStyle(fill: .white, text: Color.alertInk, border: Color.alertInk.opacity(0.55)))
+                .disabled(streamer.stoppingAll)
+                .accessibilityHint("Stops all input and cancels pending email confirmation. Keeps the connection.")
+                .padding(.horizontal, 20)
+                .padding(.vertical, 8)
+            }
+        }
+        .environment(streamer)
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
+        .background(Color.paper)
+        .foregroundStyle(Color.ink)
+        .tint(Color.sea)
+        .preferredColorScheme(.light)
+        .sheet(item: $panel) { panel in
+            NavigationStack {
+                Group {
+                    switch panel {
+                    case .guide: Guide()
+                    case .diagnostics: Diagnostics(streamer: streamer)
+                    }
+                }
+                .navigationTitle(panel == .guide ? "Guide" : "Diagnostics")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    if streamer.connection.paired {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Stop all", action: streamer.stopAll)
+                                .foregroundStyle(Color.alertInk)
+                                .disabled(streamer.stoppingAll)
+                        }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { self.panel = nil }
+                    }
+                }
+            }
+            .tint(Color.sea)
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { streamer.disconnect() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { note in
+            if let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+               raw == AVAudioSession.InterruptionType.began.rawValue, streamer.voice.active {
+                streamer.toggleVoice()
+            }
+        }
+        .onChange(of: panel) { _, _ in streamer.buttonTouched() }
+        .onChange(of: keepAwake) { _, active in
+            UIApplication.shared.isIdleTimerDisabled = active
+        }
+        .onChange(of: streamer.warning) { _, message in
+            if let message { AccessibilityNotification.Announcement(message).post() }
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+            streamer.disconnect()
         }
     }
 
-    // MARK: - Header
+    private var keepAwake: Bool {
+        scenePhase == .active && (streamer.isMotionActive || streamer.camera == .on || streamer.voice.active)
+    }
+
     private var header: some View {
-        HStack(alignment: .center) {
-            ZStack {
-                Circle().fill(LinearGradient(colors: [Color.accentColor.opacity(0.25), Color.accentColor.opacity(0.1)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .frame(width: 54, height: 54)
-                    .overlay(Circle().stroke(Color.accentColor.opacity(0.25), lineWidth: 1))
-                Image(systemName: "wave.3.right")
-                    .font(.title3)
-                    .foregroundStyle(Color.accentColor)
+        let layout = typeSize >= .xxxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                                                  : AnyLayout(HStackLayout(spacing: 0))
+        return layout {
+            HStack(spacing: 10) {
+                Emblem()
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("HandsFree")
+                        .font(.title2.bold())
+                        .tracking(-0.7)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.76)
+                        .accessibilityAddTraits(.isHeader)
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(streamer.connection.paired ? Color.sea : Color.muted)
+                            .frame(width: 7, height: 7)
+                            .accessibilityHidden(true)
+                        Text(streamer.connection.status)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(streamer.connection.paired ? Color.sea : Color.muted)
+                    }
+                }
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Hands‑Free Office")
-                    .font(.title2).bold()
-                Text("control your Mac with your voice, motion, and hand gestures")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            .layoutPriority(1)
+            HStack(spacing: 2) {
+                Spacer(minLength: 4)
+                Button { panel = .guide } label: {
+                    Image(systemName: "book")
+                        .frame(width: 46, height: 46)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Guide")
+                Button { panel = .diagnostics } label: {
+                    Image(systemName: "waveform.path.ecg")
+                        .frame(width: 46, height: 46)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Diagnostics")
             }
-            Spacer()
+            .font(.title3.weight(.medium))
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
+    }
+}
+
+private struct PairingForm: View {
+    let streamer: MotionSpeechStreamer
+    @State private var host = ""
+    @State private var code = ""
+    @FocusState private var field: Field?
+    @Environment(\.scenePhase) private var scenePhase
+
+    private enum Field { case host, code }
+
+    private var trying: Bool {
+        switch streamer.connection {
+        case .inspecting, .connecting, .pairing, .retrying: true
+        default: false
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if field == nil {
+                PairingIllustration().padding(.vertical, 10)
+                Text("Connect to your computer")
+                    .font(.largeTitle.weight(.bold))
+                    .tracking(-1)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Start HandsFree on your computer. Enter the address and code it shows.")
+                    .foregroundStyle(Color.muted)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 10)
+                    .padding(.bottom, 23)
+            }
+
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("Computer IP").font(.headline).accessibilityHidden(true)
+                    HStack(spacing: 12) {
+                        Image(systemName: "desktopcomputer").foregroundStyle(Color.sea)
+                        TextField("192.168.1.20", text: $host)
+                            .accessibilityLabel("Computer IP")
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .keyboardType(.numbersAndPunctuation)
+                            .focused($field, equals: .host)
+                            .submitLabel(.next)
+                            .onSubmit { field = .code }
+                    }
+                    .inputStyle(focused: field == .host)
+                }
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("Pairing code").font(.headline).accessibilityHidden(true)
+                    HStack(spacing: 12) {
+                        Image(systemName: "lock").foregroundStyle(Color.sea)
+                        SecureField("6 digits", text: $code)
+                            .accessibilityLabel("Pairing code")
+                            .textContentType(.oneTimeCode)
+                            .keyboardType(.asciiCapableNumberPad)
+                            .focused($field, equals: .code)
+                            .onChange(of: code) { _, value in
+                                if Endpoint.isPairingCode(value) { field = nil }
+                            }
+                    }
+                    .inputStyle(focused: field == .code)
+                }
+            }
+            .disabled(trying)
+            .padding(.top, field == nil ? 0 : 20)
+
+            if case .failed(let problem) = streamer.connection {
+                Notice(message: problem.message)
+            } else if case .retrying(let seconds) = streamer.connection {
+                Notice(message: "Can’t reach the computer. Check Wi-Fi and Local Network access. Retrying in \(seconds.formatted()) s.")
+            } else if let warning = streamer.warning {
+                Notice(message: warning)
+            }
+            if trying {
+                Button {
+                    streamer.disconnect()
+                    code = ""
+                } label: {
+                    HStack {
+                        ProgressView().tint(Color.sea)
+                        Text("Cancel")
+                    }
+                }
+                .buttonStyle(ActionStyle(fill: .white, text: Color.sea, border: Color.sea))
+                .padding(.top, 22)
+            } else {
+                Button {
+                    field = nil
+                    streamer.connect(host: host, code: code)
+                } label: {
+                    HStack(spacing: 10) {
+                        Text("Connect")
+                        Image(systemName: "arrow.right")
+                    }
+                    .frame(minHeight: 36)
+                }
+                .buttonStyle(ActionStyle(fill: Color.sea, text: .white))
+                .padding(.top, 22)
+            }
+            Label("Use the same Wi-Fi. Check the Computer ID before sharing your code.", systemImage: "lock.shield")
+                .font(.footnote)
+                .foregroundStyle(Color.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 8)
+                .padding(.top, 18)
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 24)
+        .onAppear { host = streamer.host }
+        .onChange(of: streamer.connection) { _, state in
+            if case .failed(let issue) = state {
+                AccessibilityNotification.Announcement(issue.message).post()
+                if issue != .invalidAddress { code = "" }
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { code = "" }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button(field == .host ? "Next" : "Done") { field = field == .host ? .code : nil }
+            }
+        }
+    }
+}
+
+private extension View {
+    func inputStyle(focused: Bool) -> some View {
+        self.font(.title3.monospacedDigit())
+            .padding(.horizontal, 17)
+            .padding(.vertical, 10)
+            .frame(minHeight: 56)
+            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(focused ? Color.sea : Color.rule, lineWidth: focused ? 2 : 1.2))
+    }
+}
+
+struct Notice: View {
+    let message: String
+
+    var body: some View {
+        Label(message, systemImage: "exclamationmark.circle")
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(Color.alertInk)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 12)
+            .accessibilityElement(children: .combine)
     }
 }

@@ -1,324 +1,271 @@
-import Foundation
-import SwiftUI
-import Combine
-import AVFAudio
-import AVFoundation
-import Speech
 import CoreMotion
-import QuartzCore
+import Foundation
+import Observation
 
-/// HandsFreeOffice iOS client
-/// Minimal mode: gyroscopic mouse + tap-to-click
-/// - Motion:
-///     • sends `{ "type":"gesture", "kind":"tilt_angles", "roll_deg":D, "pitch_deg":D, "dt":D }` at ~60 Hz
-///       (roll: right-tilt positive; pitch: forward-tilt positive → cursor down)
-///     • sends `{ "type":"gesture", "kind":"tap" }` on phone knock
-/// - Voice (unchanged): streams `{ "type":"command", "text":"..." }`
-final class MotionSpeechStreamer: NSObject, ObservableObject {
-    // MARK: - Published UI state
-    @Published var connectionStatus: String = "disconnected"
-    @Published var isListening: Bool = false
-    @Published var isMotionActive: Bool = false
-    @Published var isGesturesOn: Bool = false
+@MainActor @Observable
+final class MotionSpeechStreamer {
+    private(set) var connection = LinkState.offline
+    private var cameraSession = CameraSession()
+    var camera: CameraState { cameraSession.state }
+    var gestureSettings: GestureSettings? { cameraSession.settings }
+    var cameraDetail: String { connection.cameraLabel(camera, settings: gestureSettings) }
+    private(set) var isMotionActive = false
+    private(set) var stoppingAll = false
+    private(set) var pose = Pose.zero
+    private(set) var taps = 0
+    private(set) var activity = "Ready"
+    private(set) var lastResult = "No actions yet"
+    private(set) var warning: String?
+    private(set) var host = UserDefaults.standard.string(forKey: "computerHost") ?? ""
 
-
-    // MARK: - Networking
-    private var webSocket: URLSessionWebSocketTask?
-    private let session: URLSession = {
-        let cfg = URLSessionConfiguration.default
-        cfg.waitsForConnectivity = true
-        return URLSession(configuration: cfg)
-    }()
-
-    /// ⬇️ Set this to your Mac’s IP (same network as phone)
-    private let serverURL = URL(string: "ws://192.168.217.25:8765")!
-
-    private var pingTimer: Timer?
-    private var reconnectBackoff: TimeInterval = 0.5
-    private let maxBackoff: TimeInterval = 6.0
-
-    // MARK: - Motion (gyro mouse)
+    let voice = SpeechCapture()
+    private let link = DesktopLink()
     private let motion = CMMotionManager()
+    private var motionRun: UUID?
+    @ObservationIgnored private var filter = MotionFilter()
+    @ObservationIgnored private var lastDisplay: TimeInterval = 0
+    private var responseTimeout: Task<Void, Never>?
+    private var motionTimeout: Task<Void, Never>?
+    private var confirmationTimeout: Task<Void, Never>?
+    private static let confirmationPrompt = "Say “confirm send” within 12 seconds. Tap Listen again to speak."
+    private var ready: Bool { connection.paired && !stoppingAll }
 
-    // Send timing
-    private var lastSend: TimeInterval = 0
-    private let targetHz: Double = 60.0   // send rate
-    private var motionStartedSent = false
-
-    // Tap detection (knock) via userAcceleration magnitude (in g)
-    private var lastTapAt: TimeInterval = 0
-    private let tapCooldown: TimeInterval = 0.25
-    private let tapThreshold: Double = 1.10
-
-    // MARK: - Speech (unchanged path)
-    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
-    private let audioEngine = AVAudioEngine()
-    private var request = SFSpeechAudioBufferRecognitionRequest()
-    private var recognitionTask: SFSpeechRecognitionTask?
-
-    private var partialDebounce: Timer?
-    private var lastHeard: String = ""
-    private var lastSent: String = ""
-    private var lastSentAt: Date = .distantPast
-    private var pttEnabled = false
-
-    // MARK: - Lifecycle
-    deinit {
-        stopListening()
-        stopMotion()
-        partialDebounce?.invalidate()
-        partialDebounce = nil
-        disconnect()
+    init() {
+        link.onState = { [weak self] state in self?.updateConnection(state) }
+        link.onResult = { [weak self] result in self?.accept(result) }
+        voice.onCommand = { [weak self] command in
+            guard let self, self.ready else { return }
+            self.clearConfirmation()
+            self.activity = "Command sent"
+            self.link.send(.command(command))
+        }
+        voice.onProblem = { [weak self] message in self?.warning = message }
     }
 
-    // MARK: - WebSocket
-    func connect() {
-        disconnect()
-        print("WS connecting to:", serverURL.absoluteString)
-        let task = session.webSocketTask(with: serverURL)
-        webSocket = task
-        task.resume()
-        // hello handshake (helps verify connection from server logs)
-        sendJSON(["type":"hello", "from":"ios"])
-        connectionStatus = "connecting"
-        startReceiveLoop()
-        startPing()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-            self.connectionStatus = "connected"
-            self.reconnectBackoff = 0.5
-            print("WS connected (optimistic)")
-        }
+    func connect(host: String, code: String) {
+        self.host = host.trimmingCharacters(in: .whitespacesAndNewlines)
+        link.connect(host: self.host, code: code)
+    }
+
+    func confirm(_ candidate: ComputerIdentity) {
+        link.confirm(candidate)
+    }
+
+    func cancel(_ candidate: ComputerIdentity) {
+        guard connection == .verifying(candidate) else { return }
+        link.disconnect()
     }
 
     func disconnect() {
-        stopPing()
-        webSocket?.cancel(with: .goingAway, reason: nil)
-        webSocket = nil
-        connectionStatus = "disconnected"
+        link.disconnect()
     }
 
-    private func startReceiveLoop() {
-        webSocket?.receive { [weak self] result in
-            guard let self = self else { return }
-            switch result {
-            case .failure(let error):
-                print("WS receive error:", error.localizedDescription)
-                DispatchQueue.main.async { self.connectionStatus = "error: \(error.localizedDescription)" }
-                self.scheduleReconnect()
-            case .success:
-                break // ignore acks
+    private func updateConnection(_ state: LinkState) {
+        connection = state
+        clearConfirmation()
+        warning = nil
+        if state.paired {
+            UserDefaults.standard.set(host, forKey: "computerHost")
+            activity = "Connected. Controls are off."
+            lastResult = "hello_ack"
+            taps = 0
+        } else {
+            voice.stop()
+            stopMotion()
+            responseTimeout?.cancel()
+            stoppingAll = false
+            cameraSession = CameraSession()
+            activity = "Controls are off"
+            lastResult = "No actions yet"
+        }
+    }
+
+    private func clearConfirmation() {
+        confirmationTimeout?.cancel()
+        confirmationTimeout = nil
+        if warning == Self.confirmationPrompt { warning = nil }
+    }
+
+    private func accept(_ frame: ServerFrame) {
+        guard frame.isCurrent(motionActive: isMotionActive, camera: camera),
+              cameraSession.accept(frame) else { return }
+        if frame.cancelsConfirmation { clearConfirmation() }
+        if frame.result == "inputs_stopped" { stoppingAll = false }
+        if !camera.pending { responseTimeout?.cancel() }
+        let result = frame.result ?? frame.error ?? "unknown_result"
+        lastResult = String(result.prefix(70))
+        if result == "say_confirm_send" {
+            clearConfirmation()
+            warning = Self.confirmationPrompt
+            activity = "Waiting for confirmation"
+            confirmationTimeout = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(12))
+                guard !Task.isCancelled, let self else { return }
+                self.clearConfirmation()
+                if self.activity == "Waiting for confirmation" { self.activity = "Confirmation expired" }
             }
-            self.startReceiveLoop()
-        }
-    }
-
-    private func startPing() {
-        stopPing()
-        pingTimer = Timer.scheduledTimer(withTimeInterval: 8.0, repeats: true) { [weak self] _ in
-            guard let self = self, let ws = self.webSocket else { return }
-            ws.send(.string("ping")) { err in if let err { print("WS ping error:", err.localizedDescription) } }
-        }
-    }
-
-    private func stopPing() { pingTimer?.invalidate(); pingTimer = nil }
-
-    private func scheduleReconnect() {
-        stopPing()
-        webSocket = nil
-        connectionStatus = "reconnecting in \(Int(reconnectBackoff * 1000))ms"
-        let delay = reconnectBackoff
-        reconnectBackoff = min(maxBackoff, reconnectBackoff * 2)
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.connect() }
-    }
-
-    func sendJSON(_ dict: [String: Any]) {
-        guard let ws = webSocket else { return }
-        do {
-            let data = try JSONSerialization.data(withJSONObject: dict, options: [])
-            guard let text = String(data: data, encoding: .utf8) else { return }
-            ws.send(.string(text)) { err in
-                if let err {
-                    print("❌ ws send error:", err.localizedDescription)
-                    self.connectionStatus = "send error: \(err.localizedDescription)"
-                }
+        } else if result == "nothing_to_confirm" {
+            warning = "No email is waiting for confirmation. Nothing was sent."
+            activity = "Nothing to confirm"
+        } else if result == "gestures_unavailable" || frame.error == "camera_unavailable" {
+            warning = connection.cameraFailure
+            activity = connection.isReplay ? "Video replay unavailable" : "Computer camera unavailable"
+        } else if frame.error == "input_busy" {
+            warning = "The computer is busy. Wait a moment and try again, or tap Stop all."
+        } else if !frame.ok {
+            if isMotionActive && (frame.error == "action_failed" || frame.error == "invalid_gesture") {
+                stopMotion()
             }
-        } catch {
-            print("❌ ws encode error:", error.localizedDescription)
+            warning = frame.error == "action_failed"
+                ? "Action failed. Check input permissions on the computer."
+                : "Command failed. " + Self.readable(frame.error ?? "try_again")
+        } else if result == "gestures_on" || result == "gestures_off" {
+            activity = connection.cameraLabel(camera)
+        } else {
+            activity = Self.readable(result)
         }
     }
 
-    // MARK: - Speech
-    func setPushToTalk(enabled: Bool) { pttEnabled = enabled }
-
-    func startListening() {
-        SFSpeechRecognizer.requestAuthorization { auth in
-            guard auth == .authorized else { print("speech not authorized:", auth.rawValue); return }
-            let askMic: (@escaping (Bool) -> Void) -> Void = { completion in
-                if #available(iOS 17.0, *) { AVAudioApplication.requestRecordPermission { completion($0) } }
-                else { AVAudioSession.sharedInstance().requestRecordPermission { completion($0) } }
-            }
-            askMic { granted in
-                guard granted else { print("mic permission denied"); return }
-                DispatchQueue.main.async { self.beginSpeech() }
-            }
+    private static func readable(_ result: String) -> String {
+        switch result {
+        case "inputs_stopped": return "All controls stopped"
+        case "click_ok": return "Click"
+        case "click_ignored": return "Click too soon"
+        case "motion_started": return "Motion centered"
+        case "history_back": return "Back"
+        case "history_forward": return "Forward"
+        case "prev_tab": return "Previous tab"
+        case "app_switcher_commit": return "App selected"
+        case "app_switcher_cancel": return "App switch canceled"
+        default:
+            let words = result.prefix(70).replacingOccurrences(of: "_", with: " ")
+            return words.prefix(1).uppercased() + words.dropFirst()
         }
     }
 
-    private func beginSpeech() {
-        guard recognitionTask == nil else { return }
-        isListening = true
+    func toggleVoice() {
+        guard ready else { return }
+        warning = nil
+        if voice.active {
+            voice.stop()
+            activity = "Voice stopped"
+        } else { voice.listen() }
+    }
 
-        let audioSession = AVAudioSession.sharedInstance()
-        try? audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
-        try? audioSession.setActive(true, options: .notifyOthersOnDeactivation)
+    func toggleCamera() {
+        guard ready, camera != .stopping else { return }
+        warning = nil
+        setCamera(enabled: camera == .off)
+    }
 
-        request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = !pttEnabled
-        request.contextualStrings = []
+    private func setCamera(enabled: Bool) {
+        cameraSession.state = enabled ? .starting : .stopping
+        link.send(.camera(enabled))
+        expectResponse()
+    }
 
-        let inputNode = audioEngine.inputNode
-        let format = inputNode.outputFormat(forBus: 0)
-        inputNode.removeTap(onBus: 0)
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
-            self.request.append(buffer)
-        }
-
-        audioEngine.prepare()
-        try? audioEngine.start()
-
-        recognitionTask = speechRecognizer?.recognitionTask(with: request) { result, error in
-            if let error { print("speech error:", error.localizedDescription); return }
-            guard let result else { return }
-
-            let orig = result.bestTranscription.formattedString
-            let heard = orig.lowercased()
-            self.lastHeard = orig
-            print("heard:", heard, "final:", result.isFinal)
-            DispatchQueue.main.async { self.connectionStatus = "heard: \(heard)" }
-
-            if self.pttEnabled {
-                if result.isFinal { self.sendCommand(heard); self.restartRecognitionSoon() }
-                return
-            }
-
-            if result.isFinal {
-                self.sendCommand(heard)
-                self.restartRecognitionSoon()
-                return
-            }
-
-            // Debounce partials: treat 1300 ms pause as end of utterance
-            if heard == self.lastSent && Date().timeIntervalSince(self.lastSentAt) < 0.8 { return }
-            self.partialDebounce?.invalidate()
-            self.partialDebounce = Timer.scheduledTimer(withTimeInterval: 1.3, repeats: false) { _ in
-                self.sendCommand(self.lastHeard)
-                self.restartRecognitionSoon()
-            }
+    private func expectResponse() {
+        responseTimeout?.cancel()
+        responseTimeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(15))
+            guard !Task.isCancelled, let self, self.camera.pending || self.stoppingAll else { return }
+            // Never report a remote stop until the computer has confirmed it.
+            self.disconnect()
+            self.warning = "The computer didn’t respond. Disconnected for safety."
         }
     }
 
-    private func restartRecognitionSoon() {
-        stopListening()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { self.beginSpeech() }
+    func stopAll() {
+        guard ready else { return }
+        clearConfirmation()
+        stopMotion()
+        voice.stop()
+        if camera != .off { cameraSession.state = .stopping }
+        stoppingAll = true
+        warning = nil
+        activity = "Stopping controls…"
+        link.send(.stopAll)
+        expectResponse()
     }
 
-    func stopListening() {
-        partialDebounce?.invalidate(); partialDebounce = nil
-        isListening = false
-        recognitionTask?.cancel(); recognitionTask = nil
-        request.endAudio()
-        if audioEngine.isRunning { audioEngine.stop() }
-        audioEngine.inputNode.removeTap(onBus: 0)
-        try? AVAudioSession.sharedInstance().setActive(false)
+    func buttonTouched() {
+        guard isMotionActive else { return }
+        filter.buttonTouched(at: ProcessInfo.processInfo.systemUptime)
     }
 
-    private func sendCommand(_ raw: String) {
-        let orig = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !orig.isEmpty else { return }
-        let text = orig.lowercased()
+    func click() {
+        guard ready else { return }
+        taps += 1
+        link.send(.tap)
+    }
 
-        var cmd = text
-        // normalize “g mail”, “g-mail”, etc. to “gmail” (case-insensitive)
-        let patterns = [#"(?i)\bg[\s\-]?mail\b"#]
-        for pat in patterns {
-            cmd = cmd.replacingOccurrences(of: pat, with: "gmail", options: .regularExpression)
+    func toggleMotion() {
+        guard ready else { return }
+        warning = nil
+        if isMotionActive {
+            stopMotion()
+            activity = "Motion stopped"
+            return
         }
-
-        if cmd.contains("open gmail") || cmd.contains("open mail") || cmd.contains("open email") {
-            cmd = "open gmail"
-        } else if cmd.hasPrefix("type ") || cmd.contains("   type ") {
-            if let r = text.range(of: "type ") {
-                let idx = orig.index(orig.startIndex, offsetBy: orig.distance(from: text.startIndex, to: r.lowerBound))
-                cmd = String(orig[idx...])
-            }
-        }
-
-        if cmd == lastSent && Date().timeIntervalSince(lastSentAt) < 1.0 { return }
-        lastSent = cmd; lastSentAt = Date()
-
-        print("sending command:", cmd)
-        sendJSON(["type":"command", "text": cmd])
-    }
-
-    // MARK: - Motion (gyro mouse only)
-    func startMotion() {
-        guard motion.isDeviceMotionAvailable else { return }
-        isMotionActive = true
-        motionStartedSent = false
-        lastSend = 0
-        motion.deviceMotionUpdateInterval = 1.0 / 60.0
-        motion.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: .main) { dm, _ in
-            guard let dm = dm else { return }
-            self.processGyro(dm)
-        }
-    }
-
-    func stopMotion() {
-        isMotionActive = false
-        motion.stopDeviceMotionUpdates()
-        motionStartedSent = false
-    }
-
-    /// Convert gyro into small cursor deltas; no smoothing/physics.
-    private func processGyro(_ dm: CMDeviceMotion) {
-        let now = CACurrentMediaTime()
-        if !motionStartedSent {
-            sendJSON(["type":"gesture", "kind":"motion_started"])
-            motionStartedSent = true
-            lastSend = now
+        guard motion.isDeviceMotionAvailable else {
+            warning = "Motion needs an iPhone with motion sensors. Click still works."
             return
         }
 
-        // throttle to ~targetHz
-        let dt = now - lastSend
-        if dt < (1.0 / targetHz) { return }
-        lastSend = now
+        let id = UUID()
+        motionRun = id
+        isMotionActive = true
+        recenter()
+        motion.deviceMotionUpdateInterval = 1.0 / 60
+        motion.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: .main) { [weak self] data, error in
+            guard let self, self.motionRun == id else { return }
+            guard let data, error == nil else {
+                self.stopMotion()
+                self.warning = "Can’t read motion. Check Motion & Fitness in Settings."
+                return
+            }
+            self.processGyro(data)
+        }
+    }
 
-        // Orientation angles (radians) in .xArbitraryZVertical frame
-        let rollRad  = dm.attitude.roll    // right-tilt positive in this frame
-        let pitchRad = dm.attitude.pitch   // sign depends on frame; we want forward-tilt positive
+    func recenter() {
+        guard isMotionActive, ready, let id = motionRun else { return }
+        filter.recenter(at: ProcessInfo.processInfo.systemUptime)
+        pose = .zero
+        lastDisplay = 0
+        link.send(.motionStarted)
+        motionTimeout?.cancel()
+        motionTimeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled, let self, self.motionRun == id else { return }
+            self.stopMotion()
+            self.warning = "No motion readings. Check Motion & Fitness in Settings."
+        }
+    }
 
-        // Convert to degrees
-        let toDeg = 180.0 / .pi
-        let rollDeg  = rollRad * toDeg
-        // Define forward tilt (top edge lower) as positive → cursor down on screen.
-        // CoreMotion pitch is positive when top edge rises in some orientations, so invert:
-        let pitchDeg = -(pitchRad * toDeg)
+    private func stopMotion() {
+        motionTimeout?.cancel()
+        motionTimeout = nil
+        if motionRun != nil { motion.stopDeviceMotionUpdates() }
+        motionRun = nil
+        isMotionActive = false
+        pose = .zero
+    }
 
-        sendJSON([
-            "type": "gesture",
-            "kind": "tilt_angles",
-            "roll_deg": rollDeg,
-            "pitch_deg": pitchDeg,
-            "dt": dt
-        ])
-
-        // Tap detection via acceleration spike (unchanged)
-        let a = dm.userAcceleration
-        let am = sqrt(a.x*a.x + a.y*a.y + a.z*a.z)
-        if am > tapThreshold, (now - lastTapAt) > tapCooldown {
-            lastTapAt = now
-            sendJSON(["type":"gesture", "kind":"tap"])
+    private func processGyro(_ data: CMDeviceMotion) {
+        let a = data.userAcceleration
+        guard ProcessInfo.processInfo.systemUptime - data.timestamp < 0.15,
+              let (next, tapped) = filter.sample(roll: data.attitude.roll,
+                                                pitch: data.attitude.pitch,
+                                                acceleration: sqrt(a.x*a.x + a.y*a.y + a.z*a.z),
+                                                time: data.timestamp) else { return }
+        motionTimeout?.cancel()
+        motionTimeout = nil
+        link.send(.tilt(next))
+        if tapped { click() }
+        if data.timestamp - lastDisplay >= 1.0 / 30 {
+            lastDisplay = data.timestamp
+            pose = next
         }
     }
 }

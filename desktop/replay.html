@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HandsFree · Gesture replay</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="replay.css">
+  <script src="replay-data.js" defer></script>
+  <script src="swipe-data.js" defer></script>
+  <script src="guard-data.js" defer></script>
+  <script src="replay.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="mark.svg" alt="" width="44" height="44">HandsFree</div>
+    <a class="return" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4l7-7M4 12l7 7"/></svg>Gesture studio</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Gesture replay</h1>
+      <p id="about">Explore recorded gestures without using your camera or sending desktop input.</p>
+    </div>
+    <nav aria-label="Choose a recording">
+      <a id="holds" href="./replay.html">Holds &amp; pinch</a>
+      <a id="swipes" href="./replay.html?clip=swipes">Swipes</a>
+      <a id="guard" href="./replay.html?clip=guard">Fist lock</a>
+    </nav>
+  </div>
+  <div class="grid">
+    <article class="lesson">
+      <div id="picture">
+        <video id="video" muted playsinline preload="auto" aria-label="Excerpts from a demonstration of the Ghanaian manual alphabet. A person holds up the index finger, pinches, then shows one little finger, two fingers and three fingers.">
+        </video>
+        <canvas id="tracking" width="960" height="540" aria-hidden="true"></canvas>
+        <button type="button" id="overlay" aria-label="Show hand landmarks" aria-pressed="true">Landmarks</button>
+        <div id="problem" role="alert" hidden>Video unavailable. Keep the MP4 files next to this page and use a browser with H.264 playback.</div>
+      </div>
+      <div class="controls">
+        <button type="button" id="run" class="round" aria-label="Play replay">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>
+        </button>
+        <output id="elapsed" for="scrub">0.00</output>
+        <input id="scrub" type="range" min="0" max="293" value="0" step="1" aria-label="Video frame">
+        <span class="duration" id="duration">9.80 s</span>
+        <button type="button" id="rate" aria-label="Playback speed" title="Change playback speed">1×</button>
+      </div>
+      <div class="measurements">
+        <div><span>Current pose</span><strong id="pose">—</strong></div>
+        <div><span>Last action</span><strong id="action">Waiting</strong></div>
+        <div><span>Frame</span><strong id="frame">1 / 294</strong></div>
+      </div>
+    </article>
+    <aside>
+      <div class="list-head"><h2 id="jump">Jump to a pose</h2><span id="progress"></span></div>
+      <div id="chapters" role="group" aria-label="Select a moment in the video"></div>
+      <div class="explain"><h3 id="headline">How it works</h3>
+        <p id="explanation">Each moment shows what the detector saw and which action it would send.</p>
+      </div>
+    </aside>
+  </div>
+  <footer id="hold-source">
+    <p><a href="results.html">Explore all video tests →</a></p>
+    <p>Silent excerpts from <a href="https://commons.wikimedia.org/wiki/File:Alphabets_-_Ghanaian_Sign_Language.webm" rel="noreferrer">Alphabets · Ghanaian Sign Language</a> by Uprising Man (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0</a>).</p>
+    <p>HandsFree detects control gestures. It does not translate sign language. The joint positions and actions were measured offline with the desktop recognizer.</p>
+  </footer>
+  <footer id="swipe-source" hidden>
+    <p><a href="results.html">Explore all video tests →</a></p>
+    <p>Four mirrored, trimmed excerpts from <a href="https://zenodo.org/records/16040322" rel="noreferrer">Dataset for Dynamic Hand Gesture Recognition Systems</a> by Simone Porcu, Alessandro Floris and Luigi Atzori (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>).</p>
+    <p>Development examples from participant 1, take 3. The desktop recognizer measured the hand positions and actions offline.</p>
+  </footer>
+</main>
+<noscript>Enable JavaScript to explore the recording.</noscript>
+</body>
+</html>

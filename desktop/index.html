@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HandsFree · Desktop</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="hand.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="mark.svg" alt="" width="44" height="44">HandsFree</div>
+    <nav aria-label="Desktop views">
+      <button data-view="gestures" aria-pressed="true"><i data-icon="hand"></i>Gestures</button>
+      <button data-view="phone" aria-pressed="false"><i data-icon="phone"></i>Phone</button>
+      <a href="replay.html"><i data-icon="play"></i>Replay</a>
+    </nav>
+    <div class="badges">
+      <span class="status" id="status">Offline guide</span>
+      <button id="end" class="danger" hidden><i data-icon="stop"></i>End session</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="alert" role="alert" id="alert" hidden></div>
+  <section id="gestures" aria-labelledby="gesture-title">
+    <div class="intro">
+      <div>
+        <h1 id="gesture-title">Gesture studio</h1>
+        <p id="introduction">Pick a gesture to see how it works.</p>
+      </div>
+      <button class="solid" id="practice"><i data-icon="camera"></i><span>Practice with camera</span></button>
+    </div>
+    <div class="grid">
+      <article class="lesson">
+        <div class="stage">
+          <div class="stage-top">
+            <div id="source">Guided demo</div>
+            <span id="fps" title="Frames processed per second on this computer" hidden></span>
+            <button class="round" id="play" aria-label="Pause animation"><i data-icon="pause"></i></button>
+          </div>
+          <svg id="art" class="canvas" viewBox="0 0 680 396" aria-hidden="true"></svg>
+          <svg id="skeleton" class="canvas" viewBox="0 0 680 396" aria-hidden="true" hidden></svg>
+          <div id="cue">Hold, then slide</div>
+          <div id="sweep" hidden>
+            <span>Back</span>
+            <svg aria-hidden="true">
+              <g stroke="#b6f4da" stroke-width="6" stroke-linecap="round">
+                <line x1="0%" x2="33%" y1="10" y2="10"/>
+                <line x1="67%" x2="100%" y1="10" y2="10"/>
+              </g>
+              <line x1="36%" x2="64%" y1="10" y2="10" stroke="#8eb1ac" stroke-width="3" stroke-dasharray="3 5"/>
+              <circle id="palm" cx="50%" cy="10" r="8" fill="#ffca7c" stroke="#102e2b" stroke-width="2" hidden/>
+            </svg>
+            <span>Forward</span>
+            <span class="palm-position" id="position"></span>
+          </div>
+        </div>
+        <div class="lesson-text" aria-live="polite">
+          <div class="row">
+            <h2 id="gesture-name">Switch tabs</h2>
+            <div class="steps">
+              <button class="round" id="previous" aria-label="Previous gesture"><i data-icon="left"></i></button>
+              <button class="round" id="next" aria-label="Next gesture"><i data-icon="right"></i></button>
+            </div>
+          </div>
+          <p id="instruction"></p>
+        </div>
+      </article>
+      <aside>
+        <div class="list-head">
+          <h2>Gestures</h2>
+          <span id="page-number">1 of 7</span>
+          <button id="customize" aria-haspopup="dialog" hidden><i data-icon="adjust"></i>Customize</button>
+        </div>
+        <div id="choices" role="group" aria-label="Select a gesture"></div>
+        <label class="toggle" for="one">
+          <span>One-finger scrolling<small id="scroll-tip">Use your index finger for both directions.</small></span>
+          <input type="checkbox" id="one">
+        </label>
+      </aside>
+    </div>
+    <div class="hint"><i data-icon="info"></i><span id="hint">Relax your hand between gestures. Use the Phone view for tilt and voice controls.</span></div>
+  </section>
+  <section id="phone" hidden aria-labelledby="phone-title">
+    <div class="intro">
+      <div>
+        <h1 id="phone-title">Pair your phone</h1>
+        <p id="phone-sub">Use the native HandsFree app on iPhone or Android.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="lesson">
+        <div id="aim" class="stage">
+          <div class="stage-top"><div id="motion-state">Waiting for a phone</div></div>
+          <svg viewBox="0 0 680 396" class="canvas" id="pointer-canvas" aria-hidden="true">
+            <g fill="none" stroke="#45736a">
+              <path d="M40 198H640M340 44V352"/>
+              <circle cx="340" cy="198" r="42"/><circle cx="340" cy="198" r="96"/>
+              <circle cx="340" cy="198" r="138" stroke-dasharray="4 8"/>
+            </g>
+            <circle id="pointer-ring" cx="340" cy="198" r="23" stroke="#b6f4da" fill="#669c8b" fill-opacity=".6"/>
+            <circle id="pointer" cx="340" cy="198" r="10" fill="#fff"/>
+          </svg>
+          <div id="angles">Tilt preview</div>
+        </div>
+        <div class="lesson-text"><h2>Activity</h2><ol id="history"><li>No inputs yet</li></ol></div>
+      </article>
+      <aside class="pair">
+        <h2 id="pair-heading">Get connected</h2>
+        <div id="pair-info">
+          <p id="pair-description">Start the desktop server, then enter its address and code on your phone.</p>
+          <div id="credentials" hidden>
+            <div class="readout" id="lan-address"><span>Computer IP</span><strong id="ip"></strong></div>
+            <div class="readout" id="sim-addresses" hidden>
+              <div><span>Android Emulator</span><strong>10.0.2.2</strong></div>
+              <div><span>iPhone Simulator</span><strong>127.0.0.1</strong></div>
+            </div>
+            <div class="readout"><span>Pairing code</span><div class="row">
+              <strong id="code" aria-label="Code hidden">••••••</strong>
+              <button id="show-code" class="outline" aria-pressed="false">Show</button>
+            </div></div>
+            <div class="readout">
+              <span>Computer ID</span>
+              <strong id="computer-id"></strong>
+              <p>Check all four groups on your phone. If any differ, cancel the connection.</p>
+              <details id="certificate"><summary>Full SHA-256 fingerprint</summary><code id="fingerprint"></code></details>
+            </div>
+          </div>
+          <div id="offline-instructions" hidden>
+            <p>From the HandsFree folder, run setup once, then start Preview on a private network.</p>
+            <pre>./setup.sh
+.handsfree/bin/python server/server.py --lan</pre>
+            <p>On Windows use PowerShell.</p>
+            <pre>.\setup.ps1
+.handsfree\Scripts\python.exe server\server.py --lan</pre>
+          </div>
+        </div>
+        <div class="pair-tip">
+          <h3>Try it out</h3>
+          <p>Hold the screen up in portrait and select <b>Start motion</b>. Lower the right edge to move right. Use <b>Recenter</b> to change your resting position.</p>
+          <p>Tap <b>Listen</b> and say “new tab” or “next slide.” Use <b>Stop all</b> to pause input.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="hint"><i data-icon="lock"></i>Phone connections use TLS. Check the computer ID, use trusted Wi-Fi and keep port 8765 private.</div>
+  </section>
+</main>
+<dialog id="options" aria-labelledby="options-title">
+  <div class="row">
+    <h2 id="options-title">Choose gestures</h2>
+    <button class="round" id="close-options" aria-label="Cancel changes"><i data-icon="close"></i></button>
+  </div>
+  <p>Enable the camera actions you want for this server session. Phone buttons and voice commands stay available.</p>
+  <div id="allowed" role="group" aria-label="Enabled camera gestures"></div>
+  <div class="row shortcuts">
+    <button id="all">Select all</button>
+    <button id="only">Only this gesture</button>
+    <button id="neither">Clear all</button>
+  </div>
+  <label class="fist-option"><input id="require-fist" type="checkbox">
+    <span><strong>Require a fist before each action</strong>
+      <small>Hold a still fist for a moment. You then have five seconds to start one gesture. Lower your hand to lock again.</small>
+    </span>
+  </label>
+  <div class="row apply">
+    <span id="summary" role="status"></span>
+    <button class="solid" id="apply">Save</button>
+  </div>
+</dialog>
+<dialog id="setup" aria-label="Practice on your computer">
+  <div class="row"><h2>Practice on your computer</h2><button class="round" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <p>Open <b>HandsFree.command</b> on your Mac, or run these commands from the project folder. The first command installs the desktop tools.</p>
+  <pre>./setup.sh
+.handsfree/bin/python server/server.py</pre>
+  <p>On Windows use PowerShell.</p>
+  <pre>.\setup.ps1
+.handsfree\Scripts\python.exe server\server.py</pre>
+  <p>Open <a href="http://127.0.0.1:8766/" rel="noreferrer">the local studio</a> and choose <b>Practice with camera</b>. You can try gestures without a phone. Preview never sends desktop input.</p>
+</dialog>
+<noscript>Enable JavaScript to view the interactive guide.</noscript>
+</body>
+</html>
