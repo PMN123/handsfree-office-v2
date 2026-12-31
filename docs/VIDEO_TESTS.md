@@ -1,12 +1,16 @@
 # HandsFree recorded-camera evaluation
 
-[Watch three clips](../desktop/replay.html) · [Inspect results](../desktop/results.html) · [Run your own clip](#try-it-locally)
+These are the [December 27 benchmark results](https://github.com/PMN123/handsfree-office-v2/commit/9286630e1892d5ef3f7cfa2796908274ab0ae372).
+The later fix for losing sight of a held fist has separate [synthetic tests](../tests/test_gestures.py).
+The recorded benchmark has not been rerun for that fix.
+
+[Open a local replay](../README.md#replay-a-recording) · [Per-clip results](video/sequence-results.csv) · [Run your own clip](#try-it-locally)
 
 **105 of 124 swipes passed, up from 54.** The [same 299 recordings](video/sequence-results.csv) ran on both versions at an assumed 15 fps. The new detector kept all 54 passes and recovered 51 misses. Every success produced exactly one command in the intended direction. All remaining 19 failures were misses. The every-frame and real-time runs agreed on every action and its time. Both versions processed all 8,970 frames.
 
 **The same 174 of 175 controls stayed quiet.** Both versions scrolled up at 0.600, 0.800 and 1.000 seconds on `train-077-stop.mkv`. This counts as one false-positive clip and three commands. Checking individual recordings matters because two versions could have the same error count on different clips.
 
-[![Swipe comparison showing 51 recovered gestures, 105 correct and 174 quiet controls](images/results.png)](../desktop/results.html)
+[![Swipe comparison showing 51 recovered gestures, 105 correct and 174 quiet controls](images/results.png)](video/sequence-results.csv)
 
 In the local [results viewer](../desktop/results.html), choose **51 recovered** to see just the newly recognized swipes. Open any row to inspect commands and times for either detector. **Real time** exercises the threaded mock camera. **Every frame** includes the frames that the real-time player might drop.
 
@@ -180,7 +184,7 @@ In **Gestures → Browser history**, a gold dot marks the palm's actual horizont
 
 ## Try it locally
 
-Use the [desktop setup](../README.md#start-the-desktop). The following examples use a POSIX shell from the project root. Use a fresh output folder for a new experiment. No webcam or phone is needed.
+Use the [desktop setup](SETUP.md#start-the-desktop). The following examples use a POSIX shell from the project root. Use a fresh output folder for a new experiment. No webcam or phone is needed.
 
 ```sh
 P=.handsfree/bin/python

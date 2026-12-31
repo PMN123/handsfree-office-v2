@@ -475,6 +475,37 @@ class RecognitionTests(unittest.TestCase):
             t.play("pinch", .7)
             self.assertEqual(t.actions, [])
 
+    def test_losing_sight_of_a_held_fist_does_not_unlock_another_action(self):
+        for reason in ("timeout", "commit"):
+            with self.subTest(reason=reason):
+                t = Replay(require_fist=True)
+                if reason == "timeout":
+                    t.play("fist", 6)
+                    expected = []
+                else:
+                    t.play("fist", .8)
+                    t.play("open", 2.2)
+                    t.play("fist", .3)
+                    expected = ["app_switcher_start", "app_switcher_commit"]
+                self.assertEqual(t.recognizer.guard, "release")
+                t.play("none", 1 / t.fps)
+                t.play("fist", .9)
+                t.play("pinch", .4)
+                self.assertEqual(t.actions, expected)
+
+                # The visible pinch released the fist. A new hold can now unlock.
+                t.play("fist", .8)
+                t.play("pinch", .4)
+                self.assertEqual(t.actions, expected + ["click"])
+
+    def test_new_stream_does_not_inherit_a_held_fist(self):
+        t = Replay(require_fist=True)
+        t.play("fist", 6)
+        self.assertEqual(t.recognizer.guard, "release")
+        t.recognizer.reset()
+        t.play("fist", .8)
+        self.assertEqual(t.recognizer.guard, "ready")
+
     def test_unlock_gives_one_scroll_hold_in_one_direction(self):
         t = Replay(require_fist=True)
         t.play("fist", .8)

@@ -1,6 +1,6 @@
 # HandsFree Cross-Platform Migration — Merged Architecture Plan
 
-> **Historical plan.** HandsFree now uses two native phone clients. Start with the [setup guide](README.md) and [tested compatibility](docs/COMPATIBILITY.md).
+> **Historical plan.** HandsFree now uses two native phone clients. Start with the [setup guide](../SETUP.md) and [tested compatibility](../COMPATIBILITY.md).
 
 ## Step 1: Codebase Audit (Verified — unchanged from initial audit)
 
@@ -10,7 +10,7 @@ Exhaustive list of every OS-specific coupling found across all files:
 
 ---
 
-#### [primitives.py](file:///c:/code/GitPublic/handsfree-office-v2/server/primitives.py) — 4 macOS dependencies
+#### [primitives.py](../../server/primitives.py) — 4 macOS dependencies
 
 | Line(s) | Dependency | Description |
 |---------|-----------|-------------|
@@ -21,7 +21,7 @@ Exhaustive list of every OS-specific coupling found across all files:
 
 ---
 
-#### [server.py](file:///c:/code/GitPublic/handsfree-office-v2/server/server.py) — 16 macOS dependencies
+#### [server.py](../../server/server.py) — 16 macOS dependencies
 
 | Line(s) | Dependency | Description |
 |---------|-----------|-------------|
@@ -38,14 +38,14 @@ Exhaustive list of every OS-specific coupling found across all files:
 
 ---
 
-#### [keymap.json](file:///c:/code/GitPublic/handsfree-office-v2/config/keymap.json) — THE BIGGEST HIDDEN DEPENDENCY
+#### [keymap.json](../../config/keymap.json) — THE BIGGEST HIDDEN DEPENDENCY
 
 > [!CAUTION]
 > `keymap.json` contains **29 entries** using `"command"` as a modifier, **2** using `"option"`, and **2** using `"fn"`. **Verified**: `pyautogui` on Windows throws `InvalidKeyException` for `"command"` — it is NOT silently mapped to `ctrl`. This makes runtime key remapping **mandatory**, not optional.
 
 ---
 
-#### [gestures.py](file:///c:/code/GitPublic/handsfree-office-v2/server/gestures.py) — OS-agnostic ✅ (code-level)
+#### [gestures.py](../../server/gestures.py) — OS-agnostic ✅ (code-level)
 
 Uses only `cv2`, `mediapipe`, `math`, `threading`, `time`. The `on_action` callback in `server.py` is where OS-specific hotkeys live — `gestures.py` itself is clean.
 
@@ -54,17 +54,17 @@ Uses only `cv2`, `mediapipe`, `math`, `threading`, `time`. The `on_action` callb
 
 ---
 
-#### [nlu.py](file:///c:/code/GitPublic/handsfree-office-v2/server/nlu.py) — OS-agnostic ✅
+#### [nlu.py](../../server/nlu.py) — OS-agnostic ✅
 
 Uses `scikit-learn`, `httpx`, `tenacity`, `json`, `re`, `pathlib`. No OS-specific code. BUT: `slot_app()` on L23-25 reads from `slots.json` which has macOS-only app names — the **function** is agnostic, the **data** is not.
 
 ---
 
-#### [system_prompt.txt](file:///c:/code/GitPublic/handsfree-office-v2/config/system_prompt.txt) — Cosmetic macOS references
+#### [system_prompt.txt](../../config/system_prompt.txt) — Cosmetic macOS references
 
 Line 1: `"on macOS"`, Line 15: `"<macOS display name>"`. Soft coupling (LLM text, not code), but should be platform-neutral.
 
-#### [slots.json](file:///c:/code/GitPublic/handsfree-office-v2/config/slots.json) — macOS app names
+#### [slots.json](../../config/slots.json) — macOS app names
 
 Maps to macOS display names (`"Keynote"`, `"zoom.us"` bundle ID). Need platform-specific variants.
 
@@ -72,7 +72,7 @@ Maps to macOS display names (`"Keynote"`, `"zoom.us"` bundle ID). Need platform-
 
 ### 1.2 Flutter Package Verification
 
-#### What the Swift client sends ([MotionSpeechStreamer.swift](file:///c:/code/GitPublic/handsfree-office-v2/ios/HandsFreeOffice/MotionSpeechStreamer.swift)):
+#### What the Swift client sends ([MotionSpeechStreamer.swift](../../ios/HandsFreeOffice/MotionSpeechStreamer.swift)):
 
 | Data | JSON payload | Source |
 |------|-------------|--------|
@@ -579,7 +579,7 @@ def app_switch_modifier() -> str:
 
 ##### A.3 — Changes to existing files
 
-#### [MODIFY] [server.py](file:///c:/code/GitPublic/handsfree-office-v2/server/server.py)
+#### [MODIFY] [server.py](../../server/server.py)
 
 Key changes:
 1. Import `executor.create_executor()` and `platform_keys.remap_key/remap_keys/app_switch_modifier`
@@ -592,14 +592,14 @@ Key changes:
 8. **`gmail_compose_in_active_browser()`** (L288): same modifier remap
 9. Replace all `open_mac_app()`, `get_frontmost_app_name()`, `open_url_in_*()` calls with `EXEC.*` methods
 
-#### [MODIFY] [primitives.py](file:///c:/code/GitPublic/handsfree-office-v2/server/primitives.py)
+#### [MODIFY] [primitives.py](../../server/primitives.py)
 
 1. `focused_typing()`: `pyautogui.hotkey("command", "v")` → `pyautogui.hotkey(remap_key("command"), "v")`
 2. `run_applescript()`: Add platform guard — return `None` if not `darwin`
 3. `open_gmail_compose()`: Deprecate (replaced by `EXEC.compose_email()`)
 4. `start_keynote_slideshow()`: Deprecate (replaced by `EXEC.start_presentation()`)
 
-#### [MODIFY] [gestures.py](file:///c:/code/GitPublic/handsfree-office-v2/server/gestures.py)
+#### [MODIFY] [gestures.py](../../server/gestures.py)
 
 Single change at L127:
 ```python
@@ -613,7 +613,7 @@ else:
     cap = cv2.VideoCapture(0)
 ```
 
-#### [MODIFY] [nlu.py](file:///c:/code/GitPublic/handsfree-office-v2/server/nlu.py)
+#### [MODIFY] [nlu.py](../../server/nlu.py)
 
 `slot_app()` updated to read platform-keyed nested dicts:
 ```python
@@ -629,7 +629,7 @@ def slot_app(name: str) -> str:
     return entry  # backward compat with flat strings
 ```
 
-#### [MODIFY] [slots.json](file:///c:/code/GitPublic/handsfree-office-v2/config/slots.json)
+#### [MODIFY] [slots.json](../../config/slots.json)
 
 Convert to nested per-platform format:
 ```json
@@ -645,7 +645,7 @@ Convert to nested per-platform format:
 }
 ```
 
-#### [MODIFY] [system_prompt.txt](file:///c:/code/GitPublic/handsfree-office-v2/config/system_prompt.txt)
+#### [MODIFY] [system_prompt.txt](../../config/system_prompt.txt)
 
 - `"on macOS"` → `"on the user's computer"`
 - `"<macOS display name>"` → `"<application display name>"`

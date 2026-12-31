@@ -185,6 +185,10 @@ class GestureRecognizer:
 
     def reset(self):
         self._trail.clear()
+        # A missed frame cannot show whether a pinch or fist was released.
+        # Only a full reset can clear these without a visible change of pose.
+        self._clicked = False
+        self._release_fist = False
         return self._reset_pose()
 
     def _reset_pose(self):
@@ -196,13 +200,11 @@ class GestureRecognizer:
         self._last_time = None
         self._unlock_until = None
         self._scrolling = None
-        self._release_fist = False
         self._last_scroll = -float("inf")
         self._last_swipe = None
         self._swipe_ready = False
         self._point = None
         self._release_since = None
-        self._clicked = False
         self._path.clear()
         self._flick.clear()
         self._sweep.clear()
@@ -210,9 +212,7 @@ class GestureRecognizer:
         return actions
 
     def _lost(self):
-        # Occlusion isn't a pinch release. Don't click again when the same
-        # closed pinch reappears, or allow a jump across missing samples.
-        clicked, swipe = self._clicked, self._last_swipe
+        swipe = self._last_swipe
         # Tracking lost mid-swipe. Suppress the returning hand as it
         # reenters the frame, even when the first movement was incomplete.
         if (self.pose == "open" and self._path and self._last and swipe is None
@@ -222,7 +222,6 @@ class GestureRecognizer:
         # its landmark history immediately on a genuinely missing frame.
         actions = self._reset_pose()
         self._last_swipe = swipe
-        self._clicked = clicked
         return actions
 
     @property

@@ -40,9 +40,9 @@ On macOS, start from the project root with Python 3.11 available. Stop any earli
 
 - **Android** needs [the Android build prerequisites](../android/README.md), the latest SDK command-line tools, the Android Emulator and a default system image for Android 17 or 15. On Apple silicon the preferred package is `system-images;android-37.0;default;arm64-v8a`. The launcher checks `ANDROID_HOME`, `ANDROID_SDK_ROOT` or `~/Library/Android/sdk` and uses JDK 17. Only the new emulator receives the debug APK.
 - **iPhone** needs [Xcode 26 or newer](../ios/README.md) selected for command-line tools and an installed iOS Simulator runtime with iPhones. This build uses the simulator without a signing account.
-- Pick **Phone** in the studio. Follow the [pairing steps](../README.md#pair-a-phone) with the matching address below. Use **Enable** for video replay. `--clip swipes` is the default. `--clip guard` turns on fist lock. `--headless` leaves the browser and phone windows closed for automated checks. Press Ctrl+C in the launching terminal to stop the server and remove the phone. Ending just the pairing lets you reconnect.
+- Pick **Phone** in the studio. Follow the [pairing steps](SETUP.md#pair-a-phone) with the matching address below. Use **Enable** for video replay. `--clip swipes` is the default. `--clip guard` turns on fist lock. `--headless` leaves the browser and phone windows closed for automated checks. Press Ctrl+C in the launching terminal to stop the server and remove the phone. Ending just the pairing lets you reconnect.
 
-To use an existing simulator or a physical phone instead, complete [desktop setup](../README.md#start-the-desktop), start the app yourself and run the server manually. For a physical phone add `--lan`.
+To use an existing simulator or a physical phone instead, complete [desktop setup](SETUP.md#start-the-desktop), start the app yourself and run the server manually. For a physical phone add `--lan`.
 
 ```sh
 .handsfree/bin/python server/server.py --open-panel --mock-camera desktop/swipes.mp4

@@ -162,6 +162,30 @@ def test_inconsistent_settings_or_playback_speed_rejected(tmp_path):
         report.load([path, path], expected, False)
 
 
+@pytest.mark.parametrize(("stem", "other_fps"), [("slow", 30), ("fast", 15)])
+def test_realtime_sequence_timing_allows_drops_but_rejects_swapped_speeds(tmp_path, stem, other_fps):
+    name = "val-001-left.mkv"
+    row = report.sequence_labels(stem)[name]
+    fps = row["fps"]
+    path = tmp_path / "camera.json"
+
+    def load(frames, last):
+        clip = {"name": name, "mirrored": True, "point_scroll": False, "realtime": True,
+                "enabled": sorted(report.DEFAULTS), "frames": frames, "poses": {"open": frames},
+                "last_frame_s": last, "events": []}
+        path.write_text(json.dumps([clip]))
+        return report.load([path], {name: row}, True)[name]
+
+    # The dropped frame can be in the middle or at the very end.
+    for count, index in ((30, 29), (29, 29), (29, 28), (1, 0)):
+        assert load(count, round(index / fps, 3))["frames"] == count
+    for count, last in ((30, round(29 / other_fps, 3)), (29, 27 / fps), (29, 30 / fps),
+                        (25, 27.5 / fps), (1, -.001), (1, None), (1, False), (1, "0"),
+                        (1, float("nan")), (1, float("inf"))):
+        with pytest.raises(ValueError, match="playback rate"):
+            load(count, last)
+
+
 @pytest.mark.parametrize("mode", ["offline", "camera"])
 @pytest.mark.parametrize(("table", "group", "prior", "current", "scrolls"), [
     ("sequence-results.csv", "sequence-final", 54, 105, 3),

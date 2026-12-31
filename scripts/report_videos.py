@@ -110,6 +110,18 @@ def sweep_stats(clip, row):
     }
 
 
+def _valid_sequence_timing(clip, row, realtime):
+    fps, frames = row["fps"], row.get("frames", 30)
+    seconds = clip.get("last_frame_s")
+    if type(seconds) not in (int, float) or not 0 <= seconds < frames / fps:
+        return False
+    # The camera can drop frames anywhere, including at the end. Its last
+    # source frame must still leave room for every observation in the report.
+    last = round(seconds * fps)
+    earliest = clip["frames"] - 1 if realtime else frames - 1
+    return earliest <= last < frames and isclose(seconds, last / fps, abs_tol=.002)
+
+
 def load(files, expected, realtime, guard=False):
     clips = {}
     for report in files:
@@ -124,8 +136,8 @@ def load(files, expected, realtime, guard=False):
             if clip["frames"] <= 0 or sum(clip["poses"].values()) != clip["frames"]:
                 raise ValueError(f"Inconsistent frame count for {name}")
             row = expected.get(name, {})
-            if ("expected" in row and row.get("split") != "wearable" and not realtime
-                    and not isclose(clip["last_frame_s"], 29 / row["fps"], abs_tol=.002)):
+            if ("expected" in row and row.get("split") != "wearable"
+                    and not _valid_sequence_timing(clip, row, realtime)):
                 raise ValueError(f"Unexpected playback rate for {name}")
             if not realtime and row.get("split", "").startswith("sequence-"):
                 clip["sweep"] = dict.fromkeys(("palm_run", "travel_pct", "continuous_pct", "wide", "outer", "open_finish"))
